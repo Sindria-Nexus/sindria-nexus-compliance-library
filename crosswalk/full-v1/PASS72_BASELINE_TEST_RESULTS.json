@@ -1,0 +1,36 @@
+{
+ "baseline": "Pass 7.1",
+ "zip": "sindria-nexus-crosswalk-pass7-1.zip",
+ "zip_sha256": "b9ec396545614a5b4d73221ea1be4e942505643461b4c0912499281dc76a9b31",
+ "zip_files": 222,
+ "recorded": "2026-12-04T19:55:00-05:00",
+ "python": "3.12.3",
+ "working_copy_identical_to_zip_extract": true,
+ "commands": [
+  {
+   "name": "main verification",
+   "command": "python3 scripts/verify_pass4.py",
+   "result": "153/153 PASS",
+   "exit": 0
+  },
+  {
+   "name": "PQC validation",
+   "command": "python3 pqc/validation/validate_pqc.py",
+   "result": "59/59 PASS",
+   "exit": 0
+  },
+  {
+   "name": "full unit tests",
+   "command": "python3 -m unittest discover -s tests",
+   "result": "588 tests OK",
+   "exit": 0,
+   "duration_s": 35.1
+  },
+  {
+   "name": "benchmarks",
+   "command": "python3 -m benchmarks.harness --all",
+   "result": "45 PASS / 0 FAIL / 1 INCONCLUSIVE",
+   "exit": 0
+  }
+ ]
+}
