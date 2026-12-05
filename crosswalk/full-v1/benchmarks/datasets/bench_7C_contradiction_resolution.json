@@ -1,0 +1,857 @@
+{
+  "header": {
+    "algorithm": "7C \u2014 Regulatory Contradiction Resolution (algorithms/contradiction_resolution.py)",
+    "baseline": "Naive: every apparent contradiction is a genuine conflict (13 pairs -> 13 genuine). The resolver must dispose 11 of them without declaring a conflict.",
+    "dataset": "bench_7C_contradiction_resolution",
+    "ground_truth_methodology": "Every expected outcome was derived BY HAND from the fixture construction and the engine's ordered rules (module docstring). SYN-C9 is the positive genuine case: the prohibition sentence ('must not retain incident logs') and the obligation sentence ('must retain incident logs') govern the same record noun within the modal's word window. SYN-C12 is the numeric genuine case: same modality, different values (1095 vs 1825 days) attached to the same record noun in both value contexts. SYN-C13 is the guard case: the shared noun 'disclosure' appears in a prohibition sentence about whistleblower disclosure, but the obligation sentence says 'disclose', not 'disclosure' (whole-word test), so no sentence-level modal conflict exists. Nothing was copied from the engine's output.",
+    "limits": "Synthetic fixtures only: norms are invented, and the genuine cases are constructed to pass the sentence-level test. The real-data numbers (1,002 pairs resolved: 394 scheduled, 272 different conduct, 206 different actor, 130 parallel duties, 0 genuine, 0 unresolved; 6 Phase 1 findings all NOT_A_CONTRADICTION) are asserted separately in tests/test_contradiction_resolution.py. A synthetic pass does not prove the resolver judges real legal conflicts.",
+    "purpose": "Hand-built norm pairs exercising every resolution rule in order, plus Phase 1 finding dispositions, plus the naive-baseline comparison.",
+    "reference_date": "2026-12-04",
+    "synthetic": true
+  },
+  "pairs": [
+    {
+      "pair_id": "SYN-C1",
+      "a": {
+        "req_id": "SYN-C1A",
+        "framework": "CA",
+        "jurisdiction": "Testland",
+        "authority": "binding_law",
+        "effective_from": "2024-01-01",
+        "effective_to": "2025-06-01",
+        "status": "superseded",
+        "scope": "providers",
+        "scope_contains": [],
+        "supersedes": null,
+        "superseded_by": "SYN-C1B",
+        "conduct": [
+          "retention"
+        ],
+        "record_nouns": [
+          "records"
+        ],
+        "actors": [
+          "provider"
+        ],
+        "modality": "obligation",
+        "values": [],
+        "text": "Providers must retain records for 3 years.",
+        "value_contexts": []
+      },
+      "b": {
+        "req_id": "SYN-C1B",
+        "framework": "CA",
+        "jurisdiction": "Testland",
+        "authority": "binding_law",
+        "effective_from": "2025-06-01",
+        "effective_to": null,
+        "status": "in_effect",
+        "scope": "providers",
+        "scope_contains": [],
+        "supersedes": "SYN-C1A",
+        "superseded_by": null,
+        "conduct": [
+          "retention"
+        ],
+        "record_nouns": [
+          "records"
+        ],
+        "actors": [
+          "provider"
+        ],
+        "modality": "obligation",
+        "values": [],
+        "text": "Providers must retain records for 5 years.",
+        "value_contexts": []
+      },
+      "expected_outcome": "RESOLVED_BY_SUPERSESSION",
+      "expected_prevailing": "SYN-C1B"
+    },
+    {
+      "pair_id": "SYN-C2",
+      "a": {
+        "req_id": "SYN-C2A",
+        "framework": "CA",
+        "jurisdiction": "California",
+        "authority": "binding_law",
+        "effective_from": "2026-01-01",
+        "effective_to": null,
+        "status": "in_effect",
+        "scope": "providers",
+        "scope_contains": [],
+        "supersedes": null,
+        "superseded_by": null,
+        "conduct": [
+          "retention"
+        ],
+        "record_nouns": [
+          "records"
+        ],
+        "actors": [
+          "provider"
+        ],
+        "modality": "obligation",
+        "values": [],
+        "text": "Providers must retain records for 5 years.",
+        "value_contexts": []
+      },
+      "b": {
+        "req_id": "SYN-C2B",
+        "framework": "EU",
+        "jurisdiction": "European Union",
+        "authority": "binding_law",
+        "effective_from": "2026-01-01",
+        "effective_to": null,
+        "status": "in_effect",
+        "scope": "providers",
+        "scope_contains": [],
+        "supersedes": null,
+        "superseded_by": null,
+        "conduct": [
+          "documentation"
+        ],
+        "record_nouns": [
+          "policy"
+        ],
+        "actors": [
+          "provider"
+        ],
+        "modality": "obligation",
+        "values": [],
+        "text": "Providers must maintain a policy.",
+        "value_contexts": []
+      },
+      "expected_outcome": "NOT_A_CONFLICT_DIFFERENT_CONDUCT",
+      "expected_prevailing": null
+    },
+    {
+      "pair_id": "SYN-C3",
+      "a": {
+        "req_id": "SYN-C3A",
+        "framework": "CA",
+        "jurisdiction": "California",
+        "authority": "binding_law",
+        "effective_from": "2026-01-01",
+        "effective_to": null,
+        "status": "in_effect",
+        "scope": "providers",
+        "scope_contains": [],
+        "supersedes": null,
+        "superseded_by": null,
+        "conduct": [
+          "retention"
+        ],
+        "record_nouns": [
+          "records"
+        ],
+        "actors": [
+          "provider"
+        ],
+        "modality": "obligation",
+        "values": [],
+        "text": "Providers must retain records for 5 years.",
+        "value_contexts": []
+      },
+      "b": {
+        "req_id": "SYN-C3B",
+        "framework": "EU",
+        "jurisdiction": "European Union",
+        "authority": "binding_law",
+        "effective_from": "2026-01-01",
+        "effective_to": null,
+        "status": "in_effect",
+        "scope": "deployers",
+        "scope_contains": [],
+        "supersedes": null,
+        "superseded_by": null,
+        "conduct": [
+          "retention"
+        ],
+        "record_nouns": [
+          "records"
+        ],
+        "actors": [
+          "deployer"
+        ],
+        "modality": "obligation",
+        "values": [],
+        "text": "Deployers must retain records for 5 years.",
+        "value_contexts": []
+      },
+      "expected_outcome": "NOT_A_CONFLICT_DIFFERENT_ACTOR",
+      "expected_prevailing": null
+    },
+    {
+      "pair_id": "SYN-C4",
+      "a": {
+        "req_id": "SYN-C4A",
+        "framework": "CO",
+        "jurisdiction": "Colorado",
+        "authority": "binding_law",
+        "effective_from": "2026-01-01",
+        "effective_to": null,
+        "status": "stayed",
+        "scope": "developers",
+        "scope_contains": [],
+        "supersedes": null,
+        "superseded_by": null,
+        "conduct": [
+          "retention"
+        ],
+        "record_nouns": [
+          "records"
+        ],
+        "actors": [
+          "developer"
+        ],
+        "modality": "obligation",
+        "values": [],
+        "text": "Developers must retain records for 5 years.",
+        "value_contexts": []
+      },
+      "b": {
+        "req_id": "SYN-C4B",
+        "framework": "EU",
+        "jurisdiction": "European Union",
+        "authority": "binding_law",
+        "effective_from": "2026-01-01",
+        "effective_to": null,
+        "status": "in_effect",
+        "scope": "developers",
+        "scope_contains": [],
+        "supersedes": null,
+        "superseded_by": null,
+        "conduct": [
+          "retention"
+        ],
+        "record_nouns": [
+          "records"
+        ],
+        "actors": [
+          "developer"
+        ],
+        "modality": "obligation",
+        "values": [],
+        "text": "Developers must retain records for 3 years.",
+        "value_contexts": []
+      },
+      "expected_outcome": "SUSPENDED_LITIGATION",
+      "expected_prevailing": null
+    },
+    {
+      "pair_id": "SYN-C5",
+      "a": {
+        "req_id": "SYN-C5A",
+        "framework": "CO",
+        "jurisdiction": "Colorado",
+        "authority": "binding_law",
+        "effective_from": "2027-01-01",
+        "effective_to": null,
+        "status": "not_yet_effective",
+        "scope": "developers",
+        "scope_contains": [],
+        "supersedes": null,
+        "superseded_by": null,
+        "conduct": [
+          "retention"
+        ],
+        "record_nouns": [
+          "records"
+        ],
+        "actors": [
+          "developer"
+        ],
+        "modality": "obligation",
+        "values": [],
+        "text": "Developers must retain records for 5 years.",
+        "value_contexts": []
+      },
+      "b": {
+        "req_id": "SYN-C5B",
+        "framework": "EU",
+        "jurisdiction": "European Union",
+        "authority": "binding_law",
+        "effective_from": "2026-01-01",
+        "effective_to": null,
+        "status": "in_effect",
+        "scope": "developers",
+        "scope_contains": [],
+        "supersedes": null,
+        "superseded_by": null,
+        "conduct": [
+          "retention"
+        ],
+        "record_nouns": [
+          "records"
+        ],
+        "actors": [
+          "developer"
+        ],
+        "modality": "obligation",
+        "values": [],
+        "text": "Developers must retain records for 3 years.",
+        "value_contexts": []
+      },
+      "expected_outcome": "SCHEDULED_NOT_CONFLICTING",
+      "expected_prevailing": null
+    },
+    {
+      "pair_id": "SYN-C6",
+      "a": {
+        "req_id": "SYN-C6A",
+        "framework": "CA",
+        "jurisdiction": "Testland",
+        "authority": "binding_law",
+        "effective_from": "2026-01-01",
+        "effective_to": null,
+        "status": "in_effect",
+        "scope": "providers",
+        "scope_contains": [],
+        "supersedes": null,
+        "superseded_by": null,
+        "conduct": [
+          "retention"
+        ],
+        "record_nouns": [
+          "records"
+        ],
+        "actors": [
+          "provider"
+        ],
+        "modality": "obligation",
+        "values": [],
+        "text": "Providers must retain records for 5 years.",
+        "value_contexts": []
+      },
+      "b": {
+        "req_id": "SYN-C6B",
+        "framework": "CA",
+        "jurisdiction": "Testland",
+        "authority": "guidance",
+        "effective_from": "2026-01-01",
+        "effective_to": null,
+        "status": "in_effect",
+        "scope": "providers",
+        "scope_contains": [],
+        "supersedes": null,
+        "superseded_by": null,
+        "conduct": [
+          "retention"
+        ],
+        "record_nouns": [
+          "records"
+        ],
+        "actors": [
+          "provider"
+        ],
+        "modality": "obligation",
+        "values": [],
+        "text": "Providers should retain records for 3 years.",
+        "value_contexts": []
+      },
+      "expected_outcome": "RESOLVED_BY_AUTHORITY",
+      "expected_prevailing": "SYN-C6A"
+    },
+    {
+      "pair_id": "SYN-C7",
+      "a": {
+        "req_id": "SYN-C7A",
+        "framework": "CA",
+        "jurisdiction": "Testland",
+        "authority": "binding_law",
+        "effective_from": "2026-01-01",
+        "effective_to": null,
+        "status": "in_effect",
+        "scope": "all providers",
+        "scope_contains": [
+          "SYN-C7B"
+        ],
+        "supersedes": null,
+        "superseded_by": null,
+        "conduct": [
+          "retention"
+        ],
+        "record_nouns": [
+          "records"
+        ],
+        "actors": [
+          "provider"
+        ],
+        "modality": "obligation",
+        "values": [],
+        "text": "Providers must retain records for 5 years.",
+        "value_contexts": []
+      },
+      "b": {
+        "req_id": "SYN-C7B",
+        "framework": "CA",
+        "jurisdiction": "Testland",
+        "authority": "binding_law",
+        "effective_from": "2026-01-01",
+        "effective_to": null,
+        "status": "in_effect",
+        "scope": "providers of high-risk systems",
+        "scope_contains": [],
+        "supersedes": null,
+        "superseded_by": null,
+        "conduct": [
+          "retention"
+        ],
+        "record_nouns": [
+          "records"
+        ],
+        "actors": [
+          "provider"
+        ],
+        "modality": "obligation",
+        "values": [],
+        "text": "Providers of high-risk systems must retain records for 7 years.",
+        "value_contexts": []
+      },
+      "expected_outcome": "RESOLVED_BY_SCOPE",
+      "expected_prevailing": "SYN-C7B"
+    },
+    {
+      "pair_id": "SYN-C8",
+      "a": {
+        "req_id": "SYN-C8A",
+        "framework": "CA",
+        "jurisdiction": "Testland",
+        "authority": "binding_law",
+        "effective_from": "2025-01-01",
+        "effective_to": null,
+        "status": "in_effect",
+        "scope": "providers",
+        "scope_contains": [],
+        "supersedes": null,
+        "superseded_by": null,
+        "conduct": [
+          "retention"
+        ],
+        "record_nouns": [
+          "records"
+        ],
+        "actors": [
+          "provider"
+        ],
+        "modality": "obligation",
+        "values": [],
+        "text": "Providers must retain records for 3 years.",
+        "value_contexts": []
+      },
+      "b": {
+        "req_id": "SYN-C8B",
+        "framework": "CA",
+        "jurisdiction": "Testland",
+        "authority": "binding_law",
+        "effective_from": "2026-01-01",
+        "effective_to": null,
+        "status": "in_effect",
+        "scope": "providers",
+        "scope_contains": [],
+        "supersedes": null,
+        "superseded_by": null,
+        "conduct": [
+          "retention"
+        ],
+        "record_nouns": [
+          "records"
+        ],
+        "actors": [
+          "provider"
+        ],
+        "modality": "obligation",
+        "values": [],
+        "text": "Providers must retain records for 5 years.",
+        "value_contexts": []
+      },
+      "expected_outcome": "RESOLVED_BY_RECENCY",
+      "expected_prevailing": "SYN-C8B"
+    },
+    {
+      "pair_id": "SYN-C9",
+      "a": {
+        "req_id": "SYN-C9A",
+        "framework": "CA",
+        "jurisdiction": "California",
+        "authority": "binding_law",
+        "effective_from": "2026-01-01",
+        "effective_to": null,
+        "status": "in_effect",
+        "scope": "providers",
+        "scope_contains": [],
+        "supersedes": null,
+        "superseded_by": null,
+        "conduct": [
+          "retention"
+        ],
+        "record_nouns": [
+          "incident logs"
+        ],
+        "actors": [
+          "provider"
+        ],
+        "modality": "prohibition",
+        "values": [],
+        "text": "Providers must not retain incident logs for more than 3 years.",
+        "value_contexts": []
+      },
+      "b": {
+        "req_id": "SYN-C9B",
+        "framework": "EU",
+        "jurisdiction": "European Union",
+        "authority": "binding_law",
+        "effective_from": "2026-01-01",
+        "effective_to": null,
+        "status": "in_effect",
+        "scope": "providers",
+        "scope_contains": [],
+        "supersedes": null,
+        "superseded_by": null,
+        "conduct": [
+          "retention"
+        ],
+        "record_nouns": [
+          "incident logs"
+        ],
+        "actors": [
+          "provider"
+        ],
+        "modality": "obligation",
+        "values": [],
+        "text": "Providers must retain incident logs for 5 years.",
+        "value_contexts": []
+      },
+      "expected_outcome": "GENUINE_CONFLICT",
+      "expected_prevailing": null
+    },
+    {
+      "pair_id": "SYN-C10",
+      "a": {
+        "req_id": "SYN-C10A",
+        "framework": "CA",
+        "jurisdiction": "California",
+        "authority": "binding_law",
+        "effective_from": "2026-01-01",
+        "effective_to": null,
+        "status": "in_effect",
+        "scope": "providers",
+        "scope_contains": [],
+        "supersedes": null,
+        "superseded_by": null,
+        "conduct": [
+          "retention"
+        ],
+        "record_nouns": [
+          "records"
+        ],
+        "actors": [
+          "provider"
+        ],
+        "modality": "obligation",
+        "values": [
+          1825
+        ],
+        "text": "Providers must retain records for 5 years.",
+        "value_contexts": []
+      },
+      "b": {
+        "req_id": "SYN-C10B",
+        "framework": "EU",
+        "jurisdiction": "European Union",
+        "authority": "binding_law",
+        "effective_from": "2026-01-01",
+        "effective_to": null,
+        "status": "in_effect",
+        "scope": "providers",
+        "scope_contains": [],
+        "supersedes": null,
+        "superseded_by": null,
+        "conduct": [
+          "retention"
+        ],
+        "record_nouns": [
+          "records"
+        ],
+        "actors": [
+          "provider"
+        ],
+        "modality": "obligation",
+        "values": [
+          1825
+        ],
+        "text": "Providers must retain records for 5 years.",
+        "value_contexts": []
+      },
+      "expected_outcome": "NOT_A_CONFLICT_PARALLEL_DUTIES",
+      "expected_prevailing": null
+    },
+    {
+      "pair_id": "SYN-C11",
+      "a": {
+        "req_id": "SYN-C11A",
+        "framework": "CA",
+        "jurisdiction": "Testland",
+        "authority": "binding_law",
+        "effective_from": "2026-01-01",
+        "effective_to": null,
+        "status": "in_effect",
+        "scope": "providers",
+        "scope_contains": [],
+        "supersedes": null,
+        "superseded_by": null,
+        "conduct": [
+          "retention"
+        ],
+        "record_nouns": [
+          "records"
+        ],
+        "actors": [
+          "provider"
+        ],
+        "modality": "obligation",
+        "values": [],
+        "text": "Providers must retain records for 5 years.",
+        "value_contexts": []
+      },
+      "b": {
+        "req_id": "SYN-C11B",
+        "framework": "CA",
+        "jurisdiction": "Testland",
+        "authority": "binding_law",
+        "effective_from": "2026-01-01",
+        "effective_to": null,
+        "status": "in_effect",
+        "scope": "providers",
+        "scope_contains": [],
+        "supersedes": null,
+        "superseded_by": null,
+        "conduct": [
+          "retention"
+        ],
+        "record_nouns": [
+          "records"
+        ],
+        "actors": [
+          "provider"
+        ],
+        "modality": "obligation",
+        "values": [],
+        "text": "Providers must retain records for 5 years.",
+        "value_contexts": []
+      },
+      "expected_outcome": "UNRESOLVED",
+      "expected_prevailing": null
+    },
+    {
+      "pair_id": "SYN-C12",
+      "a": {
+        "req_id": "SYN-C12A",
+        "framework": "CA",
+        "jurisdiction": "California",
+        "authority": "binding_law",
+        "effective_from": "2026-01-01",
+        "effective_to": null,
+        "status": "in_effect",
+        "scope": "providers",
+        "scope_contains": [],
+        "supersedes": null,
+        "superseded_by": null,
+        "conduct": [
+          "retention"
+        ],
+        "record_nouns": [
+          "assessment records"
+        ],
+        "actors": [
+          "provider"
+        ],
+        "modality": "obligation",
+        "values": [
+          1095
+        ],
+        "text": "Providers must retain assessment records for 3 years.",
+        "value_contexts": [
+          "Providers must retain assessment records for 3 years"
+        ]
+      },
+      "b": {
+        "req_id": "SYN-C12B",
+        "framework": "EU",
+        "jurisdiction": "European Union",
+        "authority": "binding_law",
+        "effective_from": "2026-01-01",
+        "effective_to": null,
+        "status": "in_effect",
+        "scope": "providers",
+        "scope_contains": [],
+        "supersedes": null,
+        "superseded_by": null,
+        "conduct": [
+          "retention"
+        ],
+        "record_nouns": [
+          "assessment records"
+        ],
+        "actors": [
+          "provider"
+        ],
+        "modality": "obligation",
+        "values": [
+          1825
+        ],
+        "text": "Providers must retain assessment records for 5 years.",
+        "value_contexts": [
+          "Providers must retain assessment records for 5 years"
+        ]
+      },
+      "expected_outcome": "GENUINE_CONFLICT",
+      "expected_prevailing": null
+    },
+    {
+      "pair_id": "SYN-C13",
+      "a": {
+        "req_id": "SYN-C13A",
+        "framework": "CA",
+        "jurisdiction": "California",
+        "authority": "binding_law",
+        "effective_from": "2026-01-01",
+        "effective_to": null,
+        "status": "in_effect",
+        "scope": "providers",
+        "scope_contains": [],
+        "supersedes": null,
+        "superseded_by": null,
+        "conduct": [
+          "documentation"
+        ],
+        "record_nouns": [
+          "disclosure"
+        ],
+        "actors": [
+          "provider"
+        ],
+        "modality": "prohibition",
+        "values": [],
+        "text": "A developer may not prevent a whistleblower disclosure.",
+        "value_contexts": []
+      },
+      "b": {
+        "req_id": "SYN-C13B",
+        "framework": "EU",
+        "jurisdiction": "European Union",
+        "authority": "binding_law",
+        "effective_from": "2026-01-01",
+        "effective_to": null,
+        "status": "in_effect",
+        "scope": "providers",
+        "scope_contains": [],
+        "supersedes": null,
+        "superseded_by": null,
+        "conduct": [
+          "documentation"
+        ],
+        "record_nouns": [
+          "disclosure"
+        ],
+        "actors": [
+          "provider"
+        ],
+        "modality": "obligation",
+        "values": [],
+        "text": "Providers must disclose AI interaction to natural persons.",
+        "value_contexts": []
+      },
+      "expected_outcome": "NOT_A_CONFLICT_PARALLEL_DUTIES",
+      "expected_prevailing": null
+    }
+  ],
+  "findings": [
+    {
+      "row_id": "SYN-X1 x A.5.1",
+      "req_id": "SYN-X1",
+      "control_id": "A.5.1",
+      "kind": "none_strength_substantive_evidence",
+      "fields": [
+        "Match_Strength",
+        "Evidence_Examples"
+      ],
+      "strength": "None",
+      "reason": "None verdict, but Evidence_Examples names concrete artifacts.",
+      "evidence": "risk register; policy document",
+      "expected_disposition": "NOT_A_CONTRADICTION"
+    },
+    {
+      "row_id": "SYN-X2 x A.5.1",
+      "req_id": "SYN-X2",
+      "control_id": "A.5.1",
+      "kind": "partial_strength_total_denial",
+      "fields": [
+        "Match_Strength",
+        "Gap"
+      ],
+      "strength": "Partial",
+      "reason": "Partial verdict, but Gap states the control addresses nothing.",
+      "evidence": "addresses nothing",
+      "expected_disposition": "REVIEW_ITEM_NOT_NORM_CONFLICT"
+    },
+    {
+      "row_id": "SYN-X3 x A.5.1",
+      "req_id": "SYN-X3",
+      "control_id": "A.5.1",
+      "kind": "duplicate_row_conflicting_strength",
+      "fields": [
+        "Req_ID",
+        "Control_ID",
+        "Match_Strength"
+      ],
+      "strength": "Partial",
+      "reason": "The same requirement x control pair carries conflicting verdicts.",
+      "evidence": "verdicts: None, Partial",
+      "expected_disposition": "DATA_CONFLICT"
+    },
+    {
+      "row_id": "SYN-X4 x A.6.1",
+      "req_id": "SYN-X4",
+      "control_id": "A.6.1",
+      "kind": "control_incompatible_requirements",
+      "fields": [
+        "Control_ID",
+        "Gap",
+        "Rationale"
+      ],
+      "strength": "Partial",
+      "reason": "Control claimed Partial for two requirements with opposite aspect claims.",
+      "evidence": "aspect(s): annual review",
+      "related_row_id": "SYN-X5 x A.6.1",
+      "related_req_id": "SYN-X5",
+      "expected_disposition": "NEEDS_ROWS"
+    }
+  ],
+  "ground_truth": {
+    "expected_counts_by_outcome": {
+      "RESOLVED_BY_SUPERSESSION": 1,
+      "NOT_A_CONFLICT_DIFFERENT_CONDUCT": 1,
+      "NOT_A_CONFLICT_DIFFERENT_ACTOR": 1,
+      "SUSPENDED_LITIGATION": 1,
+      "SCHEDULED_NOT_CONFLICTING": 1,
+      "RESOLVED_BY_AUTHORITY": 1,
+      "RESOLVED_BY_SCOPE": 1,
+      "RESOLVED_BY_RECENCY": 1,
+      "GENUINE_CONFLICT": 2,
+      "NOT_A_CONFLICT_PARALLEL_DUTIES": 2,
+      "UNRESOLVED": 1
+    },
+    "expected_genuine_pairs": [
+      "SYN-C12",
+      "SYN-C9"
+    ],
+    "naive_baseline_genuine": 13,
+    "expected_finding_dispositions": {
+      "SYN-X1 x A.5.1": "NOT_A_CONTRADICTION",
+      "SYN-X2 x A.5.1": "REVIEW_ITEM_NOT_NORM_CONFLICT",
+      "SYN-X3 x A.5.1": "DATA_CONFLICT",
+      "SYN-X4 x A.6.1": "NEEDS_ROWS"
+    }
+  }
+}

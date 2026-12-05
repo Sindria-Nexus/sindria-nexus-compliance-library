@@ -1,0 +1,507 @@
+{
+  "edges": [
+    {
+      "evidence": "FIPS 203 specifies ML-KEM (NIST announcement 13 Aug 2024).",
+      "id": "pqce000",
+      "provenance": {
+        "ref": "NIST announcement 13 Aug 2024",
+        "source_file": "pqc/graph/pqc_edges.json"
+      },
+      "source": "pqc-std-fips-203",
+      "target": "ALG-PQ-01",
+      "type": "STANDARDIZES"
+    },
+    {
+      "evidence": "FIPS 204 specifies ML-DSA (NIST announcement 13 Aug 2024).",
+      "id": "pqce001",
+      "provenance": {
+        "ref": "NIST announcement 13 Aug 2024",
+        "source_file": "pqc/graph/pqc_edges.json"
+      },
+      "source": "pqc-std-fips-204",
+      "target": "ALG-PQ-02",
+      "type": "STANDARDIZES"
+    },
+    {
+      "evidence": "FIPS 205 specifies SLH-DSA (NIST announcement 13 Aug 2024).",
+      "id": "pqce002",
+      "provenance": {
+        "ref": "NIST announcement 13 Aug 2024",
+        "source_file": "pqc/graph/pqc_edges.json"
+      },
+      "source": "pqc-std-fips-205",
+      "target": "ALG-PQ-03",
+      "type": "STANDARDIZES"
+    },
+    {
+      "evidence": "FIPS 206 (draft) specifies FN-DSA, derived from FALCON (NIST PQC project).",
+      "id": "pqce003",
+      "provenance": {
+        "ref": "NIST PQC project, selected-algorithms page",
+        "source_file": "pqc/graph/pqc_edges.json"
+      },
+      "source": "pqc-std-fips-206",
+      "target": "ALG-PQ-06",
+      "type": "STANDARDIZES"
+    },
+    {
+      "evidence": "SP 800-208 is the specification for LMS (NSA CNSA 2.0 FAQ v2.2).",
+      "id": "pqce004",
+      "provenance": {
+        "ref": "NSA CNSA 2.0 FAQ v2.2 Oct 2026",
+        "source_file": "pqc/graph/pqc_edges.json"
+      },
+      "source": "pqc-std-sp-800-208",
+      "target": "ALG-PQ-04",
+      "type": "STANDARDIZES"
+    },
+    {
+      "evidence": "SP 800-208 is the specification for XMSS (NSA CNSA 2.0 FAQ v2.2).",
+      "id": "pqce005",
+      "provenance": {
+        "ref": "NSA CNSA 2.0 FAQ v2.2 Oct 2026",
+        "source_file": "pqc/graph/pqc_edges.json"
+      },
+      "source": "pqc-std-sp-800-208",
+      "target": "ALG-PQ-05",
+      "type": "STANDARDIZES"
+    },
+    {
+      "evidence": "CNSA 2.0 approves ML-KEM-1024 for key establishment at all classification levels.",
+      "id": "pqce006",
+      "parameter_set": "ML-KEM-1024",
+      "provenance": {
+        "ref": "NSA CNSA 2.0 FAQ v2.2 Oct 2026",
+        "source_file": "pqc/graph/pqc_edges.json"
+      },
+      "source": "pqc-std-cnsa-2-0",
+      "target": "ALG-PQ-01",
+      "type": "APPROVES"
+    },
+    {
+      "evidence": "CNSA 2.0 approves ML-DSA-87 for digital signatures at all classification levels.",
+      "id": "pqce007",
+      "parameter_set": "ML-DSA-87",
+      "provenance": {
+        "ref": "NSA CNSA 2.0 FAQ v2.2 Oct 2026",
+        "source_file": "pqc/graph/pqc_edges.json"
+      },
+      "source": "pqc-std-cnsa-2-0",
+      "target": "ALG-PQ-02",
+      "type": "APPROVES"
+    },
+    {
+      "evidence": "CNSA 2.0 approves LMS for firmware/software signing (SHA-256/192 preferred).",
+      "id": "pqce008",
+      "parameter_set": "LMS SHA-256/192 (preferred)",
+      "provenance": {
+        "ref": "NSA CNSA 2.0 FAQ v2.2 Oct 2026",
+        "source_file": "pqc/graph/pqc_edges.json"
+      },
+      "source": "pqc-std-cnsa-2-0",
+      "target": "ALG-PQ-04",
+      "type": "APPROVES"
+    },
+    {
+      "evidence": "CNSA 2.0 approves XMSS for firmware/software signing.",
+      "id": "pqce009",
+      "parameter_set": null,
+      "provenance": {
+        "ref": "NSA CNSA 2.0 FAQ v2.2 Oct 2026",
+        "source_file": "pqc/graph/pqc_edges.json"
+      },
+      "source": "pqc-std-cnsa-2-0",
+      "target": "ALG-PQ-05",
+      "type": "APPROVES"
+    },
+    {
+      "evidence": "SLH-DSA is not part of CNSA 2.0 and is not approved for any use in NSS (NSA FAQ v2.2).",
+      "id": "pqce010",
+      "provenance": {
+        "ref": "NSA CNSA 2.0 FAQ v2.2 Oct 2026",
+        "source_file": "pqc/graph/pqc_edges.json"
+      },
+      "source": "pqc-std-cnsa-2-0",
+      "target": "ALG-PQ-03",
+      "type": "EXCLUDES"
+    },
+    {
+      "evidence": "ML-KEM replaces RSA key exchange (FIPS 203 description).",
+      "id": "pqce011",
+      "provenance": {
+        "ref": "NIST announcement 13 Aug 2024",
+        "source_file": "pqc/graph/pqc_edges.json"
+      },
+      "source": "ALG-PQ-01",
+      "target": "ALG-CL-02",
+      "type": "REPLACES"
+    },
+    {
+      "evidence": "ML-KEM replaces ECDH key exchange (FIPS 203 description).",
+      "id": "pqce012",
+      "provenance": {
+        "ref": "NIST announcement 13 Aug 2024",
+        "source_file": "pqc/graph/pqc_edges.json"
+      },
+      "source": "ALG-PQ-01",
+      "target": "ALG-CL-04",
+      "type": "REPLACES"
+    },
+    {
+      "evidence": "ML-KEM replaces finite-field Diffie-Hellman key exchange (FIPS 203 description).",
+      "id": "pqce013",
+      "provenance": {
+        "ref": "NIST announcement 13 Aug 2024",
+        "source_file": "pqc/graph/pqc_edges.json"
+      },
+      "source": "ALG-PQ-01",
+      "target": "ALG-CL-03",
+      "type": "REPLACES"
+    },
+    {
+      "evidence": "ML-KEM replaces MQV key establishment (IR 8547 groups MQV with the classical key-establishment schemes ML-KEM supersedes).",
+      "id": "pqce014",
+      "provenance": {
+        "ref": "NIST IR 8547 final 27 Oct 2026",
+        "source_file": "pqc/graph/pqc_edges.json"
+      },
+      "source": "ALG-PQ-01",
+      "target": "ALG-CL-05",
+      "type": "REPLACES"
+    },
+    {
+      "evidence": "ML-DSA replaces RSA signatures (FIPS 204 description).",
+      "id": "pqce015",
+      "provenance": {
+        "ref": "NIST announcement 13 Aug 2024",
+        "source_file": "pqc/graph/pqc_edges.json"
+      },
+      "source": "ALG-PQ-02",
+      "target": "ALG-CL-01",
+      "type": "REPLACES"
+    },
+    {
+      "evidence": "ML-DSA replaces ECDSA signatures (FIPS 204 description).",
+      "id": "pqce016",
+      "provenance": {
+        "ref": "NIST announcement 13 Aug 2024",
+        "source_file": "pqc/graph/pqc_edges.json"
+      },
+      "source": "ALG-PQ-02",
+      "target": "ALG-CL-07",
+      "type": "REPLACES"
+    },
+    {
+      "evidence": "ML-DSA replaces EdDSA signatures (FIPS 204 description).",
+      "id": "pqce017",
+      "provenance": {
+        "ref": "NIST announcement 13 Aug 2024",
+        "source_file": "pqc/graph/pqc_edges.json"
+      },
+      "source": "ALG-PQ-02",
+      "target": "ALG-CL-08",
+      "type": "REPLACES"
+    },
+    {
+      "evidence": "SLH-DSA replaces RSA signatures (FIPS 205 description).",
+      "id": "pqce018",
+      "provenance": {
+        "ref": "NIST announcement 13 Aug 2024",
+        "source_file": "pqc/graph/pqc_edges.json"
+      },
+      "source": "ALG-PQ-03",
+      "target": "ALG-CL-01",
+      "type": "REPLACES"
+    },
+    {
+      "evidence": "SLH-DSA replaces ECDSA signatures (FIPS 205 description).",
+      "id": "pqce019",
+      "provenance": {
+        "ref": "NIST announcement 13 Aug 2024",
+        "source_file": "pqc/graph/pqc_edges.json"
+      },
+      "source": "ALG-PQ-03",
+      "target": "ALG-CL-07",
+      "type": "REPLACES"
+    },
+    {
+      "evidence": "SLH-DSA replaces EdDSA signatures (FIPS 205 description).",
+      "id": "pqce020",
+      "provenance": {
+        "ref": "NIST announcement 13 Aug 2024",
+        "source_file": "pqc/graph/pqc_edges.json"
+      },
+      "source": "ALG-PQ-03",
+      "target": "ALG-CL-08",
+      "type": "REPLACES"
+    },
+    {
+      "evidence": "HQC was selected as a backup to ML-KEM on different mathematics (NIST announcement 11 Mar 2025).",
+      "id": "pqce021",
+      "provenance": {
+        "ref": "NIST announcement 11 Mar 2025",
+        "source_file": "pqc/graph/pqc_edges.json"
+      },
+      "source": "ALG-PQ-07",
+      "target": "ALG-PQ-01",
+      "type": "BACKUP_FOR"
+    },
+    {
+      "evidence": "SLH-DSA is the conservative hash-based backup to the lattice-based ML-DSA (FIPS 205 description; NIST keeps it as the fallback if lattices are broken).",
+      "id": "pqce022",
+      "provenance": {
+        "ref": "NIST announcement 13 Aug 2024",
+        "source_file": "pqc/graph/pqc_edges.json"
+      },
+      "source": "ALG-PQ-03",
+      "target": "ALG-PQ-02",
+      "type": "BACKUP_FOR"
+    },
+    {
+      "evidence": "ML-KEM is a key-encapsulation mechanism (FIPS 203).",
+      "id": "pqce023",
+      "provenance": {
+        "ref": "NIST announcement 13 Aug 2024",
+        "source_file": "pqc/graph/pqc_edges.json"
+      },
+      "source": "ALG-PQ-01",
+      "target": "pqc-cat-key-establishment",
+      "type": "IN_CATEGORY"
+    },
+    {
+      "evidence": "ML-DSA is a digital signature algorithm (FIPS 204).",
+      "id": "pqce024",
+      "provenance": {
+        "ref": "NIST announcement 13 Aug 2024",
+        "source_file": "pqc/graph/pqc_edges.json"
+      },
+      "source": "ALG-PQ-02",
+      "target": "pqc-cat-digital-signature",
+      "type": "IN_CATEGORY"
+    },
+    {
+      "evidence": "SLH-DSA is a digital signature algorithm (FIPS 205).",
+      "id": "pqce025",
+      "provenance": {
+        "ref": "NIST announcement 13 Aug 2024",
+        "source_file": "pqc/graph/pqc_edges.json"
+      },
+      "source": "ALG-PQ-03",
+      "target": "pqc-cat-digital-signature",
+      "type": "IN_CATEGORY"
+    },
+    {
+      "evidence": "FN-DSA is a digital signature algorithm (FIPS 206 draft).",
+      "id": "pqce026",
+      "provenance": {
+        "ref": "NIST PQC project, selected-algorithms page",
+        "source_file": "pqc/graph/pqc_edges.json"
+      },
+      "source": "ALG-PQ-06",
+      "target": "pqc-cat-digital-signature",
+      "type": "IN_CATEGORY"
+    },
+    {
+      "evidence": "HQC is a key-encapsulation mechanism (NIST announcement 11 Mar 2025).",
+      "id": "pqce027",
+      "provenance": {
+        "ref": "NIST announcement 11 Mar 2025",
+        "source_file": "pqc/graph/pqc_edges.json"
+      },
+      "source": "ALG-PQ-07",
+      "target": "pqc-cat-key-establishment",
+      "type": "IN_CATEGORY"
+    },
+    {
+      "evidence": "LMS is a digital signature scheme (SP 800-208).",
+      "id": "pqce028",
+      "provenance": {
+        "ref": "NSA CNSA 2.0 FAQ v2.2 Oct 2026",
+        "source_file": "pqc/graph/pqc_edges.json"
+      },
+      "source": "ALG-PQ-04",
+      "target": "pqc-cat-digital-signature",
+      "type": "IN_CATEGORY"
+    },
+    {
+      "evidence": "XMSS is a digital signature scheme (SP 800-208).",
+      "id": "pqce029",
+      "provenance": {
+        "ref": "NSA CNSA 2.0 FAQ v2.2 Oct 2026",
+        "source_file": "pqc/graph/pqc_edges.json"
+      },
+      "source": "ALG-PQ-05",
+      "target": "pqc-cat-digital-signature",
+      "type": "IN_CATEGORY"
+    },
+    {
+      "evidence": "RSA is used for digital signatures (FIPS 186-5).",
+      "id": "pqce030",
+      "provenance": {
+        "ref": "NIST announcement 13 Aug 2024 (FIPS 204/205 replace RSA signatures)",
+        "source_file": "pqc/graph/pqc_edges.json"
+      },
+      "source": "ALG-CL-01",
+      "target": "pqc-cat-digital-signature",
+      "type": "IN_CATEGORY"
+    },
+    {
+      "evidence": "RSA is used for key establishment / key transport (SP 800-56B).",
+      "id": "pqce031",
+      "provenance": {
+        "ref": "NIST announcement 13 Aug 2024 (FIPS 203 replaces RSA key exchange)",
+        "source_file": "pqc/graph/pqc_edges.json"
+      },
+      "source": "ALG-CL-02",
+      "target": "pqc-cat-key-establishment",
+      "type": "IN_CATEGORY"
+    },
+    {
+      "evidence": "ECDSA is a digital signature algorithm (FIPS 186-5).",
+      "id": "pqce032",
+      "provenance": {
+        "ref": "NIST IR 8547 final 27 Oct 2026",
+        "source_file": "pqc/graph/pqc_edges.json"
+      },
+      "source": "ALG-CL-07",
+      "target": "pqc-cat-digital-signature",
+      "type": "IN_CATEGORY"
+    },
+    {
+      "evidence": "EdDSA is a digital signature algorithm (FIPS 186-5).",
+      "id": "pqce033",
+      "provenance": {
+        "ref": "NIST IR 8547 final 27 Oct 2026",
+        "source_file": "pqc/graph/pqc_edges.json"
+      },
+      "source": "ALG-CL-08",
+      "target": "pqc-cat-digital-signature",
+      "type": "IN_CATEGORY"
+    },
+    {
+      "evidence": "ECDH is a key-establishment scheme (SP 800-56A).",
+      "id": "pqce034",
+      "provenance": {
+        "ref": "NIST announcement 13 Aug 2024",
+        "source_file": "pqc/graph/pqc_edges.json"
+      },
+      "source": "ALG-CL-04",
+      "target": "pqc-cat-key-establishment",
+      "type": "IN_CATEGORY"
+    },
+    {
+      "evidence": "Finite-field Diffie-Hellman is a key-establishment scheme (SP 800-56A).",
+      "id": "pqce035",
+      "provenance": {
+        "ref": "NIST announcement 13 Aug 2024",
+        "source_file": "pqc/graph/pqc_edges.json"
+      },
+      "source": "ALG-CL-03",
+      "target": "pqc-cat-key-establishment",
+      "type": "IN_CATEGORY"
+    },
+    {
+      "evidence": "MQV is a key-establishment scheme (SP 800-56A).",
+      "id": "pqce036",
+      "provenance": {
+        "ref": "NIST IR 8547 final 27 Oct 2026",
+        "source_file": "pqc/graph/pqc_edges.json"
+      },
+      "source": "ALG-CL-05",
+      "target": "pqc-cat-key-establishment",
+      "type": "IN_CATEGORY"
+    },
+    {
+      "evidence": "IR 8547 final: RSA deprecated after 2030 at every approved strength, disallowed after 2035.",
+      "id": "pqce037",
+      "provenance": {
+        "ref": "NIST IR 8547 final 27 Oct 2026",
+        "source_file": "pqc/graph/pqc_edges.json"
+      },
+      "source": "pqc-std-nist-ir-8547",
+      "target": "ALG-CL-01",
+      "type": "DEPRECATES"
+    },
+    {
+      "evidence": "IR 8547 final: RSA deprecated after 2030 at every approved strength, disallowed after 2035.",
+      "id": "pqce043",
+      "provenance": {
+        "ref": "NIST IR 8547 final 27 Oct 2026",
+        "source_file": "pqc/graph/pqc_edges.json"
+      },
+      "source": "pqc-std-nist-ir-8547",
+      "target": "ALG-CL-02",
+      "type": "DEPRECATES"
+    },
+    {
+      "evidence": "IR 8547 final: ECDSA deprecated after 2030 at every approved strength, disallowed after 2035.",
+      "id": "pqce038",
+      "provenance": {
+        "ref": "NIST IR 8547 final 27 Oct 2026",
+        "source_file": "pqc/graph/pqc_edges.json"
+      },
+      "source": "pqc-std-nist-ir-8547",
+      "target": "ALG-CL-07",
+      "type": "DEPRECATES"
+    },
+    {
+      "evidence": "IR 8547 final: EdDSA deprecated after 2030, disallowed after 2035.",
+      "id": "pqce039",
+      "provenance": {
+        "ref": "NIST IR 8547 final 27 Oct 2026",
+        "source_file": "pqc/graph/pqc_edges.json"
+      },
+      "source": "pqc-std-nist-ir-8547",
+      "target": "ALG-CL-08",
+      "type": "DEPRECATES"
+    },
+    {
+      "evidence": "IR 8547 final: ECDH deprecated after 2030 at every approved strength, disallowed after 2035.",
+      "id": "pqce040",
+      "provenance": {
+        "ref": "NIST IR 8547 final 27 Oct 2026",
+        "source_file": "pqc/graph/pqc_edges.json"
+      },
+      "source": "pqc-std-nist-ir-8547",
+      "target": "ALG-CL-04",
+      "type": "DEPRECATES"
+    },
+    {
+      "evidence": "IR 8547 final: finite-field Diffie-Hellman deprecated after 2030 at every approved strength, disallowed after 2035.",
+      "id": "pqce041",
+      "provenance": {
+        "ref": "NIST IR 8547 final 27 Oct 2026",
+        "source_file": "pqc/graph/pqc_edges.json"
+      },
+      "source": "pqc-std-nist-ir-8547",
+      "target": "ALG-CL-03",
+      "type": "DEPRECATES"
+    },
+    {
+      "evidence": "IR 8547 final: MQV deprecated after 2030 at every approved strength, disallowed after 2035.",
+      "id": "pqce042",
+      "provenance": {
+        "ref": "NIST IR 8547 final 27 Oct 2026",
+        "source_file": "pqc/graph/pqc_edges.json"
+      },
+      "source": "pqc-std-nist-ir-8547",
+      "target": "ALG-CL-05",
+      "type": "DEPRECATES"
+    },
+    {
+      "evidence": "NIST selected HQC as the fifth algorithm for standardisation on 11 Mar 2025 (announcement, not a FIPS — HQC has no standard yet).",
+      "id": "pqce044",
+      "provenance": {
+        "ref": "NIST announcement 11 Mar 2025: HQC selected as the fifth algorithm for standardisation",
+        "source_file": "pqc/graph/pqc_edges.json"
+      },
+      "source": "pqc-std-hqc-selection",
+      "target": "ALG-PQ-07",
+      "type": "SELECTS"
+    }
+  ],
+  "fragment": "pqc",
+  "fragment_version": "7.1.0",
+  "note": "PQC graph fragment edges for Pass 7.1 Workstream A. The edge types STANDARDIZES, APPROVES, EXCLUDES, REPLACES, BACKUP_FOR, IN_CATEGORY, DEPRECATES and SELECTS are PROPOSALS for a future schema v3 (see pqc/graph/GRAPH_INTEGRATION.md); none is a schema v2 edge type and this fragment does not claim otherwise. SELECTS was added in Pass 7.2 (coordinator decision on Phase 8 defect D-2): a selection announcement selects an algorithm for standardisation but does not specify it, so STANDARDIZES would misrepresent the relationship. No edge touches a base-graph node: cross-links to ISO items / requirements arrive with the Workstream X crosswalk rows.",
+  "reference_date": "2026-12-04"
+}

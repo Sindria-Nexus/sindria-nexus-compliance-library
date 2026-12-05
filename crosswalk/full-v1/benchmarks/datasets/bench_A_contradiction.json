@@ -1,0 +1,212 @@
+{
+"ground_truth": {
+"baseline_phase1": {
+"f1": "1/2",
+"findings_found": 4,
+"precision": "1/1",
+"recall": "1/3"
+},
+"expected_counts_by_layer": {
+"cross_row": 3,
+"extended_row_level": 3,
+"phase1_row_level": 4
+},
+"expected_counts_by_severity": {
+"HIGH": 2,
+"LOW": 3,
+"MEDIUM": 5
+},
+"expected_findings": [
+[
+"CA-SYN-A1 x A.5.1",
+"partial_strength_total_denial"
+],
+[
+"CA-SYN-A2 x A.5.1",
+"none_strength_partial_help"
+],
+[
+"CA-SYN-A2 x A.5.1",
+"evidence_gap_conflict"
+],
+[
+"CA-SYN-A3 x A.5.1",
+"partial_strength_no_evidence"
+],
+[
+"CA-SYN-A4 x A.5.1",
+"missing_evidence"
+],
+[
+"CA-SYN-A5 x A.5.1",
+"unsupported_compliance_claim"
+],
+[
+"CA-SYN-A6 x A.5.1",
+"duplicate_row_conflicting_strength"
+],
+[
+"CA-SYN-A7 x A.6.1",
+"control_incompatible_requirements"
+],
+[
+"CA-SYN-A9 x A.5.2",
+"equivalent_classification_conflict"
+]
+],
+"f1": "1/1",
+"false_negatives": [],
+"false_positives": [],
+"precision": "1/1",
+"recall": "1/1",
+"true_negatives": [
+"CA-SYN-A10 x A.5.3",
+"CA-SYN-A11 x A.5.1",
+"CA-SYN-A12 x A.5.1"
+]
+},
+"header": {
+"algorithm": "A \u2014 Contradiction Intelligence Engine (algorithms/contradiction.py)",
+"baseline": "Pass 7 Phase 1 detect_contradictions() on the same rows finds 4 findings (3 unique (row_id, kind) pairs: A1 partial_strength_total_denial, A2 none_strength_partial_help twice \u2014 once for Gap, once for Rationale \u2014 and A3 partial_strength_no_evidence): set-based precision 1/1, recall 1/3, F1 1/2. The engine must find all 9 unique pairs (10 findings counting the A2 double-fire) with no false positives: precision 1/1, recall 1/1, F1 1/1. The baseline gap (recall 1/3) is exactly the cross-row + extended-row coverage Phase 1 lacked.",
+"dataset": "bench_A_contradiction_intelligence",
+"expected_findings_count": 10,
+"ground_truth_methodology": "Each row was written to trigger exactly one documented rule (or none, for the true negatives). Row A2 deliberately carries TWO findings: its Gap claims partial help (none_strength_partial_help) AND its Evidence_Examples states no evidence exists (evidence_gap_conflict) \u2014 both rules fire on the same row by construction. Row A3's Rationale is deliberately neutral ('was evaluated') so that only partial_strength_no_evidence fires and not evidence_gap_conflict. Row A9 uses the phrase 'same duty as' (not 'is equivalent to') so that only the cross-row equivalence rule fires, not the row-level overstated_equivalence rule. Row A12 is the ART5-style guard: an aspect-specific denial ('does not prohibit') beside a partial-help claim must NOT flag. Finding counts are list counts: the A2 none_strength_partial_help rule fires once per field (Gap and Rationale), so the engine reports 10 findings for 9 unique (row_id, kind) pairs.",
+"limits": "Synthetic rows are short and unambiguous by construction; real prose is longer and noisier, so synthetic precision/recall do NOT transfer to real-world validity. The real-data check (387 rows) is reported separately: Phase 1 finds 6, extended finds 0, cross-row finds 0.",
+"purpose": "Synthetic mapping rows with KNOWN contradictions for the Contradiction Intelligence Engine. Every expected finding below was derived BY HAND from the dataset construction and the engine's documented rules (module docstring) \u2014 never by running the engine and copying its output. The ground truth is the set of (row_id, kind) pairs; the benchmark test computes precision/recall/F1 over that set.",
+"reference_date": "2026-12-04",
+"rows": "12 mapping rows (A6 is two rows for the same Req_ID x Control_ID pair with different verdicts, so 13 rows total).",
+"synthetic": true
+},
+"mapping_rows": [
+{
+"Control_ID": "A.5.1",
+"Evidence_Examples": "risk register; policy document",
+"Gap": "The control does not address any part of this requirement.",
+"Match_Strength": "Partial",
+"Rationale": "The control was evaluated against the requirement.",
+"Req_ID": "CA-SYN-A1",
+"Source_Type": "Official text read",
+"Source_URL": "https://example.org/syn/benchmark-source"
+},
+{
+"Control_ID": "A.5.1",
+"Evidence_Examples": "None \u2014 no evidence from this control supports the requirement.",
+"Gap": "The control partly helps by surfacing the harms.",
+"Match_Strength": "None",
+"Rationale": "The assessment partly evidences the duty.",
+"Req_ID": "CA-SYN-A2",
+"Source_Type": "Official text read",
+"Source_URL": "https://example.org/syn/benchmark-source"
+},
+{
+"Control_ID": "A.5.1",
+"Evidence_Examples": "None \u2014 no evidence from this control supports the requirement.",
+"Gap": "The control covers only part of the duty.",
+"Match_Strength": "Partial",
+"Rationale": "The control was evaluated against the requirement.",
+"Req_ID": "CA-SYN-A3",
+"Source_Type": "Official text read",
+"Source_URL": "https://example.org/syn/benchmark-source"
+},
+{
+"Control_ID": "A.5.1",
+"Evidence_Examples": "",
+"Gap": "The control covers only part of the duty.",
+"Match_Strength": "Partial",
+"Rationale": "The control partly addresses the requirement.",
+"Req_ID": "CA-SYN-A4",
+"Source_Type": "Official text read",
+"Source_URL": "https://example.org/syn/benchmark-source"
+},
+{
+"Control_ID": "A.5.1",
+"Evidence_Examples": "risk register",
+"Gap": "",
+"Match_Strength": "Partial",
+"Rationale": "",
+"Req_ID": "CA-SYN-A5",
+"Source_Type": "Official text read",
+"Source_URL": "https://example.org/syn/benchmark-source"
+},
+{
+"Control_ID": "A.5.1",
+"Evidence_Examples": "risk register",
+"Gap": "The control covers only part of the duty.",
+"Match_Strength": "Partial",
+"Rationale": "The control partly addresses the requirement.",
+"Req_ID": "CA-SYN-A6",
+"Source_Type": "Official text read",
+"Source_URL": "https://example.org/syn/benchmark-source"
+},
+{
+"Control_ID": "A.5.1",
+"Evidence_Examples": "No artefact exists under this section.",
+"Gap": "The control does not address any part of this requirement.",
+"Match_Strength": "None",
+"Rationale": "No overlap found.",
+"Req_ID": "CA-SYN-A6",
+"Source_Type": "Official text read",
+"Source_URL": "https://example.org/syn/benchmark-source"
+},
+{
+"Control_ID": "A.6.1",
+"Evidence_Examples": "review record",
+"Gap": "The control does not require an annual review of the framework.",
+"Match_Strength": "Partial",
+"Rationale": "The control partly addresses the review duty.",
+"Req_ID": "CA-SYN-A7",
+"Source_Type": "Official text read",
+"Source_URL": "https://example.org/syn/benchmark-source"
+},
+{
+"Control_ID": "A.6.1",
+"Evidence_Examples": "review record",
+"Gap": "The control covers only part of the duty.",
+"Match_Strength": "Partial",
+"Rationale": "The control provides an annual review process that partly evidences the duty.",
+"Req_ID": "CA-SYN-A8",
+"Source_Type": "Official text read",
+"Source_URL": "https://example.org/syn/benchmark-source"
+},
+{
+"Control_ID": "A.5.2",
+"Evidence_Examples": "risk register",
+"Gap": "The control covers only part of the duty.",
+"Match_Strength": "Partial",
+"Rationale": "This requirement has the same duty as CA-SYN-A10; the duties are the same.",
+"Req_ID": "CA-SYN-A9",
+"Source_Type": "Official text read",
+"Source_URL": "https://example.org/syn/benchmark-source"
+},
+{
+"Control_ID": "A.5.3",
+"Evidence_Examples": "risk register",
+"Gap": "The control covers only part of the duty.",
+"Match_Strength": "Partial",
+"Rationale": "The control partly addresses the requirement.",
+"Req_ID": "CA-SYN-A10",
+"Source_Type": "Official text read",
+"Source_URL": "https://example.org/syn/benchmark-source"
+},
+{
+"Control_ID": "A.5.1",
+"Evidence_Examples": "No artefact exists under this section; a risk assessment record would evidence the control itself.",
+"Gap": "The control does not address any part of this requirement.",
+"Match_Strength": "None",
+"Rationale": "No overlap found.",
+"Req_ID": "CA-SYN-A11",
+"Source_Type": "Official text read",
+"Source_URL": "https://example.org/syn/benchmark-source"
+},
+{
+"Control_ID": "A.5.1",
+"Evidence_Examples": "assessment record",
+"Gap": "An impact assessment identifies harms; it does not prohibit a practice, but it partly helps by surfacing the harms.",
+"Match_Strength": "Partial",
+"Rationale": "The assessment partly evidences the duty.",
+"Req_ID": "CA-SYN-A12",
+"Source_Type": "Official text read",
+"Source_URL": "https://example.org/syn/benchmark-source"
+}
+]
+}

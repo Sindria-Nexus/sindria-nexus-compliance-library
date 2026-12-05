@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+PASS72_TEST_RESULTS.md
+PASS72_TEST_RESULTS_FULL.json
+PASS72_COVERAGE.md
+PASS72_COVERAGE.json
+test-results/
+.DS_Store

@@ -1,0 +1,276 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sindrianexus.com/schemas/pqc/asset-inventory-schema-v1.json",
+  "title": "Sindria Nexus PQC Cryptographic Asset Inventory Schema",
+  "description": "Schema for a cryptographic asset inventory supporting post-quantum cryptography (PQC) migration planning. Version 1.0.0 (Pass 7.1 Workstream I). Each row describes one cryptographic use on one asset. Cross-references algorithm_inventory.csv via algorithm_id and control_taxonomy.csv via the taxonomy IDs cited in the accompanying field dictionary. The $id is a stable identifier for this schema document, not a resolvable URL verified in this pass.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "asset_id": {
+      "type": "string",
+      "description": "Stable unique identifier for the cryptographic asset within the organisation's inventory. Format is organisation-defined (e.g. CRY-0001); must be unique across the inventory and stable across imports."
+    },
+    "asset_name": {
+      "type": "string",
+      "description": "Human-readable name of the asset (system, service, application, device or data store)."
+    },
+    "business_owner": {
+      "type": "string",
+      "description": "Named business owner accountable for the asset (person or role). Use a role title if a named individual cannot be published."
+    },
+    "technical_owner": {
+      "type": "string",
+      "description": "Named technical owner / team responsible for the asset's cryptography and migration."
+    },
+    "business_function": {
+      "type": "string",
+      "description": "Business function or service the asset supports (e.g. customer payments, clinical records, firmware updates)."
+    },
+    "system_classification": {
+      "type": "string",
+      "description": "System classification (criticality / impact level) as used by the organisation.",
+      "enum": [
+        "Critical",
+        "High",
+        "Medium",
+        "Low",
+        "Unclassified"
+      ]
+    },
+    "data_classification": {
+      "type": "string",
+      "description": "Highest data classification handled by the asset.",
+      "enum": [
+        "Public",
+        "Internal",
+        "Confidential",
+        "Restricted",
+        "Regulated"
+      ]
+    },
+    "data_confidentiality_lifetime_years": {
+      "type": "integer",
+      "description": "Number of years the data protected by this asset must remain confidential. Drives harvest-now-decrypt-later prioritisation (taxonomy PQC-C05). Use 0 where no confidentiality requirement exists; use null where unknown.",
+      "minimum": 0
+    },
+    "regulatory_sensitivity": {
+      "type": "string",
+      "description": "Regulatory or contractual sensitivity of the data (free text; name the regime where one applies, e.g. HIPAA, PCI DSS, GDPR, export control). Leave blank where none applies."
+    },
+    "cryptographic_purpose": {
+      "type": "string",
+      "description": "What the cryptography on this asset is used for. One value per row; use one row per purpose where an asset serves several.",
+      "enum": [
+        "Key establishment",
+        "Key encapsulation",
+        "Digital signature",
+        "Symmetric encryption",
+        "Hashing / integrity",
+        "Authentication",
+        "Certificate issuance",
+        "Code signing",
+        "Firmware signing",
+        "Key wrapping",
+        "Other"
+      ]
+    },
+    "algorithm_family": {
+      "type": "string",
+      "description": "Cryptographic family of the algorithm in use.",
+      "enum": [
+        "Integer factorisation",
+        "Discrete logarithm (finite field)",
+        "Discrete logarithm (elliptic curve)",
+        "Lattice-based",
+        "Code-based",
+        "Hash-based (stateless)",
+        "Hash-based (stateful)",
+        "Multivariate",
+        "Isogeny-based",
+        "Symmetric",
+        "Other / unknown"
+      ]
+    },
+    "algorithm_id": {
+      "type": "string",
+      "description": "Cross-reference to algorithm_inventory.csv (e.g. ALG-PQ-01 for ML-KEM). Must match an algorithm_id in the inventory; use ALG-CL-08 etc. for classical algorithms. This is the machine-readable link between the asset inventory and the algorithm inventory."
+    },
+    "algorithm_name": {
+      "type": "string",
+      "description": "Algorithm name as implemented (e.g. RSA, ECDH, ECDSA, Ed25519, ML-KEM, ML-DSA, SLH-DSA, AES-256)."
+    },
+    "key_length_or_parameter_set": {
+      "type": "string",
+      "description": "Key length or parameter set in use (e.g. RSA-2048, P-256, Ed25519, ML-KEM-768, ML-DSA-65, AES-256, SLH-DSA-SHA2-128s)."
+    },
+    "cryptographic_security_category": {
+      "type": "string",
+      "description": "NIST security category (PQC algorithms) or classical security strength in bits (classical algorithms), e.g. 'Category 3', '128-bit classical'."
+    },
+    "protocol": {
+      "type": "string",
+      "description": "Protocol or context in which the algorithm is used (e.g. TLS 1.3, TLS 1.2, SSH, IPsec/IKEv2, S/MIME, mTLS, OPC UA, proprietary)."
+    },
+    "cryptographic_library": {
+      "type": "string",
+      "description": "Cryptographic library or module implementing the algorithm (e.g. OpenSSL, BoringSSL, Bouncy Castle, vendor SDK)."
+    },
+    "library_version": {
+      "type": "string",
+      "description": "Version of the cryptographic library or module."
+    },
+    "certificate_authority": {
+      "type": "string",
+      "description": "Certificate authority that issued the certificate, where the asset uses certificates. Leave blank for non-certificate assets."
+    },
+    "certificate_expiration_date": {
+      "type": "string",
+      "description": "Certificate expiration date (YYYY-MM-DD) where the asset uses certificates. Leave blank for non-certificate assets.",
+      "format": "date"
+    },
+    "key_management_mechanism": {
+      "type": "string",
+      "description": "How keys are generated, stored, distributed and destroyed (e.g. HSM model, KMS service, software keystore, TPM)."
+    },
+    "hardware_dependency": {
+      "type": "string",
+      "description": "Hardware the cryptography depends on (e.g. HSM model/firmware, TPM, secure enclave, IoT chipset, OT controller)."
+    },
+    "software_dependency": {
+      "type": "string",
+      "description": "Software the cryptography depends on (operating system, runtime, framework, SBOM component)."
+    },
+    "cloud_provider_dependency": {
+      "type": "string",
+      "description": "Cloud provider / service the asset's cryptography depends on (e.g. AWS KMS, Azure Key Vault, Google Cloud KMS, SaaS vendor). Leave blank where none."
+    },
+    "third_party_supplier": {
+      "type": "string",
+      "description": "Third-party supplier or vendor responsible for the component or service carrying the cryptography."
+    },
+    "geographic_location": {
+      "type": "string",
+      "description": "Geographic location of the asset / data (country/region, or data-centre identifier)."
+    },
+    "data_transmission_exposure": {
+      "type": "string",
+      "description": "Whether the asset's data is transmitted over networks accessible to a harvest-now-decrypt-later adversary.",
+      "enum": [
+        "Public internet",
+        "Partner / extranet",
+        "Internal network only",
+        "No network transmission",
+        "Unknown"
+      ]
+    },
+    "data_storage_exposure": {
+      "type": "string",
+      "description": "Where the asset's data is stored and whether stored ciphertext is exposed to capture.",
+      "enum": [
+        "Cloud storage",
+        "On-premises storage",
+        "Endpoint / device storage",
+        "Backup / archive",
+        "Multiple",
+        "Unknown"
+      ]
+    },
+    "external_integration_dependencies": {
+      "type": "string",
+      "description": "External systems or partners this asset exchanges cryptographically protected data with (comma-separated list, or free text)."
+    },
+    "pqc_support_status": {
+      "type": "string",
+      "description": "Whether the asset's current implementation supports a quantum-resistant alternative.",
+      "enum": [
+        "PQC deployed",
+        "PQC supported - not enabled",
+        "PQC supported - partial",
+        "No PQC support",
+        "Vendor roadmap only",
+        "Unknown"
+      ]
+    },
+    "hybrid_migration_status": {
+      "type": "string",
+      "description": "Hybrid classical+PQC migration state for this asset.",
+      "enum": [
+        "Not applicable",
+        "Not started",
+        "Hybrid deployed",
+        "Hybrid planned",
+        "Pure PQC deployed",
+        "Blocked"
+      ]
+    },
+    "migration_complexity": {
+      "type": "string",
+      "description": "Estimated complexity of migrating this asset to PQC.",
+      "enum": [
+        "Low",
+        "Medium",
+        "High",
+        "Very high",
+        "Unknown"
+      ]
+    },
+    "estimated_migration_lead_time_months": {
+      "type": "integer",
+      "description": "Estimated lead time in months to complete migration of this asset (0 if already migrated; null if unknown).",
+      "minimum": 0
+    },
+    "current_risk_level": {
+      "type": "string",
+      "description": "Current quantum-related risk level for this asset, from the organisation's risk assessment (taxonomy PQC-C03).",
+      "enum": [
+        "Critical",
+        "High",
+        "Medium",
+        "Low",
+        "Unknown"
+      ]
+    },
+    "recommended_remediation": {
+      "type": "string",
+      "description": "Recommended remediation for this asset (free text, e.g. 'Migrate TLS to X25519MLKEM768; replace RSA-2048 certificate with ML-DSA-65 by Q3 2028')."
+    },
+    "evidence_reference": {
+      "type": "string",
+      "description": "Reference to evidence demonstrating the recorded state (scan report ID, configuration export, certificate inventory extract, vendor statement)."
+    },
+    "last_verification_date": {
+      "type": "string",
+      "description": "Date the recorded information was last verified (YYYY-MM-DD).",
+      "format": "date"
+    },
+    "source_system": {
+      "type": "string",
+      "description": "External system this row was imported from, if any (e.g. CMDB, certificate manager, SBOM tool, vulnerability scanner). Blank for manually entered rows. Supports import of inventory data from external systems."
+    },
+    "external_record_id": {
+      "type": "string",
+      "description": "Record identifier in the source system, for traceability of imported rows."
+    },
+    "imported_at": {
+      "type": "string",
+      "description": "Timestamp the row was imported (ISO 8601). Blank for manually entered rows."
+    },
+    "notes": {
+      "type": "string",
+      "description": "Free-text notes, including assumptions and uncertainties about this row."
+    }
+  },
+  "required": [
+    "asset_id",
+    "asset_name",
+    "business_owner",
+    "technical_owner",
+    "cryptographic_purpose",
+    "algorithm_family",
+    "algorithm_name",
+    "key_length_or_parameter_set",
+    "pqc_support_status",
+    "current_risk_level",
+    "last_verification_date"
+  ]
+}

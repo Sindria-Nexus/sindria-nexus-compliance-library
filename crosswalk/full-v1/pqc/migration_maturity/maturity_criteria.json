@@ -1,0 +1,297 @@
+{
+  "criteria": [
+    {
+      "description": "The organisation has recorded that quantum computing threatens its public-key cryptography (risk register entry, decision record, or board/committee minute).",
+      "evidence_required": [
+        "Risk register entry or decision record naming the quantum threat to public-key cryptography."
+      ],
+      "id": "M1.1",
+      "level": 1,
+      "measurement": "A dated record exists that names the threat and the cryptography in scope; informal discussion alone does not meet this criterion.",
+      "rubric": {
+        "0": "No record; quantum risk has not been considered.",
+        "1": "Discussed informally, or a record exists that is undated or does not name the cryptography in scope.",
+        "2": "Dated record names the threat and the cryptography in scope."
+      },
+      "title": "Quantum risk formally recognised"
+    },
+    {
+      "description": "A named person or role is accountable for the PQC transition.",
+      "evidence_required": [
+        "Named owner (person or role) with documented accountability for PQC migration."
+      ],
+      "id": "M1.2",
+      "level": 1,
+      "measurement": "The owner is named in a document (role description, project charter, or risk register) and has accepted the accountability.",
+      "rubric": {
+        "0": "No owner.",
+        "1": "An informal owner exists but is not documented, or the owner has not accepted accountability.",
+        "2": "Named, documented owner who has accepted accountability."
+      },
+      "title": "Ownership established"
+    },
+    {
+      "description": "The systems and data in scope for the PQC transition are named at a high level.",
+      "evidence_required": [
+        "A scoping note listing the in-scope systems and data categories."
+      ],
+      "id": "M1.3",
+      "level": 1,
+      "measurement": "In-scope systems and data are listed; the list names where public-key cryptography is used and which systems are exposed.",
+      "rubric": {
+        "0": "No scoping note.",
+        "1": "Partial list: some systems or data named, but coverage is unknown.",
+        "2": "Complete high-level list covering all known in-scope systems and data."
+      },
+      "title": "Initial scope defined"
+    },
+    {
+      "description": "An inventory of cryptographic usage: algorithms, protocols, certificates, and keys, per system.",
+      "evidence_required": [
+        "Cryptographic inventory (spreadsheet, CBOM, or tool output) listing algorithm, protocol, location, and owner per entry."
+      ],
+      "id": "M2.1",
+      "level": 2,
+      "measurement": "The inventory covers at least 90% of in-scope systems, is dated, and has a named maintainer.",
+      "rubric": {
+        "0": "No inventory.",
+        "1": "Inventory exists but covers under 90% of in-scope systems, is undated, or has no maintainer.",
+        "2": "Inventory covers at least 90% of in-scope systems, is dated, and has a named maintainer."
+      },
+      "title": "Cryptographic inventory"
+    },
+    {
+      "description": "Data assets are recorded with their sensitivity and the length of time they must remain confidential.",
+      "evidence_required": [
+        "Data register or retention schedule recording sensitivity class and required confidentiality lifetime per asset."
+      ],
+      "id": "M2.2",
+      "level": 2,
+      "measurement": "Sensitivity and lifetime are recorded for the most sensitive data assets; the register is dated.",
+      "rubric": {
+        "0": "No data register or retention schedule.",
+        "1": "Sensitivity or lifetime recorded for some assets, but not both, or the register is undated.",
+        "2": "Sensitivity and lifetime recorded for the most sensitive assets; register dated."
+      },
+      "title": "Data and lifetime register"
+    },
+    {
+      "description": "Third-party and supplier cryptographic dependencies are listed, with each supplier's PQC status.",
+      "evidence_required": [
+        "Dependency list naming suppliers/libraries, what cryptography they provide, and their PQC status."
+      ],
+      "id": "M2.3",
+      "level": 2,
+      "measurement": "All critical-path suppliers are listed with a PQC status (none / planned / shipping); the list is dated.",
+      "rubric": {
+        "0": "No dependency list.",
+        "1": "Dependencies listed but PQC status missing for some critical-path suppliers, or the list is undated.",
+        "2": "Critical-path suppliers listed with PQC status; list dated."
+      },
+      "title": "Dependency map"
+    },
+    {
+      "description": "A migration roadmap sequenced by risk, with dates and owners — built from the risk model (or an equivalent prioritisation) and the complexity/lead-time assessment.",
+      "evidence_required": [
+        "Roadmap document sequencing systems by priority, with target dates and named owners."
+      ],
+      "id": "M3.1",
+      "level": 3,
+      "measurement": "The roadmap covers all in-scope systems, is sequenced by a stated prioritisation, and carries dates and owners.",
+      "rubric": {
+        "0": "No roadmap.",
+        "1": "Roadmap exists but is unsequenced, undated, or covers only part of the estate.",
+        "2": "Roadmap covers all in-scope systems, sequenced by stated prioritisation, with dates and owners."
+      },
+      "title": "Prioritised roadmap"
+    },
+    {
+      "description": "Suppliers have been contacted about PQC; their roadmaps are requested and recorded, and disclosure is sought contractually for critical suppliers.",
+      "evidence_required": [
+        "Supplier correspondence or roadmap records; contract clauses requiring PQC disclosure where applicable."
+      ],
+      "id": "M3.2",
+      "level": 3,
+      "measurement": "Critical-path suppliers have been contacted and their PQC roadmaps recorded; disclosure is covered contractually or a request is on record.",
+      "rubric": {
+        "0": "No supplier engagement on PQC.",
+        "1": "Some suppliers contacted, but roadmaps not recorded for all critical-path suppliers.",
+        "2": "Critical-path suppliers contacted, roadmaps recorded, disclosure covered or requested."
+      },
+      "title": "Supplier engagement"
+    },
+    {
+      "description": "A documented approach for replacing cryptographic algorithms: abstraction, hybrid deployment, and a test plan for swaps.",
+      "evidence_required": [
+        "Agility strategy document covering abstraction approach, hybrid use, and swap testing."
+      ],
+      "id": "M3.3",
+      "level": 3,
+      "measurement": "The strategy names the abstraction approach and the swap test plan, and has an owner.",
+      "rubric": {
+        "0": "No agility strategy.",
+        "1": "Strategy drafted but incomplete (no test plan, or no owner).",
+        "2": "Strategy complete with abstraction approach, swap test plan, and owner."
+      },
+      "title": "Crypto-agility strategy"
+    },
+    {
+      "description": "Approved PQC algorithms (for example FIPS 203 ML-KEM, FIPS 204 ML-DSA, FIPS 205 SLH-DSA) are in production or pilot in the highest-priority systems.",
+      "evidence_required": [
+        "Deployment records or configuration showing approved PQC algorithms in use in priority systems."
+      ],
+      "id": "M4.1",
+      "level": 4,
+      "measurement": "At least one highest-priority system runs an approved PQC algorithm in production or pilot, evidenced by configuration or deployment record.",
+      "rubric": {
+        "0": "No approved PQC deployed anywhere.",
+        "1": "Approved PQC deployed only in a lab or non-priority system, or deployment is unevidenced.",
+        "2": "Approved PQC in production or pilot in at least one highest-priority system, evidenced."
+      },
+      "title": "Approved PQC deployed in priority systems"
+    },
+    {
+      "description": "PQC has been tested with key partners and dependent systems; failures are recorded and addressed.",
+      "evidence_required": [
+        "Interoperability test reports with partner/dependent systems, including failures and fixes."
+      ],
+      "id": "M4.2",
+      "level": 4,
+      "measurement": "Tests cover the key partners/dependents of the migrated systems, and open failures have owners and dates.",
+      "rubric": {
+        "0": "No interoperability testing.",
+        "1": "Lab-only testing, or partner testing with unowned/unresolved failures.",
+        "2": "Partner/dependent testing complete; failures recorded with owners and dates (or none found)."
+      },
+      "title": "Interoperability tested"
+    },
+    {
+      "description": "Hybrid classical/PQC deployments or migration windows are documented, and a rollback plan exists for crypto changes.",
+      "evidence_required": [
+        "Migration-window or hybrid-deployment plan; rollback plan for cryptographic changes."
+      ],
+      "id": "M4.3",
+      "level": 4,
+      "measurement": "A rollback plan exists for crypto changes and has been tested, or a documented reason shows rollback is not needed (for example greenfield deployment).",
+      "rubric": {
+        "0": "No rollback plan and no coexistence plan.",
+        "1": "Rollback plan documented but untested.",
+        "2": "Rollback plan tested, or documented reason rollback is not needed."
+      },
+      "title": "Hybrid / coexistence and rollback managed"
+    },
+    {
+      "description": "The cryptographic inventory is re-verified on a schedule and drift (new quantum-vulnerable cryptography) is detected.",
+      "evidence_required": [
+        "Re-verification schedule and dated re-verification records; drift log."
+      ],
+      "id": "M5.1",
+      "level": 5,
+      "measurement": "Inventory re-verified at least annually with dated records; drift since the last check is logged.",
+      "rubric": {
+        "0": "No re-verification schedule.",
+        "1": "Re-verification done ad hoc, or scheduled but not yet performed.",
+        "2": "Re-verified at least annually with dated records and a drift log."
+      },
+      "title": "Continuous monitoring"
+    },
+    {
+      "description": "Migration evidence is retained and reviewable; exceptions (for example approved continued use of quantum-vulnerable cryptography) are tracked with expiry dates.",
+      "evidence_required": [
+        "Evidence store (migration records, test reports); exception register with expiry dates."
+      ],
+      "id": "M5.2",
+      "level": 5,
+      "measurement": "Evidence is retrievable for migrated systems, and every exception carries an expiry date and an owner.",
+      "rubric": {
+        "0": "Evidence not retained, or exceptions untracked.",
+        "1": "Some evidence retained, or exceptions tracked without expiry dates.",
+        "2": "Evidence retrievable; every exception has an expiry date and an owner."
+      },
+      "title": "Evidence maintained"
+    },
+    {
+      "description": "Remaining quantum-vulnerable cryptography is known, bounded, and has a plan — including long-lived archives, backups, and signed artifacts.",
+      "evidence_required": [
+        "Legacy-exposure register: remaining vulnerable cryptography, where it lives, and its plan (migrate / accept / retire) with dates."
+      ],
+      "id": "M5.3",
+      "level": 5,
+      "measurement": "Every known remaining instance of quantum-vulnerable cryptography in scope is listed with a plan and a date.",
+      "rubric": {
+        "0": "Remaining vulnerable cryptography is unlisted.",
+        "1": "Listed but some instances have no plan or no date.",
+        "2": "Every known instance listed with a plan and a date."
+      },
+      "title": "Legacy exposure controlled"
+    },
+    {
+      "description": "Lessons from migration work, incidents, and changes are fed back into policy, and the migration approach is reviewed and updated.",
+      "evidence_required": [
+        "Review records showing policy or approach changes driven by lessons learned."
+      ],
+      "id": "M5.4",
+      "level": 5,
+      "measurement": "At least one documented policy or approach change in the last review cycle traces to a lesson learned.",
+      "rubric": {
+        "0": "No review or lessons-learned process.",
+        "1": "Reviews happen but produce no recorded changes.",
+        "2": "Recorded policy or approach change traces to a lesson learned in the last review cycle."
+      },
+      "title": "Governance continuously improved"
+    }
+  ],
+  "disclaimer": [
+    "A maturity level is a statement about how organised and evidenced an organisation's PQC migration work is. It is NOT proof of legal compliance, NOT a certification, and NOT proof of cryptographic security.",
+    "A level is only ATTAINED when the evidence for its criteria has been verified (artifacts seen). A self-assessment produces an INDICATED level only — see MATURITY_MODEL.md.",
+    "Levels are cumulative: attaining level N requires every criterion at every level up to and including N to be met."
+  ],
+  "evidence_scale": {
+    "0": "No evidence: nothing produced, or the claim is contradicted by what was produced.",
+    "1": "Partial evidence: something exists (a draft, an informal list, an assertion) but it does not meet the measurement.",
+    "2": "Met: evidence exists and meets the measurement stated for the criterion."
+  },
+  "levels": [
+    {
+      "description": "No reliable cryptographic inventory and no PQC awareness. The organisation cannot say what cryptography it uses or whether quantum risk has been considered.",
+      "level": 0,
+      "name": "Unknown"
+    },
+    {
+      "description": "Quantum risk identified, initial ownership established, scope defined at a high level.",
+      "level": 1,
+      "name": "Awareness"
+    },
+    {
+      "description": "Assets, dependencies, and risk exposure inventoried: the organisation knows what it has, what data it protects, and what it depends on.",
+      "level": 2,
+      "name": "Discovery"
+    },
+    {
+      "description": "Roadmap, prioritisation, supplier engagement, and crypto-agility strategy in place.",
+      "level": 3,
+      "name": "Planning"
+    },
+    {
+      "description": "Approved PQC technology introduced and tested in prioritised systems.",
+      "level": 4,
+      "name": "Implementation"
+    },
+    {
+      "description": "Migration monitored, evidence maintained, legacy exposure controlled, governance continuously improved.",
+      "level": 5,
+      "name": "Operational maturity"
+    }
+  ],
+  "model": "sindria-pqc-migration-maturity",
+  "scoring_rubric": {
+    "approaching": "If the attained level is L and at least half of the criteria at level L+1 score 1 or more, the organisation is 'approaching level L+1'. This is a progress note, not an attained level.",
+    "criterion_scores": "Each criterion is scored 0 (no evidence), 1 (partial evidence), or 2 (met) against its measurement in this file.",
+    "level_attainment": "The attained level is the highest level L such that every criterion at every level up to and including L scores 2. Levels are cumulative: a level-4 criterion met does not compensate for a level-2 criterion unmet.",
+    "not_compliance": "No maturity score or level is proof of legal compliance or cryptographic security. A level-5 organisation can still hold unmigrated systems; a level-1 organisation can still be compliant with a particular duty. The model measures organisation of the migration, nothing else.",
+    "numeric_score": "maturity_score = 100 * (sum of criterion scores) / (2 * number of criteria). Range 0-100. It is a progress indicator, not a grade: a score of 62 with level 2 attained and level 3 half-met is a different state from a score of 62 with level 1 unmet.",
+    "self_assessment": "A self-check produces an INDICATED level: the same rubric applied to self-reported answers, without artifact verification. An indicated level must be labelled as such and must not be presented as attained. To convert indicated to attained, verify each criterion's evidence_required artifacts."
+  },
+  "title": "PQC Migration Maturity Model",
+  "version": "1.0"
+}

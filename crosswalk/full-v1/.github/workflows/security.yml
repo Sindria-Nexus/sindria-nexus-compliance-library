@@ -1,0 +1,92 @@
+# Sindria Nexus crosswalk — basic security checks.
+#
+# Runs on push and pull request. Credential-free, stdlib/grep only, no
+# external actions beyond checkout + setup-python (setup-python is used
+# only so the checks run under a known Python; the greps themselves
+# need nothing but the checkout).
+#
+# Actions used: actions/checkout and actions/setup-python only, pinned
+# to major versions. Pinned SHAs were NOT verified in this environment,
+# so no SHA is claimed here — do not invent one.
+#
+# What this checks (heuristic tripwires, not a secrets scanner — see
+# SECURITY.md section 5):
+#   1. No dangerous calls in the new code: eval(, exec(, pickle.loads,
+#      yaml.load, os.system, subprocess with shell=True.
+#      NOTE: the greps cover graph/ algorithms/ monitoring/ interface/
+#      benchmarks/ scripts/ pqc/ research/ (pqc/ + research/ added
+#      in Pass 7.2 Phase 9 — the Pass 7.1 pqc/ tree was previously
+#      unscanned). The `__import__("sys")` use is intentionally NOT
+#      flagged — three
+#      algorithm modules use it with a string literal to manipulate
+#      sys.path for their standalone entry points; the argument is
+#      never derived from input. See SECURITY.md section 3.
+#   2. No secret-like files in the tree: private keys, credential
+#      files, .env files.
+#   3. No secret-like content patterns in text files: private-key
+#      headers and common token prefixes.
+# A failure here blocks the run. These greps catch the named patterns;
+# they do not catch logic errors or misleading output — those are
+# caught by scripts/verify_pass4.py and by human review.
+
+name: Security
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  basic-checks:
+    name: Basic security checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Dangerous calls must not appear in the code
+        run: |
+          # Fail if any of these appear in Python code. grep returns 1
+          # (no match) on success, which is what we want.
+          # Two benign mentions are excluded explicitly: the docstring in
+          # monitoring/politeness.py ("never eval() it") states the rule
+          # in prose; it is not a call. And `import subprocess` is
+          # exempted in exactly two files by exact path (see the
+          # subprocess grep below) — the two sanctioned suite runners.
+          # Those are the only exclusions.
+          ! grep -rInE '(^|[^A-Za-z0-9_.])(eval|exec)[[:space:]]*\(' \
+              --include='*.py' graph/ algorithms/ monitoring/ interface/ benchmarks/ scripts/ pqc/ research/ \
+              | grep -v 'monitoring/politeness.py.*never eval() it' | grep .
+          ! grep -rInE 'pickle\.(loads|load)[[:space:]]*\(' \
+              --include='*.py' graph/ algorithms/ monitoring/ interface/ benchmarks/ scripts/ pqc/ research/
+          ! grep -rInE 'yaml\.load[[:space:]]*\(' \
+              --include='*.py' graph/ algorithms/ monitoring/ interface/ benchmarks/ scripts/ pqc/ research/
+          ! grep -rInE 'os\.system[[:space:]]*\(' \
+              --include='*.py' graph/ algorithms/ monitoring/ interface/ benchmarks/ scripts/ pqc/ research/
+          ! grep -rInE 'shell[[:space:]]*=[[:space:]]*True' \
+              --include='*.py' graph/ algorithms/ monitoring/ interface/ benchmarks/ scripts/ pqc/ research/
+          # `import subprocess` is exempted in exactly two files, by
+          # exact path: scripts/run_full_suite.py and
+          # scripts/run_coverage.py. Both are local test-runner scripts
+          # that run fixed in-repo commands as isolated stages; they
+          # never use shell=True and never pass user-derived input to
+          # subprocess. Any other file importing subprocess fails this
+          # step. See SECURITY.md §3 and
+          # tests/test_security.py::test_no_dangerous_calls, which
+          # allowlists the same two files.
+          ! grep -rIn 'import subprocess' --include='*.py' graph/ algorithms/ monitoring/ interface/ benchmarks/ scripts/ pqc/ research/ | grep -v -E '^scripts/(run_full_suite|run_coverage)\.py:' | grep .
+
+      - name: No secret-like files in the tree
+        run: |
+          # Fail if any credential/key file is present.
+          ! find . -type f \( -name '*.pem' -o -name '*.key' -o -name '.env' -o -name '.env.*' \
+              -o -name 'credentials*' -o -name '*secret*' -o -name 'id_rsa*' \) -print | grep .
+
+      - name: No secret-like content patterns in text files
+        run: |
+          # Fail on private-key headers or common token prefixes.
+          # These are heuristic patterns; a hit needs a human look,
+          # not an automatic dismissal.
+          ! grep -rInE 'BEGIN (RSA |EC |OPENSSH |PGP )?PRIVATE KEY' \
+              --include='*.py' --include='*.md' --include='*.json' --include='*.yml' --include='*.html' .
+          ! grep -rInE 'AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9]{20,}' \
+              --include='*.py' --include='*.md' --include='*.json' --include='*.yml' --include='*.html' .

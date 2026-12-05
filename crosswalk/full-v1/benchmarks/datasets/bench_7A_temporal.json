@@ -1,0 +1,474 @@
+{
+  "events": [
+    {
+      "affected": [
+        "SYN-A1"
+      ],
+      "date": "2026-06-01",
+      "description": "Amends the retention duty from 3 years to 5 years.",
+      "event_id": "SYN-E1",
+      "instrument": "Synthetic Amendment Act",
+      "kind": "amendment",
+      "source_ref": "synthetic fixture"
+    },
+    {
+      "affected": [
+        "SYN-A2"
+      ],
+      "date": "2027-01-01",
+      "description": "The reviewed-framework duty applies from 1 January 2027.",
+      "event_id": "SYN-E2",
+      "instrument": "Synthetic Phase-in",
+      "kind": "phase_in",
+      "source_ref": "synthetic fixture"
+    },
+    {
+      "affected": [
+        "SYN-A5"
+      ],
+      "date": "2026-04-27",
+      "description": "Enforcement stayed pending the court ruling.",
+      "event_id": "SYN-E3",
+      "instrument": "Synthetic stay order",
+      "kind": "litigation_stay",
+      "source_ref": "synthetic fixture"
+    },
+    {
+      "affected": [
+        "SYN-A6"
+      ],
+      "date": "2026-10-27",
+      "description": "Draft becomes final with a broadened deprecation scope.",
+      "event_id": "SYN-E4",
+      "instrument": "Synthetic Standard",
+      "kind": "draft_to_final",
+      "source_ref": "synthetic fixture"
+    }
+  ],
+  "ground_truth": {
+    "as_of_2026_03_15": {
+      "SYN-A1": {
+        "nearest_future": null,
+        "nearest_past": null,
+        "state": "IN_FORCE",
+        "version_id": "SYN-A1@v1"
+      },
+      "SYN-A2": {
+        "nearest_future": null,
+        "nearest_past": null,
+        "state": "IN_FORCE",
+        "version_id": "SYN-A2@v1"
+      },
+      "SYN-A3": {
+        "nearest_future": "SYN-A3@v1",
+        "nearest_past": null,
+        "state": "NOT_IN_FORCE",
+        "version_id": null
+      },
+      "SYN-A4": {
+        "nearest_future": null,
+        "nearest_past": "SYN-A4@v1",
+        "state": "NOT_IN_FORCE",
+        "version_id": null
+      },
+      "SYN-A5": {
+        "nearest_future": "SYN-A5@v1",
+        "nearest_past": null,
+        "state": "NOT_IN_FORCE",
+        "version_id": null
+      },
+      "SYN-A6": {
+        "nearest_future": null,
+        "nearest_past": null,
+        "state": "IN_FORCE",
+        "version_id": "SYN-A6@draft"
+      }
+    },
+    "as_of_2026_12_04": {
+      "SYN-A1": {
+        "nearest_future": null,
+        "nearest_past": null,
+        "state": "IN_FORCE",
+        "version_id": "SYN-A1@v2"
+      },
+      "SYN-A2": {
+        "nearest_future": null,
+        "nearest_past": null,
+        "state": "IN_FORCE",
+        "version_id": "SYN-A2@v1"
+      },
+      "SYN-A3": {
+        "nearest_future": "SYN-A3@v1",
+        "nearest_past": null,
+        "state": "NOT_IN_FORCE",
+        "version_id": null
+      },
+      "SYN-A4": {
+        "nearest_future": null,
+        "nearest_past": "SYN-A4@v1",
+        "state": "NOT_IN_FORCE",
+        "version_id": null
+      },
+      "SYN-A5": {
+        "nearest_future": "SYN-A5@v1",
+        "nearest_past": null,
+        "state": "NOT_IN_FORCE",
+        "version_id": null
+      },
+      "SYN-A6": {
+        "nearest_future": null,
+        "nearest_past": null,
+        "state": "IN_FORCE",
+        "version_id": "SYN-A6@final"
+      }
+    },
+    "assessment_impact_expected": {
+      "SYN-E1": {
+        "assessments_touched": 2,
+        "counts_by_class": {
+          "REASSESS": 2
+        },
+        "row_ids": [
+          "SYN-A1 x 9.1",
+          "SYN-A1 x A.7.5"
+        ]
+      },
+      "SYN-E2": {
+        "assessments_touched": 1,
+        "counts_by_class": {
+          "REVIEW_DATES": 1
+        },
+        "row_ids": [
+          "SYN-A2 x 9.1"
+        ]
+      },
+      "SYN-E3": {
+        "assessments_touched": 1,
+        "counts_by_class": {
+          "MONITOR": 1
+        },
+        "row_ids": [
+          "SYN-A5 x A.5.1"
+        ]
+      },
+      "SYN-E4": {
+        "assessments_touched": 0,
+        "counts_by_class": {},
+        "row_ids": []
+      }
+    },
+    "diff_expected": {
+      "added": [],
+      "changed_dates": [],
+      "changed_text": [
+        "SYN-A1",
+        "SYN-A6"
+      ],
+      "removed": [],
+      "unchanged": []
+    },
+    "diff_new_snapshot": [
+      "SYN-A1@v2",
+      "SYN-A6@final"
+    ],
+    "diff_old_snapshot": [
+      "SYN-A1@v1",
+      "SYN-A6@draft"
+    ],
+    "naive_diff_expected": {
+      "added": [],
+      "removed": []
+    },
+    "requirement_timelines": {
+      "SYN-A1": {
+        "current_version": "SYN-A1@v2",
+        "predecessor_versions": [
+          "SYN-A1@v1"
+        ],
+        "scheduled_change": false,
+        "state": "CURRENTLY_REQUIRED",
+        "successor_versions": [],
+        "version_count": 2
+      },
+      "SYN-A2": {
+        "current_version": "SYN-A2@v1",
+        "predecessor_versions": [],
+        "scheduled_change": true,
+        "state": "CURRENTLY_REQUIRED",
+        "successor_versions": [
+          "SYN-A2@v2"
+        ],
+        "version_count": 2
+      },
+      "SYN-A3": {
+        "current_version": null,
+        "predecessor_versions": [],
+        "scheduled_change": false,
+        "state": "PROPOSED_NOT_EFFECTIVE",
+        "successor_versions": [
+          "SYN-A3@v1"
+        ],
+        "version_count": 1
+      },
+      "SYN-A4": {
+        "current_version": null,
+        "predecessor_versions": [
+          "SYN-A4@v1"
+        ],
+        "scheduled_change": false,
+        "state": "PREVIOUSLY_REQUIRED",
+        "successor_versions": [],
+        "version_count": 1
+      },
+      "SYN-A5": {
+        "current_version": null,
+        "predecessor_versions": [],
+        "scheduled_change": false,
+        "state": "NOT_YET_EFFECTIVE",
+        "successor_versions": [
+          "SYN-A5@v1"
+        ],
+        "version_count": 1
+      },
+      "SYN-A6": {
+        "current_version": "SYN-A6@final",
+        "predecessor_versions": [
+          "SYN-A6@draft"
+        ],
+        "scheduled_change": false,
+        "state": "CURRENTLY_REQUIRED",
+        "successor_versions": [],
+        "version_count": 2
+      }
+    },
+    "version_states": {
+      "SYN-A1@v1": [
+        "SUPERSEDED",
+        "effective_to 2026-06-01 is on or before the reference date and superseded_by names SYN-A1@v2"
+      ],
+      "SYN-A1@v2": [
+        "CURRENTLY_REQUIRED",
+        "in force at the reference date"
+      ],
+      "SYN-A2@v1": [
+        "CURRENTLY_REQUIRED",
+        "in force at the reference date"
+      ],
+      "SYN-A2@v2": [
+        "NOT_YET_EFFECTIVE",
+        "effective_from 2027-01-01 is after the reference date"
+      ],
+      "SYN-A3@v1": [
+        "PROPOSED_NOT_EFFECTIVE",
+        "status is 'proposed'"
+      ],
+      "SYN-A4@v1": [
+        "PREVIOUSLY_REQUIRED",
+        "effective_to 2026-03-01 is on or before the reference date and no successor is named"
+      ],
+      "SYN-A5@v1": [
+        "NOT_YET_EFFECTIVE",
+        "effective_from 2027-01-01 is after the reference date"
+      ],
+      "SYN-A6@draft": [
+        "SUPERSEDED",
+        "effective_to 2026-10-27 is on or before the reference date and superseded_by names SYN-A6@final"
+      ],
+      "SYN-A6@final": [
+        "CURRENTLY_REQUIRED",
+        "in force at the reference date"
+      ]
+    }
+  },
+  "header": {
+    "algorithm": "7A \u2014 Regulatory Temporal Intelligence (algorithms/temporal_intelligence.py)",
+    "baseline": "Naive set-difference over requirement ids between two snapshots (added / removed only). It cannot see a text change, a date change, or a supersession that keeps the same id.",
+    "dataset": "bench_7A_temporal",
+    "ground_truth_methodology": "Every expected value below was derived BY HAND from the fixture construction and the engine's documented rules (module docstring). Version states follow classify_version's rule order; as-of reconstructions follow the [effective_from, effective_to) window rule; the diff follows diff_versions' per-id text/date comparison; assessment impact follows the event-kind classes. Nothing was copied from the engine's output.",
+    "limits": "Synthetic fixtures only: the version chain is invented for the benchmark, and the real-data numbers (Omnibus, SB 26-189, IR 8547) are asserted separately in tests/test_temporal.py against the package's own dated data. A synthetic pass does not validate the engine against real legal change.",
+    "purpose": "Hand-built version chains with known states, as-of reconstructions, snapshot diffs and assessment impacts, plus the naive-baseline comparison.",
+    "reference_date": "2026-12-04",
+    "synthetic": true
+  },
+  "mappings": [
+    {
+      "Confidence": "High",
+      "Control_ID": "9.1",
+      "Date_Accessed": "2026-01-15",
+      "Evidence_Examples": "retention log",
+      "Gap": "",
+      "Last_Reviewed": "",
+      "Match_Strength": "Partial",
+      "Rationale": "",
+      "Req_ID": "SYN-A1",
+      "Reviewer": "",
+      "Snapshot_Date": "2026-01-15",
+      "Source_Type": "Official text read",
+      "Source_URL": "https://example.org/syn/source-1"
+    },
+    {
+      "Confidence": "High",
+      "Control_ID": "A.7.5",
+      "Date_Accessed": "2026-02-01",
+      "Evidence_Examples": "retention log",
+      "Gap": "",
+      "Last_Reviewed": "",
+      "Match_Strength": "Partial",
+      "Rationale": "",
+      "Req_ID": "SYN-A1",
+      "Reviewer": "",
+      "Snapshot_Date": "2026-02-01",
+      "Source_Type": "Official text read",
+      "Source_URL": "https://example.org/syn/source-1"
+    },
+    {
+      "Confidence": "Medium",
+      "Control_ID": "9.1",
+      "Date_Accessed": "2026-03-01",
+      "Evidence_Examples": "framework record",
+      "Gap": "",
+      "Last_Reviewed": "",
+      "Match_Strength": "Partial",
+      "Rationale": "",
+      "Req_ID": "SYN-A2",
+      "Reviewer": "",
+      "Snapshot_Date": "2026-03-01",
+      "Source_Type": "Official text read",
+      "Source_URL": "https://example.org/syn/source-1"
+    },
+    {
+      "Confidence": "Medium",
+      "Control_ID": "A.5.1",
+      "Date_Accessed": "2026-05-01",
+      "Evidence_Examples": "duty record",
+      "Gap": "",
+      "Last_Reviewed": "",
+      "Match_Strength": "Partial",
+      "Rationale": "",
+      "Req_ID": "SYN-A5",
+      "Reviewer": "",
+      "Snapshot_Date": "2026-05-01",
+      "Source_Type": "Official text read",
+      "Source_URL": "https://example.org/syn/source-2"
+    }
+  ],
+  "versions": [
+    {
+      "effective_from": "2025-01-01",
+      "effective_to": "2026-06-01",
+      "framework": "CA",
+      "kind": "requirement",
+      "req_id": "SYN-A1",
+      "snapshot_date": "2026-12-04",
+      "source_ref": "synthetic fixture",
+      "status": "superseded",
+      "superseded_by": "SYN-A1@v2",
+      "text": "Providers must retain records for 3 years.",
+      "version_id": "SYN-A1@v1"
+    },
+    {
+      "effective_from": "2026-06-01",
+      "effective_to": null,
+      "framework": "CA",
+      "kind": "requirement",
+      "req_id": "SYN-A1",
+      "snapshot_date": "2026-12-04",
+      "source_ref": "synthetic fixture",
+      "status": "in_effect",
+      "superseded_by": "",
+      "text": "Providers must retain records for 5 years.",
+      "version_id": "SYN-A1@v2"
+    },
+    {
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "framework": "CA",
+      "kind": "requirement",
+      "req_id": "SYN-A2",
+      "snapshot_date": "2026-12-04",
+      "source_ref": "synthetic fixture",
+      "status": "in_effect",
+      "superseded_by": "",
+      "text": "Providers must publish a framework.",
+      "version_id": "SYN-A2@v1"
+    },
+    {
+      "effective_from": "2027-01-01",
+      "effective_to": null,
+      "framework": "CA",
+      "kind": "requirement",
+      "req_id": "SYN-A2",
+      "snapshot_date": "2026-12-04",
+      "source_ref": "synthetic fixture",
+      "status": "in_effect",
+      "superseded_by": "",
+      "text": "Providers must publish a framework and have it reviewed.",
+      "version_id": "SYN-A2@v2"
+    },
+    {
+      "effective_from": null,
+      "effective_to": null,
+      "framework": "EU",
+      "kind": "requirement",
+      "req_id": "SYN-A3",
+      "snapshot_date": "2026-12-04",
+      "source_ref": "synthetic fixture",
+      "status": "proposed",
+      "superseded_by": "",
+      "text": "Draft: providers must register systems.",
+      "version_id": "SYN-A3@v1"
+    },
+    {
+      "effective_from": "2025-01-01",
+      "effective_to": "2026-03-01",
+      "framework": "CO",
+      "kind": "requirement",
+      "req_id": "SYN-A4",
+      "snapshot_date": "2026-12-04",
+      "source_ref": "synthetic fixture",
+      "status": "in_effect",
+      "superseded_by": "",
+      "text": "Old duty.",
+      "version_id": "SYN-A4@v1"
+    },
+    {
+      "effective_from": "2027-01-01",
+      "effective_to": null,
+      "framework": "CO",
+      "kind": "requirement",
+      "req_id": "SYN-A5",
+      "snapshot_date": "2026-12-04",
+      "source_ref": "synthetic fixture",
+      "status": "not_yet_effective",
+      "superseded_by": "",
+      "text": "Duty.",
+      "version_id": "SYN-A5@v1"
+    },
+    {
+      "effective_from": "2024-11-01",
+      "effective_to": "2026-10-27",
+      "framework": "NIST",
+      "kind": "standard",
+      "req_id": "SYN-A6",
+      "snapshot_date": "2026-12-04",
+      "source_ref": "synthetic fixture",
+      "status": "superseded",
+      "superseded_by": "SYN-A6@final",
+      "text": "DRAFT NOTE: deprecates only 112-bit sets after 2030.",
+      "version_id": "SYN-A6@draft"
+    },
+    {
+      "effective_from": "2026-10-27",
+      "effective_to": null,
+      "framework": "NIST",
+      "kind": "standard",
+      "req_id": "SYN-A6",
+      "snapshot_date": "2026-12-04",
+      "source_ref": "synthetic fixture",
+      "status": "in_effect",
+      "superseded_by": "",
+      "text": "FINAL: deprecates all strengths after 2030 and disallows after 2035.",
+      "version_id": "SYN-A6@final"
+    }
+  ]
+}

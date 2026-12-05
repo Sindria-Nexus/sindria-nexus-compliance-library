@@ -1,0 +1,3 @@
+Snapshot records live here: one JSON file per source per check
+(<source_id>-<seq:04d>.json), written by `python3 -m monitoring.monitor`.
+This directory is intentionally empty in the distributed package.

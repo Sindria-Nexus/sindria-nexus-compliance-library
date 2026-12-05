@@ -1,0 +1,1132 @@
+{
+  "header": {
+    "algorithm": "7D \u2014 Confidence Calibration (algorithms/confidence_calibration.py)",
+    "baseline": "Universal-score approach: map each dimension to a 0-1 score and average per requirement. The baseline is computed to be rejected: SYN-D4's mean (0.5) hides two dimensions at 0.0.",
+    "dataset": "bench_7D_confidence_calibration",
+    "ground_truth_methodology": "Every expected value was derived BY HAND from the fixture construction and the engine's documented rules (module docstring). Rates are exact fractions over the labelled items as built: e.g. mapping_confidence High 9/10, Medium 6/10, Low 2/10 is monotone, so CALIBRATED with discrimination gap 9/10 - 2/10 = 7/10; source_reliability High 3/10 < Medium 6/10, so OVERCONFIDENT with gap 3/10 - 8/10 = -1/2. The baseline means are hand arithmetic over the stated 0-1 mappings: SYN-D1 (1+1+1+1+1)/5 = 1.0; SYN-D2 (1+1+1+0+1)/5 = 0.8; SYN-D3 (0.2+0.5+1+1+1)/5 = 0.74; SYN-D4 (0+0.5+0+1+1)/5 = 0.5 with two 0.0 dimensions -> the single hidden failure; SYN-D5 (1+1+0+1+1)/5 = 0.8. The underconfident fixture uses 20 items per band (High 20/20, Medium 10/20, Low 18/20) because the engine refuses to estimate rates with fewer than 10 incorrect items in total; the earlier 10-per-band draft (6 incorrect) correctly returned INSUFFICIENT_DATA. Nothing was copied from the engine's output.",
+    "limits": "Synthetic fixtures only: labelled correctness is invented for the benchmark. The real-data numbers (all six dimensions INSUFFICIENT_DATA; flag rates 3/238 High and 3/149 Medium; algorithm D flags 93/101 with 62/64 High-band and 31/31 Medium-band requirements flagged; 12 hidden failures) are asserted separately in tests/test_confidence_calibration.py. A synthetic pass does not prove the package's confidence is (or is not) calibrated \u2014 on real data it is unmeasured.",
+    "purpose": "Hand-labelled calibration items exercising every reliability-table verdict (calibrated, overconfident, underconfident, insufficient-data by small bands, by zero incorrect items, and by unlabelled-only), plus the universal-mean baseline with its hidden failure.",
+    "reference_date": "2026-12-04",
+    "synthetic": true
+  },
+  "labelled_items": [
+    {
+      "item_id": "CAL-High-01",
+      "dimension": "mapping_confidence",
+      "band": "High",
+      "correct": true
+    },
+    {
+      "item_id": "CAL-High-02",
+      "dimension": "mapping_confidence",
+      "band": "High",
+      "correct": true
+    },
+    {
+      "item_id": "CAL-High-03",
+      "dimension": "mapping_confidence",
+      "band": "High",
+      "correct": true
+    },
+    {
+      "item_id": "CAL-High-04",
+      "dimension": "mapping_confidence",
+      "band": "High",
+      "correct": true
+    },
+    {
+      "item_id": "CAL-High-05",
+      "dimension": "mapping_confidence",
+      "band": "High",
+      "correct": true
+    },
+    {
+      "item_id": "CAL-High-06",
+      "dimension": "mapping_confidence",
+      "band": "High",
+      "correct": true
+    },
+    {
+      "item_id": "CAL-High-07",
+      "dimension": "mapping_confidence",
+      "band": "High",
+      "correct": true
+    },
+    {
+      "item_id": "CAL-High-08",
+      "dimension": "mapping_confidence",
+      "band": "High",
+      "correct": true
+    },
+    {
+      "item_id": "CAL-High-09",
+      "dimension": "mapping_confidence",
+      "band": "High",
+      "correct": true
+    },
+    {
+      "item_id": "CAL-High-10",
+      "dimension": "mapping_confidence",
+      "band": "High",
+      "correct": false
+    },
+    {
+      "item_id": "CAL-Medium-01",
+      "dimension": "mapping_confidence",
+      "band": "Medium",
+      "correct": true
+    },
+    {
+      "item_id": "CAL-Medium-02",
+      "dimension": "mapping_confidence",
+      "band": "Medium",
+      "correct": true
+    },
+    {
+      "item_id": "CAL-Medium-03",
+      "dimension": "mapping_confidence",
+      "band": "Medium",
+      "correct": true
+    },
+    {
+      "item_id": "CAL-Medium-04",
+      "dimension": "mapping_confidence",
+      "band": "Medium",
+      "correct": true
+    },
+    {
+      "item_id": "CAL-Medium-05",
+      "dimension": "mapping_confidence",
+      "band": "Medium",
+      "correct": true
+    },
+    {
+      "item_id": "CAL-Medium-06",
+      "dimension": "mapping_confidence",
+      "band": "Medium",
+      "correct": true
+    },
+    {
+      "item_id": "CAL-Medium-07",
+      "dimension": "mapping_confidence",
+      "band": "Medium",
+      "correct": false
+    },
+    {
+      "item_id": "CAL-Medium-08",
+      "dimension": "mapping_confidence",
+      "band": "Medium",
+      "correct": false
+    },
+    {
+      "item_id": "CAL-Medium-09",
+      "dimension": "mapping_confidence",
+      "band": "Medium",
+      "correct": false
+    },
+    {
+      "item_id": "CAL-Medium-10",
+      "dimension": "mapping_confidence",
+      "band": "Medium",
+      "correct": false
+    },
+    {
+      "item_id": "CAL-Low-01",
+      "dimension": "mapping_confidence",
+      "band": "Low",
+      "correct": true
+    },
+    {
+      "item_id": "CAL-Low-02",
+      "dimension": "mapping_confidence",
+      "band": "Low",
+      "correct": true
+    },
+    {
+      "item_id": "CAL-Low-03",
+      "dimension": "mapping_confidence",
+      "band": "Low",
+      "correct": false
+    },
+    {
+      "item_id": "CAL-Low-04",
+      "dimension": "mapping_confidence",
+      "band": "Low",
+      "correct": false
+    },
+    {
+      "item_id": "CAL-Low-05",
+      "dimension": "mapping_confidence",
+      "band": "Low",
+      "correct": false
+    },
+    {
+      "item_id": "CAL-Low-06",
+      "dimension": "mapping_confidence",
+      "band": "Low",
+      "correct": false
+    },
+    {
+      "item_id": "CAL-Low-07",
+      "dimension": "mapping_confidence",
+      "band": "Low",
+      "correct": false
+    },
+    {
+      "item_id": "CAL-Low-08",
+      "dimension": "mapping_confidence",
+      "band": "Low",
+      "correct": false
+    },
+    {
+      "item_id": "CAL-Low-09",
+      "dimension": "mapping_confidence",
+      "band": "Low",
+      "correct": false
+    },
+    {
+      "item_id": "CAL-Low-10",
+      "dimension": "mapping_confidence",
+      "band": "Low",
+      "correct": false
+    },
+    {
+      "item_id": "OVER-High-01",
+      "dimension": "source_reliability",
+      "band": "High",
+      "correct": true
+    },
+    {
+      "item_id": "OVER-High-02",
+      "dimension": "source_reliability",
+      "band": "High",
+      "correct": true
+    },
+    {
+      "item_id": "OVER-High-03",
+      "dimension": "source_reliability",
+      "band": "High",
+      "correct": true
+    },
+    {
+      "item_id": "OVER-High-04",
+      "dimension": "source_reliability",
+      "band": "High",
+      "correct": false
+    },
+    {
+      "item_id": "OVER-High-05",
+      "dimension": "source_reliability",
+      "band": "High",
+      "correct": false
+    },
+    {
+      "item_id": "OVER-High-06",
+      "dimension": "source_reliability",
+      "band": "High",
+      "correct": false
+    },
+    {
+      "item_id": "OVER-High-07",
+      "dimension": "source_reliability",
+      "band": "High",
+      "correct": false
+    },
+    {
+      "item_id": "OVER-High-08",
+      "dimension": "source_reliability",
+      "band": "High",
+      "correct": false
+    },
+    {
+      "item_id": "OVER-High-09",
+      "dimension": "source_reliability",
+      "band": "High",
+      "correct": false
+    },
+    {
+      "item_id": "OVER-High-10",
+      "dimension": "source_reliability",
+      "band": "High",
+      "correct": false
+    },
+    {
+      "item_id": "OVER-Medium-01",
+      "dimension": "source_reliability",
+      "band": "Medium",
+      "correct": true
+    },
+    {
+      "item_id": "OVER-Medium-02",
+      "dimension": "source_reliability",
+      "band": "Medium",
+      "correct": true
+    },
+    {
+      "item_id": "OVER-Medium-03",
+      "dimension": "source_reliability",
+      "band": "Medium",
+      "correct": true
+    },
+    {
+      "item_id": "OVER-Medium-04",
+      "dimension": "source_reliability",
+      "band": "Medium",
+      "correct": true
+    },
+    {
+      "item_id": "OVER-Medium-05",
+      "dimension": "source_reliability",
+      "band": "Medium",
+      "correct": true
+    },
+    {
+      "item_id": "OVER-Medium-06",
+      "dimension": "source_reliability",
+      "band": "Medium",
+      "correct": true
+    },
+    {
+      "item_id": "OVER-Medium-07",
+      "dimension": "source_reliability",
+      "band": "Medium",
+      "correct": false
+    },
+    {
+      "item_id": "OVER-Medium-08",
+      "dimension": "source_reliability",
+      "band": "Medium",
+      "correct": false
+    },
+    {
+      "item_id": "OVER-Medium-09",
+      "dimension": "source_reliability",
+      "band": "Medium",
+      "correct": false
+    },
+    {
+      "item_id": "OVER-Medium-10",
+      "dimension": "source_reliability",
+      "band": "Medium",
+      "correct": false
+    },
+    {
+      "item_id": "OVER-Low-01",
+      "dimension": "source_reliability",
+      "band": "Low",
+      "correct": true
+    },
+    {
+      "item_id": "OVER-Low-02",
+      "dimension": "source_reliability",
+      "band": "Low",
+      "correct": true
+    },
+    {
+      "item_id": "OVER-Low-03",
+      "dimension": "source_reliability",
+      "band": "Low",
+      "correct": true
+    },
+    {
+      "item_id": "OVER-Low-04",
+      "dimension": "source_reliability",
+      "band": "Low",
+      "correct": true
+    },
+    {
+      "item_id": "OVER-Low-05",
+      "dimension": "source_reliability",
+      "band": "Low",
+      "correct": true
+    },
+    {
+      "item_id": "OVER-Low-06",
+      "dimension": "source_reliability",
+      "band": "Low",
+      "correct": true
+    },
+    {
+      "item_id": "OVER-Low-07",
+      "dimension": "source_reliability",
+      "band": "Low",
+      "correct": true
+    },
+    {
+      "item_id": "OVER-Low-08",
+      "dimension": "source_reliability",
+      "band": "Low",
+      "correct": true
+    },
+    {
+      "item_id": "OVER-Low-09",
+      "dimension": "source_reliability",
+      "band": "Low",
+      "correct": false
+    },
+    {
+      "item_id": "OVER-Low-10",
+      "dimension": "source_reliability",
+      "band": "Low",
+      "correct": false
+    },
+    {
+      "item_id": "SMALL-High-01",
+      "dimension": "evidence_completeness",
+      "band": "High",
+      "correct": true
+    },
+    {
+      "item_id": "SMALL-High-02",
+      "dimension": "evidence_completeness",
+      "band": "High",
+      "correct": true
+    },
+    {
+      "item_id": "SMALL-High-03",
+      "dimension": "evidence_completeness",
+      "band": "High",
+      "correct": true
+    },
+    {
+      "item_id": "SMALL-High-04",
+      "dimension": "evidence_completeness",
+      "band": "High",
+      "correct": true
+    },
+    {
+      "item_id": "SMALL-Medium-01",
+      "dimension": "evidence_completeness",
+      "band": "Medium",
+      "correct": true
+    },
+    {
+      "item_id": "SMALL-Medium-02",
+      "dimension": "evidence_completeness",
+      "band": "Medium",
+      "correct": false
+    },
+    {
+      "item_id": "NOINC-High-01",
+      "dimension": "temporal_validity",
+      "band": "High",
+      "correct": true
+    },
+    {
+      "item_id": "NOINC-High-02",
+      "dimension": "temporal_validity",
+      "band": "High",
+      "correct": true
+    },
+    {
+      "item_id": "NOINC-High-03",
+      "dimension": "temporal_validity",
+      "band": "High",
+      "correct": true
+    },
+    {
+      "item_id": "NOINC-High-04",
+      "dimension": "temporal_validity",
+      "band": "High",
+      "correct": true
+    },
+    {
+      "item_id": "NOINC-High-05",
+      "dimension": "temporal_validity",
+      "band": "High",
+      "correct": true
+    },
+    {
+      "item_id": "NOINC-High-06",
+      "dimension": "temporal_validity",
+      "band": "High",
+      "correct": true
+    },
+    {
+      "item_id": "NOINC-High-07",
+      "dimension": "temporal_validity",
+      "band": "High",
+      "correct": true
+    },
+    {
+      "item_id": "NOINC-High-08",
+      "dimension": "temporal_validity",
+      "band": "High",
+      "correct": true
+    },
+    {
+      "item_id": "NOINC-High-09",
+      "dimension": "temporal_validity",
+      "band": "High",
+      "correct": true
+    },
+    {
+      "item_id": "NOINC-High-10",
+      "dimension": "temporal_validity",
+      "band": "High",
+      "correct": true
+    },
+    {
+      "item_id": "NOINC-High-11",
+      "dimension": "temporal_validity",
+      "band": "High",
+      "correct": true
+    },
+    {
+      "item_id": "NOINC-High-12",
+      "dimension": "temporal_validity",
+      "band": "High",
+      "correct": true
+    },
+    {
+      "item_id": "NOINC-Medium-01",
+      "dimension": "temporal_validity",
+      "band": "Medium",
+      "correct": true
+    },
+    {
+      "item_id": "NOINC-Medium-02",
+      "dimension": "temporal_validity",
+      "band": "Medium",
+      "correct": true
+    },
+    {
+      "item_id": "NOINC-Medium-03",
+      "dimension": "temporal_validity",
+      "band": "Medium",
+      "correct": true
+    },
+    {
+      "item_id": "NOINC-Medium-04",
+      "dimension": "temporal_validity",
+      "band": "Medium",
+      "correct": true
+    },
+    {
+      "item_id": "NOINC-Medium-05",
+      "dimension": "temporal_validity",
+      "band": "Medium",
+      "correct": true
+    },
+    {
+      "item_id": "NOINC-Medium-06",
+      "dimension": "temporal_validity",
+      "band": "Medium",
+      "correct": true
+    },
+    {
+      "item_id": "NOINC-Medium-07",
+      "dimension": "temporal_validity",
+      "band": "Medium",
+      "correct": true
+    },
+    {
+      "item_id": "NOINC-Medium-08",
+      "dimension": "temporal_validity",
+      "band": "Medium",
+      "correct": true
+    },
+    {
+      "item_id": "NOINC-Medium-09",
+      "dimension": "temporal_validity",
+      "band": "Medium",
+      "correct": true
+    },
+    {
+      "item_id": "NOINC-Medium-10",
+      "dimension": "temporal_validity",
+      "band": "Medium",
+      "correct": true
+    },
+    {
+      "item_id": "NOINC-Medium-11",
+      "dimension": "temporal_validity",
+      "band": "Medium",
+      "correct": true
+    },
+    {
+      "item_id": "UNLAB-applicability-01",
+      "dimension": "applicability_confidence",
+      "band": "High",
+      "correct": null
+    },
+    {
+      "item_id": "UNLAB-applicability-02",
+      "dimension": "applicability_confidence",
+      "band": "High",
+      "correct": null
+    },
+    {
+      "item_id": "UNLAB-applicability-03",
+      "dimension": "applicability_confidence",
+      "band": "High",
+      "correct": null
+    },
+    {
+      "item_id": "UNLAB-applicability-04",
+      "dimension": "applicability_confidence",
+      "band": "High",
+      "correct": null
+    },
+    {
+      "item_id": "UNLAB-applicability-05",
+      "dimension": "applicability_confidence",
+      "band": "High",
+      "correct": null
+    },
+    {
+      "item_id": "UNDER-High-01",
+      "dimension": "algorithmic_certainty",
+      "band": "High",
+      "correct": true
+    },
+    {
+      "item_id": "UNDER-High-02",
+      "dimension": "algorithmic_certainty",
+      "band": "High",
+      "correct": true
+    },
+    {
+      "item_id": "UNDER-High-03",
+      "dimension": "algorithmic_certainty",
+      "band": "High",
+      "correct": true
+    },
+    {
+      "item_id": "UNDER-High-04",
+      "dimension": "algorithmic_certainty",
+      "band": "High",
+      "correct": true
+    },
+    {
+      "item_id": "UNDER-High-05",
+      "dimension": "algorithmic_certainty",
+      "band": "High",
+      "correct": true
+    },
+    {
+      "item_id": "UNDER-High-06",
+      "dimension": "algorithmic_certainty",
+      "band": "High",
+      "correct": true
+    },
+    {
+      "item_id": "UNDER-High-07",
+      "dimension": "algorithmic_certainty",
+      "band": "High",
+      "correct": true
+    },
+    {
+      "item_id": "UNDER-High-08",
+      "dimension": "algorithmic_certainty",
+      "band": "High",
+      "correct": true
+    },
+    {
+      "item_id": "UNDER-High-09",
+      "dimension": "algorithmic_certainty",
+      "band": "High",
+      "correct": true
+    },
+    {
+      "item_id": "UNDER-High-10",
+      "dimension": "algorithmic_certainty",
+      "band": "High",
+      "correct": true
+    },
+    {
+      "item_id": "UNDER-High-11",
+      "dimension": "algorithmic_certainty",
+      "band": "High",
+      "correct": true
+    },
+    {
+      "item_id": "UNDER-High-12",
+      "dimension": "algorithmic_certainty",
+      "band": "High",
+      "correct": true
+    },
+    {
+      "item_id": "UNDER-High-13",
+      "dimension": "algorithmic_certainty",
+      "band": "High",
+      "correct": true
+    },
+    {
+      "item_id": "UNDER-High-14",
+      "dimension": "algorithmic_certainty",
+      "band": "High",
+      "correct": true
+    },
+    {
+      "item_id": "UNDER-High-15",
+      "dimension": "algorithmic_certainty",
+      "band": "High",
+      "correct": true
+    },
+    {
+      "item_id": "UNDER-High-16",
+      "dimension": "algorithmic_certainty",
+      "band": "High",
+      "correct": true
+    },
+    {
+      "item_id": "UNDER-High-17",
+      "dimension": "algorithmic_certainty",
+      "band": "High",
+      "correct": true
+    },
+    {
+      "item_id": "UNDER-High-18",
+      "dimension": "algorithmic_certainty",
+      "band": "High",
+      "correct": true
+    },
+    {
+      "item_id": "UNDER-High-19",
+      "dimension": "algorithmic_certainty",
+      "band": "High",
+      "correct": true
+    },
+    {
+      "item_id": "UNDER-High-20",
+      "dimension": "algorithmic_certainty",
+      "band": "High",
+      "correct": true
+    },
+    {
+      "item_id": "UNDER-Medium-01",
+      "dimension": "algorithmic_certainty",
+      "band": "Medium",
+      "correct": true
+    },
+    {
+      "item_id": "UNDER-Medium-02",
+      "dimension": "algorithmic_certainty",
+      "band": "Medium",
+      "correct": true
+    },
+    {
+      "item_id": "UNDER-Medium-03",
+      "dimension": "algorithmic_certainty",
+      "band": "Medium",
+      "correct": true
+    },
+    {
+      "item_id": "UNDER-Medium-04",
+      "dimension": "algorithmic_certainty",
+      "band": "Medium",
+      "correct": true
+    },
+    {
+      "item_id": "UNDER-Medium-05",
+      "dimension": "algorithmic_certainty",
+      "band": "Medium",
+      "correct": true
+    },
+    {
+      "item_id": "UNDER-Medium-06",
+      "dimension": "algorithmic_certainty",
+      "band": "Medium",
+      "correct": true
+    },
+    {
+      "item_id": "UNDER-Medium-07",
+      "dimension": "algorithmic_certainty",
+      "band": "Medium",
+      "correct": true
+    },
+    {
+      "item_id": "UNDER-Medium-08",
+      "dimension": "algorithmic_certainty",
+      "band": "Medium",
+      "correct": true
+    },
+    {
+      "item_id": "UNDER-Medium-09",
+      "dimension": "algorithmic_certainty",
+      "band": "Medium",
+      "correct": true
+    },
+    {
+      "item_id": "UNDER-Medium-10",
+      "dimension": "algorithmic_certainty",
+      "band": "Medium",
+      "correct": true
+    },
+    {
+      "item_id": "UNDER-Medium-11",
+      "dimension": "algorithmic_certainty",
+      "band": "Medium",
+      "correct": false
+    },
+    {
+      "item_id": "UNDER-Medium-12",
+      "dimension": "algorithmic_certainty",
+      "band": "Medium",
+      "correct": false
+    },
+    {
+      "item_id": "UNDER-Medium-13",
+      "dimension": "algorithmic_certainty",
+      "band": "Medium",
+      "correct": false
+    },
+    {
+      "item_id": "UNDER-Medium-14",
+      "dimension": "algorithmic_certainty",
+      "band": "Medium",
+      "correct": false
+    },
+    {
+      "item_id": "UNDER-Medium-15",
+      "dimension": "algorithmic_certainty",
+      "band": "Medium",
+      "correct": false
+    },
+    {
+      "item_id": "UNDER-Medium-16",
+      "dimension": "algorithmic_certainty",
+      "band": "Medium",
+      "correct": false
+    },
+    {
+      "item_id": "UNDER-Medium-17",
+      "dimension": "algorithmic_certainty",
+      "band": "Medium",
+      "correct": false
+    },
+    {
+      "item_id": "UNDER-Medium-18",
+      "dimension": "algorithmic_certainty",
+      "band": "Medium",
+      "correct": false
+    },
+    {
+      "item_id": "UNDER-Medium-19",
+      "dimension": "algorithmic_certainty",
+      "band": "Medium",
+      "correct": false
+    },
+    {
+      "item_id": "UNDER-Medium-20",
+      "dimension": "algorithmic_certainty",
+      "band": "Medium",
+      "correct": false
+    },
+    {
+      "item_id": "UNDER-Low-01",
+      "dimension": "algorithmic_certainty",
+      "band": "Low",
+      "correct": true
+    },
+    {
+      "item_id": "UNDER-Low-02",
+      "dimension": "algorithmic_certainty",
+      "band": "Low",
+      "correct": true
+    },
+    {
+      "item_id": "UNDER-Low-03",
+      "dimension": "algorithmic_certainty",
+      "band": "Low",
+      "correct": true
+    },
+    {
+      "item_id": "UNDER-Low-04",
+      "dimension": "algorithmic_certainty",
+      "band": "Low",
+      "correct": true
+    },
+    {
+      "item_id": "UNDER-Low-05",
+      "dimension": "algorithmic_certainty",
+      "band": "Low",
+      "correct": true
+    },
+    {
+      "item_id": "UNDER-Low-06",
+      "dimension": "algorithmic_certainty",
+      "band": "Low",
+      "correct": true
+    },
+    {
+      "item_id": "UNDER-Low-07",
+      "dimension": "algorithmic_certainty",
+      "band": "Low",
+      "correct": true
+    },
+    {
+      "item_id": "UNDER-Low-08",
+      "dimension": "algorithmic_certainty",
+      "band": "Low",
+      "correct": true
+    },
+    {
+      "item_id": "UNDER-Low-09",
+      "dimension": "algorithmic_certainty",
+      "band": "Low",
+      "correct": true
+    },
+    {
+      "item_id": "UNDER-Low-10",
+      "dimension": "algorithmic_certainty",
+      "band": "Low",
+      "correct": true
+    },
+    {
+      "item_id": "UNDER-Low-11",
+      "dimension": "algorithmic_certainty",
+      "band": "Low",
+      "correct": true
+    },
+    {
+      "item_id": "UNDER-Low-12",
+      "dimension": "algorithmic_certainty",
+      "band": "Low",
+      "correct": true
+    },
+    {
+      "item_id": "UNDER-Low-13",
+      "dimension": "algorithmic_certainty",
+      "band": "Low",
+      "correct": true
+    },
+    {
+      "item_id": "UNDER-Low-14",
+      "dimension": "algorithmic_certainty",
+      "band": "Low",
+      "correct": true
+    },
+    {
+      "item_id": "UNDER-Low-15",
+      "dimension": "algorithmic_certainty",
+      "band": "Low",
+      "correct": true
+    },
+    {
+      "item_id": "UNDER-Low-16",
+      "dimension": "algorithmic_certainty",
+      "band": "Low",
+      "correct": true
+    },
+    {
+      "item_id": "UNDER-Low-17",
+      "dimension": "algorithmic_certainty",
+      "band": "Low",
+      "correct": true
+    },
+    {
+      "item_id": "UNDER-Low-18",
+      "dimension": "algorithmic_certainty",
+      "band": "Low",
+      "correct": true
+    },
+    {
+      "item_id": "UNDER-Low-19",
+      "dimension": "algorithmic_certainty",
+      "band": "Low",
+      "correct": false
+    },
+    {
+      "item_id": "UNDER-Low-20",
+      "dimension": "algorithmic_certainty",
+      "band": "Low",
+      "correct": false
+    }
+  ],
+  "per_requirement_baseline": [
+    {
+      "req_id": "SYN-D1",
+      "framework": "CA",
+      "confidence_band": "High",
+      "source_reliability_rank": 1,
+      "evidence_completeness": "COMPLETE",
+      "applicability": "SPECIFIC",
+      "temporal_validity": "FRESH",
+      "mapping_rows": 2
+    },
+    {
+      "req_id": "SYN-D2",
+      "framework": "CA",
+      "confidence_band": "High",
+      "source_reliability_rank": 1,
+      "evidence_completeness": "COMPLETE",
+      "applicability": "GENERIC",
+      "temporal_validity": "FRESH",
+      "mapping_rows": 2
+    },
+    {
+      "req_id": "SYN-D3",
+      "framework": "EU",
+      "confidence_band": "Medium",
+      "source_reliability_rank": 5,
+      "evidence_completeness": "COMPLETE",
+      "applicability": "SPECIFIC",
+      "temporal_validity": "FRESH",
+      "mapping_rows": 2
+    },
+    {
+      "req_id": "SYN-D4",
+      "framework": "CO",
+      "confidence_band": "Mixed",
+      "source_reliability_rank": null,
+      "evidence_completeness": "UNKNOWN",
+      "applicability": "SPECIFIC",
+      "temporal_validity": "FRESH",
+      "mapping_rows": 0
+    },
+    {
+      "req_id": "SYN-D5",
+      "framework": "NIST",
+      "confidence_band": "High",
+      "source_reliability_rank": 1,
+      "evidence_completeness": "EMPTY",
+      "applicability": "SPECIFIC",
+      "temporal_validity": "FRESH",
+      "mapping_rows": 1
+    }
+  ],
+  "ground_truth": {
+    "reliability_tables": {
+      "mapping_confidence": {
+        "bands": {
+          "High": {
+            "n": 10,
+            "n_correct": 9,
+            "observed_rate": "9/10"
+          },
+          "Medium": {
+            "n": 10,
+            "n_correct": 6,
+            "observed_rate": "3/5"
+          },
+          "Low": {
+            "n": 10,
+            "n_correct": 2,
+            "observed_rate": "1/5"
+          }
+        },
+        "discrimination_gap_high_minus_low": "7/10",
+        "verdict": "CALIBRATED"
+      },
+      "source_reliability": {
+        "bands": {
+          "High": {
+            "n": 10,
+            "n_correct": 3,
+            "observed_rate": "3/10"
+          },
+          "Medium": {
+            "n": 10,
+            "n_correct": 6,
+            "observed_rate": "3/5"
+          },
+          "Low": {
+            "n": 10,
+            "n_correct": 8,
+            "observed_rate": "4/5"
+          }
+        },
+        "discrimination_gap_high_minus_low": "-1/2",
+        "verdict": "OVERCONFIDENT"
+      },
+      "evidence_completeness": {
+        "bands": {
+          "High": {
+            "n": 4,
+            "n_correct": 4,
+            "observed_rate": "1"
+          },
+          "Medium": {
+            "n": 2,
+            "n_correct": 1,
+            "observed_rate": "1/2"
+          },
+          "Low": {
+            "n": 0,
+            "n_correct": 0,
+            "observed_rate": null
+          }
+        },
+        "discrimination_gap_high_minus_low": null,
+        "verdict": "INSUFFICIENT_DATA"
+      },
+      "temporal_validity": {
+        "bands": {
+          "High": {
+            "n": 12,
+            "n_correct": 12,
+            "observed_rate": "1"
+          },
+          "Medium": {
+            "n": 11,
+            "n_correct": 11,
+            "observed_rate": "1"
+          },
+          "Low": {
+            "n": 0,
+            "n_correct": 0,
+            "observed_rate": null
+          }
+        },
+        "discrimination_gap_high_minus_low": null,
+        "verdict": "INSUFFICIENT_DATA"
+      },
+      "applicability_confidence": {
+        "bands": {
+          "High": {
+            "n": 0,
+            "n_correct": 0,
+            "observed_rate": null
+          },
+          "Medium": {
+            "n": 0,
+            "n_correct": 0,
+            "observed_rate": null
+          },
+          "Low": {
+            "n": 0,
+            "n_correct": 0,
+            "observed_rate": null
+          }
+        },
+        "discrimination_gap_high_minus_low": null,
+        "verdict": "INSUFFICIENT_DATA",
+        "unlabelled_items": 5
+      },
+      "algorithmic_certainty": {
+        "bands": {
+          "High": {
+            "n": 20,
+            "n_correct": 20,
+            "observed_rate": "1"
+          },
+          "Medium": {
+            "n": 20,
+            "n_correct": 10,
+            "observed_rate": "1/2"
+          },
+          "Low": {
+            "n": 20,
+            "n_correct": 18,
+            "observed_rate": "9/10"
+          }
+        },
+        "discrimination_gap_high_minus_low": "1/10",
+        "verdict": "UNDERCONFIDENT"
+      }
+    },
+    "baseline_universal_means": {
+      "SYN-D1": 1.0,
+      "SYN-D2": 0.8,
+      "SYN-D3": 0.74,
+      "SYN-D4": 0.5,
+      "SYN-D5": 0.8
+    },
+    "baseline_hidden_failure_count": 1,
+    "baseline_hidden_failure_ids": [
+      "SYN-D4"
+    ]
+  }
+}

@@ -140,11 +140,16 @@ with ISO, IEC, or any government body.
 
 This preview is the California module of a larger crosswalk (ISO/IEC 42001
 against the EU AI Act, the NIST AI Risk Management Framework, Colorado
-SB 26-189, and California). The full crosswalk is not published yet. The
-full crosswalk is in development; details at sindrianexus.com. The
+SB 26-189, and California). The full crosswalk is in this repo at
+[`crosswalk/full-v1`](../full-v1) — 101 requirements and 387 mappings,
+published free under CC BY 4.0. The
 California module is published first as a standalone preview so it can be
 corrected in public before the full release.
 
 ## Changelog
 
 See [CHANGELOG.md](CHANGELOG.md).
+
+## Contact
+
+Questions about the preview or the full crosswalk: contact@sindrianexus.com.

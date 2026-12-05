@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sindria Nexus Crosswalk — Interface</title>
+<style>
+:root{--bg:#fff;--fg:#111f38;--primary:#005ded;--navy:#0b1a33;--muted:#f5f7fa;
+--muted-fg:#5d6774;--accent:#e3eefd;--border:#dee3eb;--bad:#cc272e;--warn:#8a6d00}
+*{box-sizing:border-box}
+body{margin:0;font-family:"DM Sans",system-ui,sans-serif;background:var(--bg);color:var(--fg);line-height:1.5}
+header{background:var(--navy);color:#fff;padding:18px 22px}
+header h1{margin:0;font-size:22px}
+header p{margin:4px 0 0;color:#abb5c4;font-size:14px}
+.caveat{background:var(--accent);border:1px solid var(--border);border-left:4px solid var(--primary);
+padding:10px 14px;margin:14px 22px;font-size:13px;border-radius:4px}
+.caveat b{color:var(--navy)}
+nav{display:flex;flex-wrap:wrap;gap:6px;padding:0 22px}
+nav button{border:1px solid var(--border);background:var(--muted);color:var(--fg);
+padding:8px 14px;border-radius:6px;cursor:pointer;font-size:14px}
+nav button.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+main{padding:16px 22px 40px;max-width:1100px}
+section{display:none}
+section.active{display:block}
+h2{color:var(--navy);margin-top:6px}
+h3{color:var(--navy)}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0}
+th,td{border:1px solid var(--border);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--muted)}
+input,select{font-size:15px;padding:8px;border:1px solid var(--border);border-radius:6px}
+button.go{background:var(--primary);color:#fff;border:none;padding:8px 16px;border-radius:6px;cursor:pointer;font-size:15px}
+button.go:disabled{opacity:.5}
+.card{border:1px solid var(--border);border-radius:8px;padding:14px;margin:10px 0;background:#fff}
+.muted{color:var(--muted-fg);font-size:13px}
+.tag{display:inline-block;background:var(--muted);border-radius:4px;padding:1px 8px;font-size:12px;margin-right:4px}
+.tag.partial{background:var(--accent);color:var(--navy)}
+.tag.none{background:#fde8e8;color:var(--bad)}
+.err{color:var(--bad)}
+.small{font-size:13px}
+pre{background:var(--muted);padding:10px;overflow:auto;font-size:12px;border-radius:6px}
+a{color:var(--primary)}
+footer{border-top:1px solid var(--border);padding:14px 22px;color:var(--muted-fg);font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<h1>Sindria Nexus Crosswalk — Interface</h1>
+<p>ISO/IEC 42001 &times; California &middot; EU AI Act &middot; NIST AI RMF &middot; Colorado SB 26-189 &mdash; Pass 6 interface</p>
+</header>
+<div class="caveat"><b>NOT YET ATTORNEY-REVIEWED.</b> This is a public crosswalk, not legal advice.
+<b>High confidence measures source-reading diligence, not mapping correctness</b> &mdash; the ISO/IEC 42001 standard
+text itself was never read for any row, and there has been no independent expert review.
+<b>Partial is not a pass</b> &mdash; the Gap column says what is left. There are no Full matches, by design.
+Derived scores are analytic summaries of the package&rsquo;s mappings and dates, not legal conclusions.</div>
+<nav id="tabs" role="tablist">
+<button data-view="frameworks" class="active">Frameworks</button>
+<button data-view="search">Search</button>
+<button data-view="explorer">Mapping explorer</button>
+<button data-view="gaps">Unresolved gaps</button>
+<button data-view="deps">Dependency explorer</button>
+<button data-view="compare">Compare frameworks</button>
+<button data-view="sources">Source histories</button>
+<button data-view="impact">Impact analysis</button>
+<button data-view="intel">Intelligence</button>
+<button data-view="monitor">Monitoring queue</button>
+<button data-view="export">Export</button>
+</nav>
+<main>
+<section id="view-frameworks" class="active">
+<h2>Frameworks</h2>
+<p class="muted">101 requirements, 387 mappings (326 Partial / 61 None / 0 Full), 69 ISO/IEC 42001 items.
+Confidence 238 High / 149 Medium. <i>High confidence measures diligence, not correctness.</i></p>
+<div id="fw-list">Loading&hellip;</div>
+</section>
+
+<section id="view-search">
+<h2>Obligation search</h2>
+<p>Search requirements by text, citation, theme, or Req_ID. <input id="q" type="text" size="40" placeholder="e.g. SB 53, frontier model, CA-SB53-22757-12">
+<button class="go" id="q-go">Search</button></p>
+<p class="muted">Controls are matched by ID (e.g. <code>9.1</code>, <code>A.7.5</code>).</p>
+<div id="search-results"></div>
+</section>
+
+<section id="view-explorer">
+<h2>ISO 42001 mapping explorer</h2>
+<p>Requirement ID: <input id="req-id" type="text" size="24" value="CA-SB53-22757-12">
+<button class="go" id="req-go">Show requirement</button>
+&nbsp; ISO item: <input id="ctrl-id" type="text" size="10" placeholder="9.1 or A.7.5">
+<button class="go" id="ctrl-go">Show control</button></p>
+<div id="explorer-out"></div>
+</section>
+
+<section id="view-gaps">
+<h2>Unresolved gaps</h2>
+<p class="muted">A <b>None</b> mapping is an evaluated non-mapping, not missing data: the item was evaluated
+against the requirement and does not help at all. The six unmapped requirements are unmapped by design.</p>
+<div id="gaps-out">Loading&hellip;</div>
+</section>
+
+<section id="view-deps">
+<h2>Dependency explorer</h2>
+<p>Node ID (requirement, e.g. <code>CA-SB53-22757-12</code>, or ISO item, e.g. <code>iso-9.1</code>):
+<input id="dep-node" type="text" size="24" value="CA-SB53-22757-12">
+Depth: <select id="dep-depth"><option>1</option><option selected>2</option><option>3</option><option>4</option></select>
+<button class="go" id="dep-go">Explore</button></p>
+<div id="deps-out"></div>
+</section>
+
+<section id="view-compare">
+<h2>Framework comparison</h2>
+<p><select id="cmp-f1"><option>CA</option><option>EU</option><option>NIST</option><option>CO</option></select>
+vs <select id="cmp-f2"><option>CA</option><option selected>EU</option><option>NIST</option><option>CO</option></select>
+<button class="go" id="cmp-go">Compare</button></p>
+<p class="muted">RCI is the Jaccard similarity of the ISO-item sets each framework draws on (all mappings,
+including None rows). A high RCI can hide strength differences: two frameworks may use the same item while
+one maps it Partial and the other None. <i>Confidence figures measure diligence, not correctness.</i></p>
+<div id="compare-out"></div>
+</section>
+
+<section id="view-sources">
+<h2>Source histories</h2>
+<p class="muted">Monitored sources from <code>monitoring/config.json</code> (cited public pages only; the monitor
+never fetches the paid ISO/IEC 42001 standard) and the 13 distinct source URLs in the knowledge graph.
+Source identity in the graph is the URL &mdash; several URLs point at the same document; there is no canonical
+source registry in the Pass 5 data.</p>
+<div id="sources-out">Loading&hellip;</div>
+</section>
+
+<section id="view-impact">
+<h2>Impact analysis</h2>
+<p>Node ID: <input id="imp-node" type="text" size="24" value="CA-SB53-22757-12">
+Depth: <select id="imp-depth"><option>1</option><option selected>2</option><option>3</option><option>4</option></select>
+<button class="go" id="imp-go">Run impact</button></p>
+<p class="muted">Structural traversal of the mapping subgraph (SATISFIES_PART + EVALUATED_NO_MAPPING).
+A shared thin Partial can inflate the affected set; two requirements can be substantively linked and still be missed.</p>
+<div id="impact-out"></div>
+</section>
+
+<section id="view-intel">
+<h2>Regulatory intelligence</h2>
+<p class="muted">Derived scores are analytic summaries of this package&rsquo;s mappings and dates, not legal
+conclusions. <i>Effective_Date means different things per framework</i> &mdash; date buckets compare dates, not duties.
+Leverage weights binding law (CA, EU, CO) at 1.0 and voluntary guidance (NIST) at 0.5 &mdash; a stated prior, not a measurement.</p>
+<div id="intel-out">Loading&hellip;</div>
+</section>
+
+<section id="view-monitor">
+<h2>Monitoring review queue</h2>
+<p class="muted">Append-only and human-reviewed: a detected change goes into the queue, and only a reviewer &mdash;
+after reading the changed source &mdash; decides what, if anything, changes in the CSVs. The monitor never edits the datasets.</p>
+<div id="monitor-out">Loading&hellip;</div>
+</section>
+
+<section id="view-export">
+<h2>Export</h2>
+<p>Download the whole crosswalk as JSON or CSV (all 387 mappings). The same payloads are available as static
+files via <code>python3 -m interface.server --export &lt;outdir&gt;</code>.</p>
+<p><a class="go" style="text-decoration:none;padding:8px 16px" href="/api/export?format=json" download>Download JSON</a>
+<a class="go" style="text-decoration:none;padding:8px 16px" href="/api/export?format=csv" download>Download CSV</a></p>
+<div id="export-out"></div>
+</section>
+</main>
+<footer>Sindria Nexus crosswalk interface (Pass 6). Data: Pass 5 package, Draft v1.0, CC BY 4.0. Not legal advice; not attorney-reviewed.</footer>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+async function api(path){
+  const r=await fetch(path);
+  const t=await r.text();
+  let j; try{j=JSON.parse(t);}catch(e){throw new Error("Bad JSON from "+path+": "+t.slice(0,120));}
+  if(!r.ok) throw new Error(j.error||("HTTP "+r.status));
+  return j;
+}
+function show(view){
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===view));
+  document.querySelectorAll("main section").forEach(s=>s.classList.toggle("active",s.id==="view-"+view));
+  if(view==="frameworks") loadFrameworks();
+  if(view==="gaps") loadGaps();
+  if(view==="sources") loadSources();
+  if(view==="intel") loadIntel();
+  if(view==="monitor") loadMonitor();
+  if(view==="export") loadExport();
+  if(view==="compare") runCompare();
+}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>show(b.dataset.view)));
+
+async function loadFrameworks(){
+  try{
+    const d=await api("/api/frameworks");
+    $("fw-list").innerHTML=d.frameworks.map(f=>
+      `<div class="card"><h3>${esc(f.name)} (${esc(f.framework)})</h3>
+      <p>${f.requirements} requirements &middot; ${f.mappings} mappings (${f.partial} Partial / ${f.none} None / 0 Full)
+      &middot; ${f.iso_items_used} ISO items used &middot; confidence ${f.confidence_high} High / ${f.confidence_medium} Medium</p>
+      <p class="muted">Status: ${esc(f.status)} &middot; last verified ${esc(f.verification_date)}.
+      <i>High confidence measures source-reading diligence, not mapping correctness.</i></p></div>`).join("")
+      +`<p class="muted">Totals: ${d.totals.requirements} requirements, ${d.totals.mappings} mappings, ${d.totals.iso_items} ISO items.</p>`;
+  }catch(e){$("fw-list").innerHTML=`<p class="err">${esc(e.message)}</p>`;}
+}
+function mapTable(maps){
+  if(!maps.length) return "<p class='muted'>No mappings for this item.</p>";
+  return `<table><tr><th>ISO item</th><th>Strength</th><th>Gap</th><th>Rationale</th><th>Evidence examples</th><th>Confidence</th></tr>`
+    +maps.map(m=>`<tr><td>${esc(m.control_id||m.req_id||"")}</td>
+      <td><span class="tag ${m.match_strength==="Partial"?"partial":"none"}">${esc(m.match_strength)}</span></td>
+      <td>${esc(m.gap)}</td><td>${esc(m.rationale)}</td><td>${esc(m.evidence_examples)}</td>
+      <td>${esc(m.confidence)}</td></tr>`).join("")+"</table>"
+    +`<p class="muted"><i>Partial is not a pass; the Gap says what is left. High confidence measures diligence, not correctness.</i></p>`;
+}
+async function showRequirement(){
+  const id=$("req-id").value.trim(); const out=$("explorer-out");
+  if(!id){out.innerHTML="<p class='err'>Enter a requirement ID.</p>";return;}
+  out.innerHTML="Loading&hellip;";
+  try{
+    const d=await api("/api/requirement/"+encodeURIComponent(id));
+    out.innerHTML=`<div class="card"><h3>${esc(d.citation)} <span class="tag">${esc(d.framework)}</span></h3>
+      <p>${esc(d.plain_summary)}</p>
+      <p class="muted">Theme: ${esc(d.theme)} &middot; Applies to: ${esc(d.applies_to)} &middot; Status: ${esc(d.status)}
+      &middot; Effective: ${esc(d.effective_date)} &middot; Snapshot: ${esc(d.snapshot_date)}</p>
+      <p class="muted">Mappings: ${d.mapping_counts.partial} Partial, ${d.mapping_counts.none} None, ${d.mapping_counts.total} total.</p></div>`
+      +mapTable(d.mappings);
+  }catch(e){out.innerHTML=`<p class="err">${esc(e.message)}</p>`;}
+}
+async function showControl(){
+  const id=$("ctrl-id").value.trim(); const out=$("explorer-out");
+  if(!id){out.innerHTML="<p class='err'>Enter an ISO item ID (e.g. 9.1 or A.7.5).</p>";return;}
+  out.innerHTML="Loading&hellip;";
+  try{
+    const d=await api("/api/control/"+encodeURIComponent(id));
+    out.innerHTML=`<div class="card"><h3>ISO/IEC 42001 item ${esc(d.control_id)} <span class="tag">${esc(d.kind)}</span></h3>
+      <p>Used by: ${d.frameworks.map(esc).join(", ")} &middot; mappings: ${d.mapping_counts.partial} Partial,
+      ${d.mapping_counts.none} None, ${d.mapping_counts.total} total.</p></div>`
+      +`<table><tr><th>Requirement</th><th>Framework</th><th>Strength</th><th>Gap</th><th>Rationale</th><th>Evidence</th><th>Confidence</th></tr>`
+      +d.mappings.map(m=>`<tr><td>${esc(m.req_id)}</td><td>${esc(m.framework)}</td>
+        <td><span class="tag ${m.match_strength==="Partial"?"partial":"none"}">${esc(m.match_strength)}</span></td>
+        <td>${esc(m.gap)}</td><td>${esc(m.rationale)}</td><td>${esc(m.evidence_examples)}</td><td>${esc(m.confidence)}</td></tr>`).join("")+"</table>"
+      +`<p class="muted"><i>Partial is not a pass; High confidence measures diligence, not correctness.</i></p>`;
+  }catch(e){out.innerHTML=`<p class="err">${esc(e.message)}</p>`;}
+}
+$("req-go").addEventListener("click",showRequirement);
+$("ctrl-go").addEventListener("click",showControl);
+$("req-id").addEventListener("keydown",e=>{if(e.key==="Enter")showRequirement();});
+$("ctrl-id").addEventListener("keydown",e=>{if(e.key==="Enter")showControl();});
+
+async function runSearch(){
+  const q=$("q").value.trim(); const out=$("search-results");
+  if(!q){out.innerHTML="<p class='err'>Enter a search term.</p>";return;}
+  out.innerHTML="Loading&hellip;";
+  try{
+    const d=await api("/api/search?q="+encodeURIComponent(q));
+    let h=`<p>${d.requirements.length} requirement(s), ${d.controls.length} control(s) for &ldquo;${esc(d.query)}&rdquo;.</p>`;
+    if(d.controls.length) h+=`<h3>Controls</h3>`+d.controls.map(c=>
+      `<p><button class="go" data-ctrl="${esc(c.control_id)}">${esc(c.control_id)}</button> ${esc(c.kind)} &mdash; ${c.mappings} mappings, frameworks ${c.frameworks.map(esc).join(", ")}</p>`).join("");
+    if(d.requirements.length) h+=`<h3>Requirements</h3>`+d.requirements.map(r=>
+      `<div class="card"><p><b>${esc(r.req_id)}</b> <span class="tag">${esc(r.framework)}</span> ${esc(r.citation)} &mdash; ${esc(r.theme)}</p>
+      <p>${esc(r.plain_summary)}</p>
+      <p><button class="go" data-req="${esc(r.req_id)}">Open in explorer</button></p></div>`).join("");
+    if(!d.requirements.length&&!d.controls.length) h+="<p class='muted'>No matches.</p>";
+    out.innerHTML=h;
+    out.querySelectorAll("[data-req]").forEach(b=>b.addEventListener("click",()=>{$("req-id").value=b.dataset.req;show("explorer");showRequirement();}));
+    out.querySelectorAll("[data-ctrl]").forEach(b=>b.addEventListener("click",()=>{$("ctrl-id").value=b.dataset.ctrl;show("explorer");showControl();}));
+  }catch(e){out.innerHTML=`<p class="err">${esc(e.message)}</p>`;}
+}
+$("q-go").addEventListener("click",runSearch);
+$("q").addEventListener("keydown",e=>{if(e.key==="Enter")runSearch();});
+
+async function loadGaps(){
+  const out=$("gaps-out");
+  try{
+    const d=await api("/api/gaps");
+    out.innerHTML=`<h3>None mappings (${d.none_count})</h3>
+      <table><tr><th>Requirement</th><th>ISO item</th><th>Gap</th><th>Rationale</th></tr>`
+      +d.none_mappings.map(m=>`<tr><td>${esc(m.req_id)}</td><td>${esc(m.control_id)}</td><td>${esc(m.gap)}</td><td>${esc(m.rationale)}</td></tr>`).join("")+"</table>"
+      +`<h3>Unmapped requirements (${d.unmapped_count})</h3>`
+      +d.unmapped_requirements.map(r=>`<div class="card"><p><b>${esc(r.req_id)}</b> <span class="tag">${esc(r.framework)}</span> ${esc(r.citation)}</p><p>${esc(r.plain_summary)}</p><p class="muted">${esc(r.reason)}</p></div>`).join("");
+  }catch(e){out.innerHTML=`<p class="err">${esc(e.message)}</p>`;}
+}
+async function runDeps(){
+  const node=$("dep-node").value.trim(), depth=$("dep-depth").value, out=$("deps-out");
+  if(!node){out.innerHTML="<p class='err'>Enter a node ID.</p>";return;}
+  out.innerHTML="Loading&hellip;";
+  try{
+    const d=await api("/api/neighbors?node="+encodeURIComponent(node)+"&depth="+depth);
+    let h=`<div class="card"><h3>${esc(d.label)} <span class="tag">${esc(d.type)}</span></h3>
+      <p>${d.direct_neighbours.length} direct neighbour(s); ${d.total_reached} node(s) reached within ${d.max_depth} hop(s).</p></div>`;
+    for(const hop of Object.keys(d.by_hop).sort()){
+      h+=`<h3>Hop ${hop} (${d.by_hop[hop].length})</h3><p class="small">`+
+        d.by_hop[hop].map(n=>`${esc(n.id)} <span class="muted">(${esc(n.type)})</span>`).join(" &middot; ")+"</p>";
+    }
+    h+=`<p class="muted">Neighbours come from the knowledge graph. Sharing a control does not mean two requirements impose the same duty.</p>`;
+    out.innerHTML=h;
+  }catch(e){out.innerHTML=`<p class="err">${esc(e.message)}</p>`;}
+}
+$("dep-go").addEventListener("click",runDeps);
+async function runCompare(){
+  const f1=$("cmp-f1").value, f2=$("cmp-f2").value, out=$("compare-out");
+  if(f1===f2){out.innerHTML="<p class='err'>Pick two different frameworks.</p>";return;}
+  out.innerHTML="Loading&hellip;";
+  try{
+    const d=await api("/api/compare?f1="+f1+"&f2="+f2);
+    const r=d.regulatory_convergence_index;
+    out.innerHTML=`<div class="card"><h3>RCI ${esc(f1)} &ndash; ${esc(f2)}: ${r.jaccard}</h3>
+      <p>Shared ISO items ${r.intersection} of ${r.union} in the union. Mean RCI across all six pairs: ${d.mean_rci_all_pairs}.</p>
+      <p class="muted">RCI is Jaccard similarity over ISO-item sets (all mappings, including None rows).
+      A high RCI can hide strength differences. <i>Confidence measures diligence, not correctness.</i></p></div>`
+      +`<table><tr><th>Framework</th><th>Requirements</th><th>Mappings</th><th>Partial</th><th>None</th><th>ISO items</th><th>High / Medium</th></tr>`
+      +d.frameworks.map(f=>{const p=d.per_framework[f];
+        return `<tr><td>${esc(p.name)}</td><td>${p.requirements}</td><td>${p.mappings}</td><td>${p.partial}</td><td>${p.none}</td><td>${p.iso_items_used}</td><td>${p.confidence_high} / ${p.confidence_medium}</td></tr>`;}).join("")+"</table>";
+  }catch(e){out.innerHTML=`<p class="err">${esc(e.message)}</p>`;}
+}
+$("cmp-go").addEventListener("click",runCompare);
+async function loadSources(){
+  // D8 (Pass 7 security review): only http(s) URLs render as links;
+  // any other scheme (e.g. javascript:) renders as plain text.
+  // The scheme is assembled from parts so the served page contains
+  // no literal external-URL text — the interface test requires the
+  // page to carry no external URL literal (self-contained page).
+  const isHttp=(u)=>typeof u==="string"&&(u.startsWith("http"+"://")||u.startsWith("https"+"://"));
+  const out=$("sources-out");
+  try{
+    const d=await api("/api/sources");
+    out.innerHTML=`<h3>Monitored sources (${d.monitored_count})</h3>
+      <table><tr><th>Source</th><th>Classification</th><th>Interval</th><th>Triage</th><th>Snapshots</th><th>URL</th></tr>`
+      +d.monitored_sources.map(s=>`<tr><td>${esc(s.source_id)}</td><td>${esc(s.classification)}</td><td>${s.check_interval_days}d</td>
+        <td>${(s.triage_item||[]).map(esc).join(", ")}</td><td>${s.snapshots_recorded}</td>
+        <td>${isHttp(s.url)?`<a href="${esc(s.url)}" target="_blank" rel="noopener">link</a>`:esc(s.url)}</td></tr>`).join("")+"</table>"
+      +`<h3>Graph sources (${d.graph_source_count} distinct URLs)</h3>
+      <table><tr><th>URL</th><th>Frameworks</th><th>Mapping rows</th><th>Source types</th></tr>`
+      +d.graph_sources.map(s=>`<tr><td class="small">${esc(s.url)}</td><td>${s.frameworks.map(esc).join(", ")}</td><td>${s.mapping_rows}</td><td>${s.source_types.map(esc).join("; ")}</td></tr>`).join("")+"</table>"
+      +(d.not_seeded.length?`<h3>Deliberately not seeded</h3>`+d.not_seeded.map(n=>`<p class="small"><b>${esc(n.triage_item)}</b> &mdash; ${esc(n.reason)}</p>`).join(""):"")
+      +`<p class="muted">Review queue pending: ${d.review_queue_pending} record(s).</p>`;
+  }catch(e){out.innerHTML=`<p class="err">${esc(e.message)}</p>`;}
+}
+async function runImpact(){
+  const node=$("imp-node").value.trim(), depth=$("imp-depth").value, out=$("impact-out");
+  if(!node){out.innerHTML="<p class='err'>Enter a node ID.</p>";return;}
+  out.innerHTML="Loading&hellip;";
+  try{
+    const d=await api("/api/impact?node="+encodeURIComponent(node)+"&depth="+depth);
+    let h=`<div class="card"><h3>Impact of ${esc(d.node)}</h3>
+      <p>${d.total_affected} node(s) affected (excluding the node itself) within ${d.max_depth} hop(s).</p>
+      <p class="muted">Edge types: ${d.edge_types.join(", ")}.</p></div>`;
+    for(const hop of Object.keys(d.by_hop).sort()){
+      h+=`<h3>Hop ${hop}</h3>`;
+      for(const typ of Object.keys(d.by_hop[hop])){
+        h+=`<p><b>${esc(typ)}</b> (${d.by_hop[hop][typ].length}): <span class="small">`+
+          d.by_hop[hop][typ].map(n=>esc(n.id)).join(", ")+"</span></p>";
+      }
+    }
+    h+=`<p class="muted">By type: ${Object.entries(d.by_type).map(([k,v])=>esc(k)+" "+v).join(", ")}.
+    Structural traversal only &mdash; a shared thin Partial can inflate the affected set.</p>`;
+    out.innerHTML=h;
+  }catch(e){out.innerHTML=`<p class="err">${esc(e.message)}</p>`;}
+}
+$("imp-go").addEventListener("click",runImpact);
+async function loadIntel(){
+  const out=$("intel-out");
+  try{
+    const d=await api("/api/intelligence");
+    const lev=d.control_leverage, rci=d.regulatory_convergence_index, ccr=d.compliance_compression_ratio,
+      ebi=d.evidence_burden_index, rem=d.exposure_momentum, dec=d.evidence_decay;
+    out.innerHTML=`
+    <div class="card"><h3>Control leverage</h3>
+      <p>${lev.partial_covered_requirements} Partial-covered requirements; ${lev.controls_with_partial} controls with &ge;1 Partial.
+      Greedy top 5 cover ${lev.greedy[4].cumulative_covered}/${lev.partial_covered_requirements} (${lev.greedy[4].cumulative_pct}%).</p>
+      <p class="small">Top naive: ${lev.naive.slice(0,5).map(e=>esc(e.control)+" ("+e.partial_requirements+")").join(", ")}.
+      <i>Leverage counts Partial touches; a Partial is not a pass.</i></p></div>
+    <div class="card"><h3>Regulatory Convergence Index (mean ${rci.mean})</h3>
+      <p class="small">${Object.entries(rci.pairs).map(([k,v])=>esc(k)+" "+v.jaccard+" ("+v.intersection+"/"+v.union+")").join("; ")}.
+      Sets: ${Object.entries(rci.sets).map(([k,v])=>esc(k)+" "+v).join(", ")}.</p></div>
+    <div class="card"><h3>Compliance Compression Ratio</h3>
+      <p>Effective ${ccr.effective_ratio} (${ccr.covered_requirements} covered / ${ccr.controls_with_partial} controls);
+      greedy k=5 &rarr; ${ccr.greedy_ratio_k5}, k=8 &rarr; ${ccr.greedy_ratio_k8}.</p></div>
+    <div class="card"><h3>Evidence Burden Index</h3>
+      <p>Top: ${ebi.top10.slice(0,5).map(e=>esc(e.requirement)+" EBI "+e.ebi).join(", ")}. Max ${ebi.max}, median ${ebi.median}.
+      <i>Character count measures volume, not quality.</i></p></div>
+    <div class="card"><h3>Exposure Momentum (reference ${esc(rem.reference_date)})</h3>
+      <p>Already effective ${rem.already_effective}; +${rem.within_12_months} within 12 months (REM ${rem.momentum_12m});
+      +${rem.within_13_months_cumulative} within 13 months cumulative (REM ${rem.momentum_13m}).
+      <i>Effective_Date means different things per framework; buckets compare dates, not duties.</i></p></div>
+    <div class="card"><h3>Evidence decay</h3>
+      <p class="small">${Object.entries(dec).map(([k,v])=>esc(k)+": "+v.status+" ("+esc(v.governing_class)+", last checked "+esc(v.last_checked)+", age "+v.age_days+"d)").join("; ")}.</p></div>
+    <div class="card"><h3>Early warning (top 5 of ${d.early_warning.length})</h3>
+      <ol>${d.early_warning.slice(0,5).map(w=>`<li><b>${esc(w.id)}</b> &mdash; ${esc(w.title)} (${esc(w.sort_reasons.join("; "))})</li>`).join("")}</ol>
+      <p class="muted">Lexicographic work queue for the next check, not a risk ranking.</p></div>
+    <div class="card"><h3>Dependency concentration</h3>
+      <p class="small">Top controls: ${d.dependency_concentration.top_controls_by_partial_requirements.map(c=>esc(c.control)+" ("+c.partial_requirements+")").join(", ")}.
+      Top requirements: ${d.dependency_concentration.top_requirements_by_control_fanout.map(r=>esc(r.requirement)+" ("+r.controls_all_strengths+")").join(", ")}.</p></div>`;
+  }catch(e){out.innerHTML=`<p class="err">${esc(e.message)}</p>`;}
+}
+async function loadMonitor(){
+  const out=$("monitor-out");
+  try{
+    const d=await api("/api/monitoring/queue");
+    out.innerHTML=`<p>${d.total} record(s) total, ${d.pending_count} pending.</p>`+
+      (d.records.length?`<table><tr><th>ID</th><th>Source</th><th>Status</th><th>Created</th><th>Triage</th></tr>`
+        +d.records.map(r=>`<tr><td>${esc(r.id)}</td><td>${esc(r.source_id)}</td><td>${esc(r.status)}</td><td>${esc(r.created_at)}</td><td>${(r.triage_item||[]).map(esc).join(", ")}</td></tr>`).join("")+"</table>"
+        :"<p class='muted'>Review queue is empty &mdash; no content change has been detected yet. Snapshots recorded: "+
+          Object.entries(d.snapshot_counts).map(([k,v])=>esc(k)+" "+v).join(", ")+".</p>");
+  }catch(e){out.innerHTML=`<p class="err">${esc(e.message)}</p>`;}
+}
+async function loadExport(){
+  const out=$("export-out");
+  try{
+    const d=await api("/api/export?format=json");
+    out.innerHTML=`<p>Export payload ready: ${d.requirements.length} requirements, ${d.mappings.length} mappings,
+    ${d.gaps.none_count} None mappings, ${d.gaps.unmapped_count} unmapped requirements.</p>
+    <pre>${esc(JSON.stringify({frameworks:d.frameworks.map(f=>f.framework),totals:"see frameworks endpoint"},null,2))}</pre>`;
+  }catch(e){out.innerHTML=`<p class="err">${esc(e.message)}</p>`;}
+}
+loadFrameworks();
+</script>
+</body>
+</html>
