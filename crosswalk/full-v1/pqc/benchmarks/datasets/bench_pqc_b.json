@@ -1,0 +1,173 @@
+{
+  "assets": [
+    {
+      "asset_id": "SYN-A1",
+      "crypto": [
+        {
+          "algorithm_id": "ALG-CL-02",
+          "protocol": "TLS 1.2",
+          "use": "TLS key exchange"
+        }
+      ],
+      "data_lifetime_years": 25,
+      "migration_years": 5,
+      "name": "TLS terminator",
+      "owner": "platform",
+      "sensitivity": 5
+    },
+    {
+      "asset_id": "SYN-A2",
+      "crypto": [
+        {
+          "algorithm_id": "ALG-PQ-02",
+          "protocol": "CMS",
+          "use": "code signing"
+        }
+      ],
+      "data_lifetime_years": 10,
+      "migration_years": 1,
+      "name": "Code-signing service",
+      "owner": "platform",
+      "sensitivity": 4
+    },
+    {
+      "asset_id": "SYN-A3",
+      "crypto": [
+        {
+          "algorithm_id": "ALG-CL-07",
+          "protocol": "X.509",
+          "use": "certificates"
+        }
+      ],
+      "data_lifetime_years": 2,
+      "migration_years": 1,
+      "name": "Legacy certificate vault",
+      "owner": "infra",
+      "sensitivity": 2
+    },
+    {
+      "asset_id": "SYN-A4",
+      "crypto": [],
+      "data_lifetime_years": 5,
+      "migration_years": 2,
+      "name": "Uninventoried appliance",
+      "owner": "infra",
+      "sensitivity": 3
+    },
+    {
+      "asset_id": "SYN-A5",
+      "crypto": [
+        {
+          "algorithm_id": "ALG-PQ-06",
+          "protocol": "CMS",
+          "use": "pilot signatures"
+        }
+      ],
+      "data_lifetime_years": 8,
+      "migration_years": 2,
+      "name": "Pilot signer (draft algorithm)",
+      "owner": "platform",
+      "sensitivity": 3
+    },
+    {
+      "asset_id": "SYN-A6",
+      "crypto": [
+        {
+          "algorithm_id": "ALG-PQ-07",
+          "protocol": "TLS 1.3",
+          "use": "hybrid key exchange (backup)"
+        },
+        {
+          "algorithm_id": "ALG-CL-02",
+          "protocol": "TLS 1.2",
+          "use": "fallback key exchange"
+        }
+      ],
+      "data_lifetime_years": 15,
+      "migration_years": 3,
+      "name": "Hybrid gateway",
+      "owner": "platform",
+      "sensitivity": 3
+    },
+    {
+      "asset_id": "SYN-A7",
+      "crypto": [
+        {
+          "algorithm_id": "ALG-CL-01",
+          "protocol": "X.509",
+          "use": "internal CA"
+        }
+      ],
+      "data_lifetime_years": 4,
+      "migration_years": 3,
+      "name": "Internal CA",
+      "owner": "infra",
+      "sensitivity": 3
+    }
+  ],
+  "description": "SYNTHETIC asset inventory for capability B (Quantum Exposure Prioritization). Same seven assets as bench_pqc_a (so the two capabilities are comparable on identical input), with secrecy lifetimes (X), migration times (Y) and sensitivities chosen to exercise every priority band under the default scenario Z=10 and under Z=20. No asset is real; no result on this dataset is a claim about any real system or about when a quantum computer will exist.",
+  "ground_truth": {
+    "derivation": "Hand-derived from Mosca X+Y>Z with the prototype's published weights (0.6 sensitivity/5 + 0.4 urgency; urgency 1.0 when margin<=0, else max(0, 1-margin/10)) and bands (CRITICAL: margin<0 and sensitivity>=4; HIGH: margin<0; MEDIUM: 0<=margin<=5; LOW: margin>5). SYN-A1: 25+5=30 vs 10 -> margin -20, CRITICAL, 0.6*1+0.4*1=1.0. SYN-A6: 15+3=18 vs 10 -> margin -8, HIGH, 0.6*3/5+0.4*1=0.76. SYN-A7: 4+3=7 vs 10 -> margin 3, MEDIUM, urgency 0.7, 0.36+0.28=0.64. SYN-A3: 2+1=3 vs 10 -> margin 7, LOW, urgency 0.3, 0.24+0.12=0.36. SYN-A2/SYN-A5 use only quantum-resistant algorithms -> NOT EXPOSED. SYN-A4 has no crypto -> UNASSESSED. Naive baseline flags every vulnerable-algorithm user {A1,A3,A6,A7}; ground-truth exposed set is {A1,A6}, so the naive baseline's precision is 2/4, recall 2/2, F1 2/3. Under Z=20: A1 margin -10 (still CRITICAL, 1.0); A6 margin 2 (MEDIUM, urgency 0.8, 0.36+0.32=0.68); A7 margin 13 (LOW, urgency 0, 0.36); A3 margin 17 (LOW, urgency 0, 0.24); exposed set {A1}.",
+    "exposed_z10": [
+      "SYN-A1",
+      "SYN-A6"
+    ],
+    "exposed_z20": [
+      "SYN-A1"
+    ],
+    "limits": "Synthetic inventory only, and the scenario parameter Z is a modelling choice, not a forecast. Precision/recall on this dataset measures whether the prototype implements Mosca's rule and its published weights on hand-built cases; it is NOT a measure of real-world accuracy and says nothing about when a cryptographically-relevant quantum computer will exist.",
+    "naive_baseline": {
+      "f1": "2/3",
+      "flagged": [
+        "SYN-A1",
+        "SYN-A3",
+        "SYN-A6",
+        "SYN-A7"
+      ],
+      "precision": "2/4",
+      "recall": "2/2"
+    },
+    "priorities_z10": {
+      "SYN-A1": "CRITICAL",
+      "SYN-A2": "NOT EXPOSED",
+      "SYN-A3": "LOW",
+      "SYN-A4": "UNASSESSED",
+      "SYN-A5": "NOT EXPOSED",
+      "SYN-A6": "HIGH",
+      "SYN-A7": "MEDIUM"
+    },
+    "priorities_z20": {
+      "SYN-A1": "CRITICAL",
+      "SYN-A2": "NOT EXPOSED",
+      "SYN-A3": "LOW",
+      "SYN-A4": "UNASSESSED",
+      "SYN-A5": "NOT EXPOSED",
+      "SYN-A6": "MEDIUM",
+      "SYN-A7": "LOW"
+    },
+    "ranking_z10": [
+      "SYN-A1",
+      "SYN-A6",
+      "SYN-A7",
+      "SYN-A3",
+      "SYN-A2",
+      "SYN-A5",
+      "SYN-A4"
+    ],
+    "scores_z10": {
+      "SYN-A1": 1.0,
+      "SYN-A3": 0.36,
+      "SYN-A6": 0.76,
+      "SYN-A7": 0.64
+    },
+    "scores_z20": {
+      "SYN-A1": 1.0,
+      "SYN-A3": 0.24,
+      "SYN-A6": 0.68,
+      "SYN-A7": 0.36
+    }
+  },
+  "name": "bench_pqc_b",
+  "provenance": "Hand-built for Pass 7.1 Workstream A, 2026-12-04. SYNTHETIC - no real assets, no real data.",
+  "synthetic": true
+}

@@ -1,0 +1,82 @@
+# Sindria Nexus crosswalk — continuous integration.
+#
+# Runs on push and pull request. Python 3.12, standard library only,
+# credential-free: no secrets are read, no service is authenticated to,
+# and no step needs network access except the opt-in link check (which
+# is NOT run here — check_links.py is manual-only, because it fetches
+# live pages).
+#
+# Actions used: actions/checkout and actions/setup-python only, pinned
+# to major versions. Pinned SHAs were NOT verified in this environment,
+# so no SHA is claimed here — do not invent one. If the maintainers
+# verify SHAs, pin them and record the verification in the commit.
+#
+# KNOWN OUTCOME — the benchmarks harness step (resolved in Pass 7
+# Phase 1): the harness used to exit 1 because of ONE honest FAIL
+# (benchmark `unsupported-mapping` / `gap_contradiction_flagged`: no
+# algorithm read Gap/Rationale against Match_Strength — see
+# BENCHMARKS.md section 5). The step therefore ran with
+# continue-on-error: true. Pass 7 Phase 1 closed the gap with the
+# Gap/Strength Contradiction Detector
+# (algorithms/contradiction.py): the harness now exits 0 (45 PASS /
+# 0 FAIL / 1 INCONCLUSIVE over 46 specs), so continue-on-error is
+# removed and the harness gates the build like every other step. If
+# a benchmark fails again, the build fails with it — that is the
+# intended behaviour, not a flake to work around.
+
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify:
+    name: Verify (Python 3.12)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Full verification suite (154 checks)
+        run: python3 scripts/verify_pass4.py
+
+      - name: Audit — counts, duplicates, orphans, dates
+        run: python3 scripts/audit_main.py
+
+      - name: Audit — NIST 72 subcategories
+        run: python3 scripts/audit_nist72.py
+
+      - name: Audit — ISO 69 split (31 + 38)
+        run: python3 scripts/audit_iso_split.py
+
+      - name: Regulatory intelligence (derived scores)
+        run: python3 scripts/regulatory_intelligence.py
+
+      - name: Unit tests
+        run: python3 -m unittest discover -s tests
+
+      - name: Graph build determinism (build twice, compare bytes)
+        run: |
+          cp graph/graph.json /tmp/graph-committed.json
+          cp graph/graph.graphml /tmp/graph-committed.graphml
+          python3 -m graph.build
+          cp graph/graph.json /tmp/graph-run1.json
+          cp graph/graph.graphml /tmp/graph-run1.graphml
+          python3 -m graph.build
+          cmp /tmp/graph-run1.json graph/graph.json
+          cmp /tmp/graph-run1.graphml graph/graph.graphml
+          cmp /tmp/graph-committed.json graph/graph.json
+          cmp /tmp/graph-committed.graphml graph/graph.graphml
+
+      # Benchmarks harness (see the header comment): F-3 is closed
+      # since Pass 7 Phase 1, so this step gates the build. It exits 0
+      # (45 PASS / 0 FAIL / 1 INCONCLUSIVE); a future FAIL fails the
+      # build, by design.
+      - name: Benchmarks harness
+        run: python3 -m benchmarks.harness --all --json /tmp/benchmarks.json

@@ -1,0 +1,347 @@
+{
+"change_kind": "provision",
+"changed_node": "R1",
+"graph": {
+"edges": [
+{
+"evidence": "synthetic benchmark edge",
+"id": "e1",
+"provenance": {
+"ref": "synthetic benchmark fixture",
+"source_file": "benchmarks/datasets/bench_B_change_propagation.json"
+},
+"source": "iso-C1",
+"target": "R1",
+"type": "SATISFIES_PART"
+},
+{
+"evidence": "synthetic benchmark edge",
+"id": "e2",
+"provenance": {
+"ref": "synthetic benchmark fixture",
+"source_file": "benchmarks/datasets/bench_B_change_propagation.json"
+},
+"source": "iso-C1",
+"target": "R2",
+"type": "SATISFIES_PART"
+},
+{
+"evidence": "synthetic benchmark edge",
+"id": "e3",
+"provenance": {
+"ref": "synthetic benchmark fixture",
+"source_file": "benchmarks/datasets/bench_B_change_propagation.json"
+},
+"source": "iso-C2",
+"target": "R2",
+"type": "SATISFIES_PART"
+},
+{
+"evidence": "synthetic benchmark edge",
+"id": "e4",
+"provenance": {
+"ref": "synthetic benchmark fixture",
+"source_file": "benchmarks/datasets/bench_B_change_propagation.json"
+},
+"source": "iso-C2",
+"target": "R3",
+"type": "SATISFIES_PART"
+},
+{
+"evidence": "synthetic benchmark edge",
+"id": "e5",
+"provenance": {
+"ref": "synthetic benchmark fixture",
+"source_file": "benchmarks/datasets/bench_B_change_propagation.json"
+},
+"source": "R1",
+"target": "E1",
+"type": "EVIDENCED_BY"
+},
+{
+"evidence": "synthetic benchmark edge",
+"id": "e6",
+"provenance": {
+"ref": "synthetic benchmark fixture",
+"source_file": "benchmarks/datasets/bench_B_change_propagation.json"
+},
+"source": "R1",
+"target": "O1",
+"type": "DERIVED_FROM"
+},
+{
+"evidence": "synthetic benchmark edge",
+"id": "e7",
+"provenance": {
+"ref": "synthetic benchmark fixture",
+"source_file": "benchmarks/datasets/bench_B_change_propagation.json"
+},
+"source": "R1",
+"target": "F",
+"type": "DERIVED_FROM"
+},
+{
+"evidence": "synthetic benchmark edge",
+"id": "e8",
+"provenance": {
+"ref": "synthetic benchmark fixture",
+"source_file": "benchmarks/datasets/bench_B_change_propagation.json"
+},
+"source": "R1",
+"target": "S1",
+"type": "DEPENDS_ON"
+},
+{
+"evidence": "synthetic benchmark edge",
+"id": "e9",
+"provenance": {
+"ref": "synthetic benchmark fixture",
+"source_file": "benchmarks/datasets/bench_B_change_propagation.json"
+},
+"source": "iso-C9",
+"target": "R4",
+"type": "SATISFIES_PART"
+}
+],
+"meta": {
+"graph_version": "bench-B"
+},
+"nodes": [
+{
+"framework": "CA",
+"id": "R1",
+"label": "R1",
+"provenance": {
+"ref": "synthetic benchmark fixture",
+"source_file": "benchmarks/datasets/bench_B_change_propagation.json"
+},
+"type": "requirement"
+},
+{
+"id": "iso-C1",
+"label": "iso-C1",
+"provenance": {
+"ref": "synthetic benchmark fixture",
+"source_file": "benchmarks/datasets/bench_B_change_propagation.json"
+},
+"type": "iso_item"
+},
+{
+"framework": "CA",
+"id": "R2",
+"label": "R2",
+"provenance": {
+"ref": "synthetic benchmark fixture",
+"source_file": "benchmarks/datasets/bench_B_change_propagation.json"
+},
+"type": "requirement"
+},
+{
+"id": "iso-C2",
+"label": "iso-C2",
+"provenance": {
+"ref": "synthetic benchmark fixture",
+"source_file": "benchmarks/datasets/bench_B_change_propagation.json"
+},
+"type": "iso_item"
+},
+{
+"framework": "CA",
+"id": "R3",
+"label": "R3",
+"provenance": {
+"ref": "synthetic benchmark fixture",
+"source_file": "benchmarks/datasets/bench_B_change_propagation.json"
+},
+"type": "requirement"
+},
+{
+"id": "E1",
+"label": "E1",
+"provenance": {
+"ref": "synthetic benchmark fixture",
+"source_file": "benchmarks/datasets/bench_B_change_propagation.json"
+},
+"type": "evidence_artifact"
+},
+{
+"id": "O1",
+"label": "O1",
+"provenance": {
+"ref": "synthetic benchmark fixture",
+"source_file": "benchmarks/datasets/bench_B_change_propagation.json"
+},
+"type": "obligation"
+},
+{
+"id": "F",
+"label": "F",
+"provenance": {
+"ref": "synthetic benchmark fixture",
+"source_file": "benchmarks/datasets/bench_B_change_propagation.json"
+},
+"type": "framework"
+},
+{
+"framework": "CA",
+"id": "R4",
+"label": "R4",
+"provenance": {
+"ref": "synthetic benchmark fixture",
+"source_file": "benchmarks/datasets/bench_B_change_propagation.json"
+},
+"type": "requirement"
+},
+{
+"id": "S1",
+"label": "S1",
+"provenance": {
+"ref": "synthetic benchmark fixture",
+"source_file": "benchmarks/datasets/bench_B_change_propagation.json"
+},
+"type": "source"
+},
+{
+"framework": "CA",
+"id": "R6",
+"label": "R6",
+"provenance": {
+"ref": "synthetic benchmark fixture",
+"source_file": "benchmarks/datasets/bench_B_change_propagation.json"
+},
+"type": "requirement"
+},
+{
+"id": "iso-C9",
+"label": "iso-C9",
+"provenance": {
+"ref": "synthetic benchmark fixture",
+"source_file": "benchmarks/datasets/bench_B_change_propagation.json"
+},
+"type": "iso_item"
+}
+]
+},
+"ground_truth": {
+"alg4_baseline": {
+"confirmed_hop_1_count": 5,
+"confirmed_hop_1_nodes": [
+"iso-C1",
+"E1",
+"F",
+"O1",
+"S1"
+],
+"possible_hop_2_plus_count": 3,
+"possible_hop_2_plus_nodes": [
+"iso-C2",
+"R2",
+"R3"
+]
+},
+"counts_by_class": {
+"direct": 3,
+"indirect": 3,
+"no-demonstrated-impact": 1,
+"potential": 2,
+"unknown": 2
+},
+"expected_classifications": {
+"E1": "direct",
+"F": "potential",
+"O1": "potential",
+"R2": "indirect",
+"R3": "indirect",
+"R4": "no-demonstrated-impact",
+"R5": "unknown",
+"R6": "unknown",
+"S1": "direct",
+"iso-C1": "direct",
+"iso-C2": "indirect"
+},
+"expected_confidence_bands": {
+"R2": "ROBUST",
+"R3": "ROBUST",
+"R4": "ROBUST",
+"iso-C1": "ROBUST",
+"iso-C2": "ROBUST"
+},
+"expected_load_bearing_hops": {
+"E1": 1,
+"R2": 2,
+"R3": 4,
+"S1": 1,
+"iso-C1": 1,
+"iso-C2": 3
+},
+"expected_mapping_edge_count": 4,
+"prediction_marker_present_on_all_items": true
+},
+"header": {
+"algorithm": "B \u2014 Change Propagation Engine (algorithms/change_propagation.py)",
+"baseline": "Algorithm 4 (blast radius) on the same graph and change: CONFIRMED hop-1 = {iso-C1, E1, F, O1, S1} (5 nodes), POSSIBLE hop>=2 = {R2, iso-C2, R3} (3 nodes). The comparison is NOT a better/worse claim: algorithm 4 counts a conservative re-check set, this engine classifies items. The numbers that matter: algorithm 4 puts the two administrative-edge items {O1, F} in CONFIRMED, this engine demotes them to potential (their only routes are DERIVED_FROM edges); algorithm 4 expresses no no-demonstrated-impact or unknown class (0 items), this engine expresses 3 (R4, R5, R6).",
+"dataset": "bench_B_change_propagation",
+"ground_truth_methodology": "Hand-derived from the graph construction and the engine's documented classification rules (module docstring). Load-bearing hops are shortest paths using only SATISFIES_PART / EVIDENCED_BY / DEPENDS_ON edges: iso-C1 hop 1 (iso-C1-R1), R2 hop 2 (R2-iso-C1-R1), iso-C2 hop 3 (iso-C2-R2-iso-C1-R1), R3 hop 4 (R3-iso-C2-R2-iso-C1-R1), E1 hop 1 (R1-EVIDENCED_BY-E1), S1 hop 1 (R1-DEPENDS_ON-S1). O1 and F are full-graph hop 1 via DERIVED_FROM only, so no load-bearing path exists: potential. R4 is in the graph but connected only to iso-C9, which has no path to R1: no-demonstrated-impact (R4 DOES have a mapping row, so provenance exists and the unknown rule does not apply). R5 is not a node in the graph: unknown. R6 is a node with no mapping rows at all: unknown by the provenance rule, taking precedence over reachability (R6 is unreached, but the class is unknown, not no-demonstrated-impact \u2014 that precedence is the point of the R6 case). Mapping edges touching an affected or changed item: e1 (R1 changed), e2 (iso-C1 direct, R2 indirect), e3 (R2, iso-C2), e4 (iso-C2, R3) = 4; e9 touches only R4 (no-demonstrated-impact) and is excluded.",
+"limits": "Synthetic graph of 12 nodes / 9 edges; hop distances and classes are exact on this graph only. Real-graph behaviour (framework-node hub effects, ~1,100 default candidates) is not benchmarked here.",
+"purpose": "Synthetic graph with KNOWN change-propagation answers for the Change Propagation Engine. The changed node is requirement R1 (change kind: provision). Ground truth was derived BY HAND from the graph construction and the engine's documented rules \u2014 never by running the engine and copying its output.",
+"reference_date": "2026-12-04",
+"synthetic": true
+},
+"mapping_rows": [
+{
+"Confidence": "High",
+"Control_ID": "C1",
+"Evidence_Examples": "record",
+"Gap": "",
+"Match_Strength": "Partial",
+"Rationale": "",
+"Req_ID": "R1",
+"Source_Type": "Official text read",
+"Source_URL": "https://example.org/syn/benchmark-source"
+},
+{
+"Confidence": "High",
+"Control_ID": "C1",
+"Evidence_Examples": "record",
+"Gap": "",
+"Match_Strength": "Partial",
+"Rationale": "",
+"Req_ID": "R2",
+"Source_Type": "Official text read",
+"Source_URL": "https://example.org/syn/benchmark-source"
+},
+{
+"Confidence": "High",
+"Control_ID": "C2",
+"Evidence_Examples": "record",
+"Gap": "",
+"Match_Strength": "Partial",
+"Rationale": "",
+"Req_ID": "R2",
+"Source_Type": "Official text read",
+"Source_URL": "https://example.org/syn/benchmark-source"
+},
+{
+"Confidence": "High",
+"Control_ID": "C2",
+"Evidence_Examples": "record",
+"Gap": "",
+"Match_Strength": "Partial",
+"Rationale": "",
+"Req_ID": "R3",
+"Source_Type": "Official text read",
+"Source_URL": "https://example.org/syn/benchmark-source"
+},
+{
+"Confidence": "High",
+"Control_ID": "C9",
+"Evidence_Examples": "record",
+"Gap": "",
+"Match_Strength": "Partial",
+"Rationale": "",
+"Req_ID": "R4",
+"Source_Type": "Official text read",
+"Source_URL": "https://example.org/syn/benchmark-source"
+}
+]
+}

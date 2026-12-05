@@ -1,0 +1,473 @@
+{
+  "graph": {
+    "edges": [
+      {
+        "evidence": "synthetic benchmark edge",
+        "id": "e00001",
+        "provenance": {
+          "ref": "synthetic benchmark fixture",
+          "source_file": "benchmarks/datasets/bench_7B_evidence_dependency.json"
+        },
+        "source": "sv-S1-2026",
+        "target": "source-S1",
+        "type": "DERIVED_FROM"
+      },
+      {
+        "evidence": "synthetic benchmark edge",
+        "id": "e00002",
+        "provenance": {
+          "ref": "synthetic benchmark fixture",
+          "source_file": "benchmarks/datasets/bench_7B_evidence_dependency.json"
+        },
+        "source": "sv-S1-2026",
+        "target": "SYN-B1",
+        "type": "SUPPORTS"
+      },
+      {
+        "evidence": "synthetic benchmark edge",
+        "id": "e00003",
+        "provenance": {
+          "ref": "synthetic benchmark fixture",
+          "source_file": "benchmarks/datasets/bench_7B_evidence_dependency.json"
+        },
+        "source": "SYN-B1",
+        "target": "source-S1",
+        "type": "DEPENDS_ON"
+      },
+      {
+        "evidence": "synthetic benchmark edge",
+        "id": "e00004",
+        "provenance": {
+          "ref": "synthetic benchmark fixture",
+          "source_file": "benchmarks/datasets/bench_7B_evidence_dependency.json"
+        },
+        "source": "SYN-B2",
+        "target": "source-S2",
+        "type": "DEPENDS_ON"
+      },
+      {
+        "evidence": "synthetic benchmark edge",
+        "id": "e00005",
+        "provenance": {
+          "ref": "synthetic benchmark fixture",
+          "source_file": "benchmarks/datasets/bench_7B_evidence_dependency.json"
+        },
+        "source": "SYN-B1",
+        "target": "obl-SYN-B1",
+        "type": "DERIVED_FROM"
+      },
+      {
+        "evidence": "synthetic benchmark edge",
+        "id": "e00006",
+        "provenance": {
+          "ref": "synthetic benchmark fixture",
+          "source_file": "benchmarks/datasets/bench_7B_evidence_dependency.json"
+        },
+        "source": "SYN-B1",
+        "target": "art-1",
+        "type": "EVIDENCED_BY"
+      },
+      {
+        "evidence": "synthetic benchmark edge",
+        "id": "e00007",
+        "provenance": {
+          "ref": "synthetic benchmark fixture",
+          "source_file": "benchmarks/datasets/bench_7B_evidence_dependency.json"
+        },
+        "source": "iso-9.1",
+        "target": "SYN-B1",
+        "type": "SATISFIES_PART"
+      },
+      {
+        "evidence": "synthetic benchmark edge",
+        "id": "e00008",
+        "provenance": {
+          "ref": "synthetic benchmark fixture",
+          "source_file": "benchmarks/datasets/bench_7B_evidence_dependency.json"
+        },
+        "source": "iso-A.5.1",
+        "target": "SYN-B1",
+        "type": "SATISFIES_PART"
+      },
+      {
+        "evidence": "synthetic benchmark edge",
+        "id": "e00009",
+        "provenance": {
+          "ref": "synthetic benchmark fixture",
+          "source_file": "benchmarks/datasets/bench_7B_evidence_dependency.json"
+        },
+        "source": "iso-9.1",
+        "target": "SYN-B2",
+        "type": "SATISFIES_PART"
+      },
+      {
+        "evidence": "synthetic benchmark edge",
+        "id": "e00010",
+        "provenance": {
+          "ref": "synthetic benchmark fixture",
+          "source_file": "benchmarks/datasets/bench_7B_evidence_dependency.json"
+        },
+        "source": "asm-B1-9.1",
+        "target": "SYN-B1",
+        "type": "ASSESSMENT_OF"
+      },
+      {
+        "evidence": "synthetic benchmark edge",
+        "id": "e00011",
+        "provenance": {
+          "ref": "synthetic benchmark fixture",
+          "source_file": "benchmarks/datasets/bench_7B_evidence_dependency.json"
+        },
+        "source": "asm-B1-9.1",
+        "target": "iso-9.1",
+        "type": "ASSESSMENT_OF"
+      },
+      {
+        "evidence": "synthetic benchmark edge",
+        "id": "e00012",
+        "provenance": {
+          "ref": "synthetic benchmark fixture",
+          "source_file": "benchmarks/datasets/bench_7B_evidence_dependency.json"
+        },
+        "source": "asm-B1-A.5.1",
+        "target": "SYN-B1",
+        "type": "ASSESSMENT_OF"
+      },
+      {
+        "evidence": "synthetic benchmark edge",
+        "id": "e00013",
+        "provenance": {
+          "ref": "synthetic benchmark fixture",
+          "source_file": "benchmarks/datasets/bench_7B_evidence_dependency.json"
+        },
+        "source": "asm-B1-A.5.1",
+        "target": "iso-A.5.1",
+        "type": "ASSESSMENT_OF"
+      },
+      {
+        "evidence": "synthetic benchmark edge",
+        "id": "e00014",
+        "provenance": {
+          "ref": "synthetic benchmark fixture",
+          "source_file": "benchmarks/datasets/bench_7B_evidence_dependency.json"
+        },
+        "source": "asm-B2-9.1",
+        "target": "SYN-B2",
+        "type": "ASSESSMENT_OF"
+      },
+      {
+        "evidence": "synthetic benchmark edge",
+        "id": "e00015",
+        "provenance": {
+          "ref": "synthetic benchmark fixture",
+          "source_file": "benchmarks/datasets/bench_7B_evidence_dependency.json"
+        },
+        "source": "asm-B2-9.1",
+        "target": "iso-9.1",
+        "type": "ASSESSMENT_OF"
+      },
+      {
+        "evidence": "synthetic benchmark edge",
+        "id": "e00016",
+        "provenance": {
+          "ref": "synthetic benchmark fixture",
+          "source_file": "benchmarks/datasets/bench_7B_evidence_dependency.json"
+        },
+        "source": "asm-B1-9.1",
+        "target": "f-1",
+        "type": "HAS_FINDING"
+      }
+    ],
+    "meta": {
+      "dataset": "bench_7B_evidence_dependency",
+      "graph_version": "6.0.0-benchmark-synthetic",
+      "synthetic": true
+    },
+    "nodes": [
+      {
+        "id": "source-S1",
+        "label": "https://example.org/syn/source-1",
+        "provenance": {
+          "ref": "synthetic benchmark fixture",
+          "source_file": "benchmarks/datasets/bench_7B_evidence_dependency.json"
+        },
+        "type": "source",
+        "url": "https://example.org/syn/source-1"
+      },
+      {
+        "id": "source-S2",
+        "label": "https://example.org/syn/source-2",
+        "provenance": {
+          "ref": "synthetic benchmark fixture",
+          "source_file": "benchmarks/datasets/bench_7B_evidence_dependency.json"
+        },
+        "type": "source",
+        "url": "https://example.org/syn/source-2"
+      },
+      {
+        "id": "sv-S1-2026",
+        "label": "sv-S1-2026",
+        "provenance": {
+          "ref": "synthetic benchmark fixture",
+          "source_file": "benchmarks/datasets/bench_7B_evidence_dependency.json"
+        },
+        "source_id": "source-S1",
+        "type": "source_version",
+        "url": "https://example.org/syn/source-1"
+      },
+      {
+        "id": "SYN-B1",
+        "label": "SYN-B1",
+        "provenance": {
+          "ref": "synthetic benchmark fixture",
+          "source_file": "benchmarks/datasets/bench_7B_evidence_dependency.json"
+        },
+        "type": "requirement"
+      },
+      {
+        "id": "SYN-B2",
+        "label": "SYN-B2",
+        "provenance": {
+          "ref": "synthetic benchmark fixture",
+          "source_file": "benchmarks/datasets/bench_7B_evidence_dependency.json"
+        },
+        "type": "requirement"
+      },
+      {
+        "id": "obl-SYN-B1",
+        "label": "Duty of SYN-B1",
+        "provenance": {
+          "ref": "synthetic benchmark fixture",
+          "source_file": "benchmarks/datasets/bench_7B_evidence_dependency.json"
+        },
+        "requirement": "SYN-B1",
+        "type": "obligation"
+      },
+      {
+        "control_id": "9.1",
+        "id": "iso-9.1",
+        "label": "9.1",
+        "provenance": {
+          "ref": "synthetic benchmark fixture",
+          "source_file": "benchmarks/datasets/bench_7B_evidence_dependency.json"
+        },
+        "type": "iso_item"
+      },
+      {
+        "control_id": "A.5.1",
+        "id": "iso-A.5.1",
+        "label": "A.5.1",
+        "provenance": {
+          "ref": "synthetic benchmark fixture",
+          "source_file": "benchmarks/datasets/bench_7B_evidence_dependency.json"
+        },
+        "type": "iso_item"
+      },
+      {
+        "id": "asm-B1-9.1",
+        "label": "asm-B1-9.1",
+        "provenance": {
+          "ref": "synthetic benchmark fixture",
+          "source_file": "benchmarks/datasets/bench_7B_evidence_dependency.json"
+        },
+        "type": "assessment"
+      },
+      {
+        "id": "asm-B1-A.5.1",
+        "label": "asm-B1-A.5.1",
+        "provenance": {
+          "ref": "synthetic benchmark fixture",
+          "source_file": "benchmarks/datasets/bench_7B_evidence_dependency.json"
+        },
+        "type": "assessment"
+      },
+      {
+        "id": "asm-B2-9.1",
+        "label": "asm-B2-9.1",
+        "provenance": {
+          "ref": "synthetic benchmark fixture",
+          "source_file": "benchmarks/datasets/bench_7B_evidence_dependency.json"
+        },
+        "type": "assessment"
+      },
+      {
+        "id": "art-1",
+        "label": "art-1",
+        "provenance": {
+          "ref": "synthetic benchmark fixture",
+          "source_file": "benchmarks/datasets/bench_7B_evidence_dependency.json"
+        },
+        "type": "evidence_artifact"
+      },
+      {
+        "id": "f-1",
+        "label": "f-1",
+        "provenance": {
+          "ref": "synthetic benchmark fixture",
+          "source_file": "benchmarks/datasets/bench_7B_evidence_dependency.json"
+        },
+        "type": "finding"
+      }
+    ]
+  },
+  "ground_truth": {
+    "alg4_baseline_on_source_S1": {
+      "confirmed_hop_1_nodes": 2,
+      "possible_hop_2_plus_nodes": 10,
+      "total_affected_nodes": 12
+    },
+    "broken_chains_expected": [
+      {
+        "detail": "no source_version DERIVED_FROM this source: the source has no dated read to compare against",
+        "kind": "source_without_version",
+        "node": "source-S2"
+      }
+    ],
+    "changed_node": "source-S1",
+    "derived_results_expected": {
+      "affected_count": 19,
+      "total_count": 19
+    },
+    "downstream_impact_expected": {
+      "by_layer": {
+        "assessment": [
+          "asm-B1-9.1",
+          "asm-B1-A.5.1"
+        ],
+        "finding": [
+          "f-1"
+        ],
+        "requirement": [
+          "SYN-B1"
+        ],
+        "source_version": [
+          "sv-S1-2026"
+        ]
+      },
+      "total": 5
+    },
+    "findings_for_rereview_expected": [
+      "f-1"
+    ],
+    "reassessment_expected": {
+      "affected_requirements": [
+        "SYN-B1"
+      ],
+      "counts": {
+        "affected_assessments_total": 3,
+        "affected_requirements": 1,
+        "derived_results_affected": 19,
+        "derived_results_total": 19,
+        "direct_assessments": 2,
+        "findings_for_rereview": 1,
+        "indirect_assessments": 1,
+        "unaffected_assessments": 0
+      },
+      "direct_row_ids": [
+        "SYN-B1 x 9.1",
+        "SYN-B1 x A.5.1"
+      ],
+      "indirect_row_ids": [
+        "SYN-B2 x 9.1"
+      ]
+    },
+    "upstream_chain_assessment_expected": {
+      "layers": {
+        "control": 2,
+        "evidence_artifact": 1,
+        "obligation": 1,
+        "requirement": 1,
+        "source": 1,
+        "source_version": 1
+      },
+      "nodes": {
+        "SYN-B1": {
+          "hop": 1,
+          "via": "ASSESSMENT_OF"
+        },
+        "art-1": {
+          "hop": 2,
+          "via": "EVIDENCED_BY"
+        },
+        "iso-9.1": {
+          "hop": 1,
+          "via": "ASSESSMENT_OF"
+        },
+        "iso-A.5.1": {
+          "hop": 2,
+          "via": "SATISFIES_PART"
+        },
+        "obl-SYN-B1": {
+          "hop": 2,
+          "via": "DERIVED_FROM"
+        },
+        "source-S1": {
+          "hop": 2,
+          "via": "DEPENDS_ON"
+        },
+        "sv-S1-2026": {
+          "hop": 2,
+          "via": "SUPPORTS"
+        }
+      },
+      "total": 7
+    }
+  },
+  "header": {
+    "algorithm": "7B \u2014 Evidence Dependency Intelligence (algorithms/evidence_dependency.py)",
+    "baseline": "Algorithm 4 blast radius (graph.propagate, undirected BFS over all edge types) on the same node: counts reached nodes (CONFIRMED hop 1 / POSSIBLE hop 2+). It does not split assessments into direct/indirect, does not name derived results, and does not list findings for re-review.",
+    "dataset": "bench_7B_evidence_dependency",
+    "ground_truth_methodology": "Every expected value below was derived BY HAND from the fixture construction and the engine's documented dependency rules (module docstring). Upstream/downstream hops are shortest-path distances over the dependency relation; note the assessment's upstream chain includes iso-A.5.1 at hop 2 via the reversed SATISFIES_PART edge (the requirement depends on every ISO item mapped to it, not only the assessed one). The algorithm 4 baseline was hand-counted hop by hop over the undirected graph (hop 1: sv-S1-2026, SYN-B1; hop 2: obl-SYN-B1, art-1, iso-9.1, iso-A.5.1, asm-B1-9.1, asm-B1-A.5.1; hop 3: SYN-B2, asm-B2-9.1, f-1; hop 4: source-S2). Nothing was copied from either engine's output.",
+    "limits": "Synthetic fixtures only: a 13-node graph with hand-built edges. The real-data numbers (EUR-Lex source: 90 direct, 234 indirect, 19 derived results affected, 0 findings) are asserted separately in tests/test_evidence_dependency.py. A synthetic pass does not validate the engine against the real graph.",
+    "purpose": "Hand-built dependency graph with known upstream chains, downstream impacts, reassessment splits and derived-result affectedness, plus the algorithm 4 baseline comparison.",
+    "reference_date": "2026-12-04",
+    "synthetic": true
+  },
+  "mappings": [
+    {
+      "Confidence": "High",
+      "Control_ID": "9.1",
+      "Date_Accessed": "2026-12-01",
+      "Evidence_Examples": "synthetic record",
+      "Gap": "",
+      "Last_Reviewed": "",
+      "Match_Strength": "Partial",
+      "Rationale": "",
+      "Req_ID": "SYN-B1",
+      "Reviewer": "",
+      "Snapshot_Date": "2026-12-01",
+      "Source_Type": "Official text read",
+      "Source_URL": "https://example.org/syn/source-1"
+    },
+    {
+      "Confidence": "High",
+      "Control_ID": "A.5.1",
+      "Date_Accessed": "2026-12-01",
+      "Evidence_Examples": "synthetic record",
+      "Gap": "",
+      "Last_Reviewed": "",
+      "Match_Strength": "Partial",
+      "Rationale": "",
+      "Req_ID": "SYN-B1",
+      "Reviewer": "",
+      "Snapshot_Date": "2026-12-01",
+      "Source_Type": "Official text read",
+      "Source_URL": "https://example.org/syn/source-1"
+    },
+    {
+      "Confidence": "High",
+      "Control_ID": "9.1",
+      "Date_Accessed": "2026-12-01",
+      "Evidence_Examples": "synthetic record",
+      "Gap": "",
+      "Last_Reviewed": "",
+      "Match_Strength": "Partial",
+      "Rationale": "",
+      "Req_ID": "SYN-B2",
+      "Reviewer": "",
+      "Snapshot_Date": "2026-12-01",
+      "Source_Type": "Official text read",
+      "Source_URL": "https://example.org/syn/source-2"
+    }
+  ]
+}

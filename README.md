@@ -1,1 +1,157 @@
-IyBTaW5kcmlhIE5leHVzIENvbXBsaWFuY2UgTGlicmFyeQoKRnJlZSwgZ2VudWluZWx5IHVzYWJsZSBzdGFydGluZyB0ZW1wbGF0ZXMgZm9yIEFJIHN0YXJ0dXBzIGFuZCBzbWFsbCBTYWFTIGNvbXBhbmllcwpwcmVwYXJpbmcgZm9yIFNPQyAyIGFuZCBJU08gNDIwMDEg4oCUIGJ1aWx0IGJ5ICoqU2luZHJpYSBOZXh1cyoqIChyZWFkaW5lc3MgZm9yIEFJICYgU2FhUyBzdGFydHVwcykuCgojIyBXaGF0IGlzIGluIGhlcmUKCioqUG9saWNpZXMqKiAoYC9wb2xpY2llc2ApIOKAlCBlaWdodCBNYXJrZG93biBwb2xpY2llcyBtYXBwZWQgdG8gdGhlIFNPQyAyIFRydXN0ClNlcnZpY2VzIENyaXRlcmlhLiBDb3B5IHRoZW0sIHJlcGxhY2UgdGhlIGJyYWNrZXRlZCBwbGFjZWhvbGRlcnMgd2l0aCB5b3VyIG93bgpkZXRhaWxzLCBhbmQgYWRvcHQgdGhlbSB0aHJvdWdoIHlvdXIgbm9ybWFsIGFwcHJvdmFsIHByb2Nlc3M6Cgp8IEZpbGUgfCBDb3ZlcnMgfCBTT0MgMiBtYXBwaW5nIHwKfC0tLXwtLS18LS0tfAp8IGAwMS1pbmZvcm1hdGlvbi1zZWN1cml0eS1wb2xpY3kubWRgIHwgU2VjdXJpdHkgcHJvZ3JhbSwgcm9sZXMsIGdvdmVybmFuY2UgfCBDQzEsIENDMiwgQ0M3IHwKfCBgMDItYWNjZXNzLWNvbnRyb2wtcG9saWN5Lm1kYCB8IEFjY291bnRzLCBNRkEsIGxlYXN0IHByaXZpbGVnZSwgam9pbmVyL21vdmVyL2xlYXZlciB8IENDNi4x4oCTQ0M2LjMsIENDNi42IHwKfCBgMDMtYWNjZXB0YWJsZS11c2UtcG9saWN5Lm1kYCB8IFdoYXQgc3RhZmYgbWF5IGFuZCBtYXkgbm90IGRvIHdpdGggY29tcGFueSBzeXN0ZW1zIHwgQ0MxLCBDQzYgfAp8IGAwNC1pbmNpZGVudC1yZXNwb25zZS1wb2xpY3kubWRgIHwgRGV0ZWN0LCBjb250YWluLCByZWNvdmVyLCBsZWFybiB8IENDNy4zLCBDQzcuNCB8CnwgYDA1LXZlbmRvci1tYW5hZ2VtZW50LXBvbGljeS5tZGAgfCBDaG9vc2luZywgcmV2aWV3aW5nLCBhbmQgb2ZmYm9hcmRpbmcgdmVuZG9ycyB8IENDOS4yLCBDQzYuMSB8CnwgYDA2LWNoYW5nZS1tYW5hZ2VtZW50LXBvbGljeS5tZGAgfCBTaGlwcGluZyBjaGFuZ2VzIHNhZmVseSwgd2l0aCByZXZpZXcgYW5kIHJvbGxiYWNrIHwgQ0M4LjEgfAp8IGAwNy1kYXRhLWNsYXNzaWZpY2F0aW9uLWFuZC1yZXRlbnRpb24tcG9saWN5Lm1kYCB8IERhdGEgY2xhc3NlcywgaGFuZGxpbmcgcnVsZXMsIHJldGVudGlvbiB8IENDNi4xLCBDQzYuNSB8CnwgYDA4LXJpc2stYXNzZXNzbWVudC1wb2xpY3kubWRgIHwgRmluZGluZywgc2NvcmluZywgYW5kIHRyZWF0aW5nIHJpc2sgfCBDQzMgfAoKKipUb29scyoqIChgL3Rvb2xzYCkg4oCUIHRocmVlIHdvcmtpbmcgdGVtcGxhdGVzLCBub3QgY2hlY2tsaXN0cyBhYm91dCBjaGVja2xpc3RzOgoKfCBGaWxlIHwgVXNlIGl0IHRvIHwKfC0tLXwtLS18CnwgYHZlbmRvci1yZXZpZXctdHJhY2tlci5tZGAgfCBUcmFjayBldmVyeSB2ZW5kb3IsIGl0cyBkYXRhIGFjY2VzcywgYW5kIGl0cyBuZXh0IHJldmlldyBkYXRlIHwKfCBgYWNjZXNzLXJldmlldy10ZW1wbGF0ZS5tZGAgfCBSdW4gYSBxdWFydGVybHkgYWNjZXNzIHJldmlldyBhbmQgcmVjb3JkIHdobyBhcHByb3ZlZCB3aGF0IHwKfCBgc2VjdXJpdHktcXVlc3Rpb25uYWlyZS1hbnN3ZXItYmFuay5tZGAgfCBTdGFydGVyIGFuc3dlcnMgZm9yIHRoZSBxdWVzdGlvbnMgZW50ZXJwcmlzZSBidXllcnMgYWN0dWFsbHkgYXNrIHwKCioqSVNPIDQyMDAxIChgL2lzby00MjAwMWApKiog4oCUIHNldmVuIHRlbXBsYXRlcyBmb3IgZ292ZXJuaW5nIEFJIHVuZGVyCklTTy9JRUMgNDIwMDE6MjAyMywgaW4gdGhlIHNhbWUgZXZpZGVuY2UtZmlyc3Qgc3R5bGUgYXMgdGhlIFNPQyAyIHBvbGljaWVzOgoKfCBGaWxlIHwgQ292ZXJzIHwgSVNPIDQyMDAxIG1hcHBpbmcgfAp8LS0tfC0tLXwtLS18CnwgYDAxLWFpLWdvdmVybmFuY2UtcG9saWN5Lm1kYCB8IEFJIHBvbGljeSwgcmlzayB0aWVycywgaHVtYW4gb3ZlcnNpZ2h0LCBkZXBsb3ltZW50IGdhdGUgfCBBLjIsIEEuMyB8CnwgYDAyLWFpLXN5c3RlbS1pbnZlbnRvcnkubWRgIHwgRXZlcnkgQUkgc3lzdGVtIG93bmVkLCB0aWVyZWQsIGFuZCByZXZpZXdlZCB8IEEuMywgQS40LCBBLjYgfAp8IGAwMy1haS1pbXBhY3QtYXNzZXNzbWVudC10ZW1wbGF0ZS5tZGAgfCBJbXBhY3QgYXNzZXNzbWVudCB3aXRoIHNpZ25lZCBkZXBsb3kgLyBkby1ub3QtZGVwbG95IGRlY2lzaW9uIHwgQS41IHwKfCBgMDQtYWktZGF0YS1hbmQtbW9kZWwtY2hhbmdlLWNvbnRyb2wubWRgIHwgRGF0YSBwcm92ZW5hbmNlLCBtb2RlbCArIHByb21wdCBjaGFuZ2VzLCB2ZW5kb3IgZHJpZnQgfCBBLjYsIEEuNyB8CnwgYDA1LWlzby00MjAwMS1yZWFkaW5lc3MtY2hlY2tsaXN0Lm1kYCB8IFBoYXNlZCBwYXRoIHRvIGNlcnRpZmljYXRpb24gKyB3aGF0IGF1ZGl0b3JzIGFzayBhdCBlYWNoIHBoYXNlIHwgQ2xhdXNlcyA04oCTMTAsIEFubmV4IEEgfAp8IGAwNi1zb2MyLXRvLTQyMDAxLWV2aWRlbmNlLW1hcC5tZGAgfCBXaGF0IFNPQyAyIGV2aWRlbmNlIGFscmVhZHkgcHJvdmVzLCB3aGF0IHRvIGV4dGVuZCwgd2hhdCBpcyBuZXcgfCBBbm5leCBBIChBLjLigJNBLjEwKSB8CnwgYDA3LWNsYXVzZS1taXN0YWtlcy1hbmQtZml4ZXMubWRgIHwgV2hlcmUgdGVhbXMgZmFpbCBlYWNoIGNsYXVzZSwgd2l0aCBleGFtcGxlcywgdGhlIGF1ZGl0b3IncyBmaW5kaW5nLCBhbmQgdGhlIGZpeCB8IENsYXVzZXMgNOKAkzEwIHwKCioqRXZpZGVuY2UgbWFwcGluZ3MgKGAvZXZpZGVuY2UtbWFwcGluZ3NgKSoqIOKAlCB0d2VudHktdGhyZWUgb25lLXBhZ2UgbWFwcGluZ3MKZnJvbSBhIHBsYXRmb3JtJ3Mgb3duIGF1ZGl0IHRyYWlsIGFuZCBldmFsdWF0aW9uIGFydGlmYWN0cyB0byBJU08vSUVDIDQyMDAxCkFubmV4IEEgY29udHJvbHMgYW5kIFNPQyAyIGNyaXRlcmlhLCBlYWNoIHdpdGggYSBsYXN0LXZlcmlmaWVkIGRhdGUuIFN0YXJ0CndpdGggYSBwbGF0Zm9ybSB5b3UgYWxyZWFkeSBydW4gb246IHRoZSBwYWdlIHNob3dzIHdoYXQgeW91ciBzdGFjayBhbHJlYWR5CnByb3ZlcyBhbmQgd2hhdCBpcyBzdGlsbCB0aGUgZW5nYWdlbWVudC4KCioqQ3Jvc3N3YWxrIChgL2Nyb3Nzd2Fsa2ApKiog4oCUIHRoZSBTaW5kcmlhIE5leHVzIGNyb3Nzd2FsayBtYXBzIElTTy9JRUMKNDIwMDEgY29udHJvbHMgdG8gb3RoZXIgZnJhbWV3b3JrcywgbGF3IGJ5IGxhdywgc28gYSB0ZWFtIGNhbiBzZWUgd2hpY2ggb2YKaXRzIGdvdmVybmFuY2UgY29udHJvbHMgaGVscCB3aXRoIGVhY2ggZXh0ZXJuYWwgZHV0eSBhbmQgd2hlcmUgdGhlIGdhcHMgYXJlLgpTdGFydCB3aXRoIHRoZSBmcmVlIHNhbXBsZTogW2Bjcm9zc3dhbGsvY2FsaWZvcm5pYS1wcmV2aWV3YF0oY3Jvc3N3YWxrL2NhbGlmb3JuaWEtcHJldmlldykKbWFwcyBzZXZlbiBDYWxpZm9ybmlhIEFJIGxhd3MgKEFCIDIwMTMsIFNCIDk0MiwgdGhlIENDUEEgQURNVCBydWxlcywgRkVIQSwKU0IgOTQ3LCBTQiA1MywgU0IgODEzL0FCIDE0MDUpIHRvIElTTyA0MjAwMSBpbiA0MCByZXF1aXJlbWVudHMgYW5kIDEyMwptYXBwaW5ncyDigJQgd2l0aCBhIHN0YXJ0dXAgdHJpYWdlIHRhYmxlLCB0aGUgZnVsbCBkYXRhIGFzIENTViwgYW5kIHRoZQp2ZXJpZmljYXRpb24gcmVjb3JkLiBUaGUgcHJldmlldyBpcyB2MC4xIGFuZCBub3QgeWV0IGF0dG9ybmV5LXJldmlld2VkLgoKKipJbmRleCoqIOKAlCBgY29udHJvbHMtbWF0cml4Lm1kYCBtYXBzIGV2ZXJ5IGNvbnRyb2wgSUQgdG8gaXRzIHBvbGljeSwgVHJ1c3QKU2VydmljZXMgQ3JpdGVyaW9uLCBldmlkZW5jZSwgYW5kIGNhZGVuY2UuIFN0YXJ0IHRoZXJlIGlmIHlvdSBvbmx5IHJlYWQgb25lCmZpbGUuCgojIyBXaGF0IG1ha2VzIHRoZXNlIGRpZmZlcmVudAoKTW9zdCB0ZW1wbGF0ZSBwYWNrcyB0ZWxsIHlvdSB3aGF0IHRvICpzYXkqLiBUaGlzIG9uZSBpcyBidWlsdAoqKmV2aWRlbmNlLWZpcnN0Kiog4oCUIGFyb3VuZCB0aGUgcXVlc3Rpb24gYW4gYXVkaXRvciBhY3R1YWxseSBhc2tzLCB3aGljaCBpcwpuZXZlciAiZG8geW91IGhhdmUgYSBwb2xpY3k/IiBidXQgInNob3cgbWUgaXQgd29ya2luZyI6CgotICoqRXZlcnkgcG9saWN5IG5hbWVzIGl0cyBldmlkZW5jZS4qKiBFYWNoIHBvbGljeSBlbmRzIHdpdGggYW4gIkV2aWRlbmNlCiAgdGhpcyBwb2xpY3kgcHJvZHVjZXMiIHRhYmxlOiB0aGUgZXhhY3QgYXJ0aWZhY3QsIHdoZXJlIGl0IGxpdmVzLCBhbmQgaG93CiAgbG9uZyB0byBrZWVwIGl0LiBJZiB5b3UgbWFpbnRhaW4gdGhvc2UgYXJ0aWZhY3RzLCB0aGUgYXVkaXQgYXNzZW1ibGVzCiAgaXRzZWxmLgotICoqRXZlcnkgcG9saWN5IGNhcnJpZXMgYSBjb250cm9sIElEKiogKElTLTAxIHRocm91Z2ggUkEtMDEpLCBpbmRleGVkIGluCiAgYGNvbnRyb2xzLW1hdHJpeC5tZGAuIENpdGUgYSBjb250cm9sIElEIGluIGEgcXVlc3Rpb25uYWlyZSBhbnN3ZXIgYW5kCiAgdGhlIGJ1eWVyIOKAlCBvciBhdWRpdG9yIOKAlCBjYW4gdHJhY2UgaXQgdG8gdGhlIHBvbGljeSBhbmQgaXRzIGV2aWRlbmNlIGluCiAgb25lIGhvcC4KLSAqKkV2ZXJ5IHBvbGljeSBuYW1lcyB3aGVyZSBzdGFydHVwcyBmYWlsIGl0LioqIFRoZSAiV2hlcmUgc3RhcnR1cHMgZmFpbAogIHRoaXMgY29udHJvbCIgbm90ZXMgYXJlIHRoZSBmaW5kaW5ncyBhdWRpdG9ycyBhY3R1YWxseSB3cml0ZTogcmV2aWV3ZXJzCiAgcmV2aWV3aW5nIHRoZWlyIG93biBhY2Nlc3MsIGxlYXZlcnMgcmV2b2tlZCB3ZWVrcyBsYXRlLCBTT0MgMiByZXBvcnRzCiAgZnJvbSB0d28geWVhcnMgYWdvIHRyZWF0ZWQgYXMgY3VycmVudCwgYmxhbmsgcmlzayByZWdpc3RlcnMuIFJlYWQgdGhvc2UKICBiZWZvcmUgeW91IGFkb3B0LCBhbmQgeW91IHNraXAgdGhlIG1vc3QgY29tbW9uIGZpcnN0LWF1ZGl0IGZpbmRpbmdzLgotICoqQUktc3RhcnR1cCBzcGVjaWZpY3MsIG5vdCBnZW5lcmljIFNhYVMuKiogVGhlIEFJLXRvb2xzIHJ1bGUgKG5vCiAgY3VzdG9tZXIgZGF0YSBpbiBwdWJsaWMgQUkgdG9vbHMpLCB0aGUgYXBwcm92ZWQtdG9vbHMgcmVnaXN0ZXIsIGFuZCB0aGUKICBxdWVzdGlvbm5haXJlIGFuc3dlcnMgb24gbW9kZWwgdHJhaW5pbmcgYW5kIEFJIGRhdGEgaGFuZGxpbmcgYXJlIHdyaXR0ZW4KICBmb3IgdGhlIHRlYW1zIHRoaXMgbGlicmFyeSBpcyBmb3Ig4oCUIHRoZSBvbmVzIHdob3NlIHByb2R1Y3QgKmlzKiBhbiBBSQogIHN5c3RlbSwgbm90IGp1c3QgYSBjb21wYW55IHRoYXQgaGFwcGVucyB0byB1c2Ugb25lLgoKIyMgU3RhcnQgaGVyZSBpbiAzMCBtaW51dGVzCgoxLiBSZWFkIGBjb250cm9scy1tYXRyaXgubWRgIOKAlCBvbmUgcGFnZSwgdGhlIHdob2xlIHByb2dyYW0gYXQgYSBnbGFuY2UuCjIuIE9wZW4gYHRvb2xzL3NlY3VyaXR5LXF1ZXN0aW9ubmFpcmUtYW5zd2VyLWJhbmsubWRgIGFuZCBhbnN3ZXIgdGhlIEFJCiAgIGFuZCBtb2RlbC10cmFpbmluZyBxdWVzdGlvbnMgaG9uZXN0bHkuIFRob3NlIGFyZSB0aGUgb25lcyBlbnRlcnByaXNlCiAgIGJ1eWVycyBhc2sgQUkgc3RhcnR1cHMgZmlyc3QsIGFuZCB0aGV5IGFyZSB0aGUgb25lcyBtb3N0IHRlYW1zIGZ1bWJsZS4KMy4gRmlsbCBpbiBgdG9vbHMvdmVuZG9yLXJldmlldy10cmFja2VyLm1kYCB3aXRoIGV2ZXJ5IHRvb2wgdGhhdCB0b3VjaGVzCiAgIGN1c3RvbWVyIGRhdGEg4oCUIGluY2x1ZGluZyBmcmVlIHRpZXJzLiBUaGUgZW1wdHkgdHJhY2tlciBpcyB0aGUgbW9zdAogICBjb21tb24gZ2FwIGF1ZGl0b3JzIGZpbmQuCjQuIFRoZW4gcmVhZCBgVEFJTE9SSU5HLUdVSURFLm1kYCBhbmQgYWRvcHQgb25lIHBvbGljeSBwcm9wZXJseSwgd2l0aCBhbgogICBvd25lciBhbmQgYW4gYXBwcm92YWwsIHJhdGhlciB0aGFuIGFkb3B0aW5nIGFsbCBlaWdodCBvbiBwYXBlci4KCiMjIEhvdyB0byB1c2UgdGhlc2UKCjEuIENvcHkgdGhlIGZpbGVzIGludG8geW91ciBvd24gcmVwbyBvciBkb2NzLgoyLiBSZXBsYWNlIGV2ZXJ5IGBbYnJhY2tldGVkIHBsYWNlaG9sZGVyXWAg4oCUIGNvbXBhbnkgbmFtZSwgb3duZXIsIGRhdGVzLCB0b29scy4KMy4gR2V0IGVhY2ggcG9saWN5IGFwcHJvdmVkIGJ5IHdob2V2ZXIgb3ducyBpdCBhdCB5b3VyIGNvbXBhbnksIHRoZW4gcHVibGlzaCBpdAogICB3aGVyZSB5b3VyIHRlYW0gd2lsbCBhY3R1YWxseSByZWFkIGl0Lgo0LiBTZXQgdGhlIHJldmlldyBkYXRlcy4gQSBwb2xpY3kgbm9ib2R5IHJldmlld3MgaXMgZXZpZGVuY2Ugb2Ygbm90aGluZy4KCiMjIFdoYXQgdGhlc2UgdGVtcGxhdGVzIGRvIE5PVCBkbwoKVGhpcyBpcyB0aGUgaG9uZXN0IHBhcnQsIGFuZCBpdCBtYXR0ZXJzLiBBIHRlbXBsYXRlIGlzIGEgc3RhcnRpbmcgcG9pbnQsIG5vdApyZWFkaW5lc3M6CgotICoqVGhleSBhcmUgbm90IHRhaWxvcmVkIHRvIHlvdXIgc3RhY2suKiogWW91ciBpbmZyYXN0cnVjdHVyZSwgdmVuZG9ycywgYW5kIGRhdGEKICBmbG93cyBhcmUgc3BlY2lmaWMuIEEgZ2VuZXJpYyBwb2xpY3kgdGhhdCBkb2VzIG5vdCBkZXNjcmliZSB5b3VyIHJlYWwgc3lzdGVtcwogIHdpbGwgbm90IHN1cnZpdmUgYW4gYXVkaXRvcidzIHF1ZXN0aW9ucy4KLSAqKlRoZXkgYXJlIG5vdCBldmlkZW5jZS4qKiBBdWRpdG9ycyBhc2sgZm9yIHByb29mIOKAlCB0aWNrZXRzLCBsb2dzLCByZXZpZXcKICByZWNvcmRzLCBzY3JlZW5zaG90cy4gVGVtcGxhdGVzIGRlc2NyaWJlIHdoYXQgeW91IGRvOyBldmlkZW5jZSBwcm92ZXMgeW91IGRpZCBpdC4KLSAqKlRoZXkgYXJlIG5vdCBhbiBhdWRpdCBvdXRjb21lLioqIE5vdGhpbmcgaGVyZSBndWFyYW50ZWVzIGEgU09DIDIgcmVwb3J0LgogIFJlYWRpbmVzcyBpcyB0aGUgd29yayBvZiBpbXBsZW1lbnRpbmcsIG9wZXJhdGluZywgYW5kIGV2aWRlbmNpbmcgY29udHJvbHMgb3ZlcgogIHRpbWUuCgpJZiB5b3Ugd2FudCBoZWxwIHR1cm5pbmcgdGhlc2UgaW50byBhIHRhaWxvcmVkLCBldmlkZW5jZWQgY29udHJvbCBzZXQsIHRoYXQgaXMKd2hhdCBTaW5kcmlhIE5leHVzIGRvZXM6IHN0YXJ0IHdpdGggdGhlIEFJIEdvdmVybmFuY2UgRm91bmRhdGlvbiDigJQgYSBmbGF0LWZlZQokMyw1MDAgc2V0dXAgKEFJIHBvbGljaWVzLCBBSSByaXNrIGFzc2Vzc21lbnQsIHZlbmRvciByaXNrIHJldmlldywgYW5kIGEKY3VzdG9tZXItcmVhZHkgQUkgcmlzayBzdGF0ZW1lbnQpIOKAlCBvciBhIGZyZWUgMzAtbWludXRlIFN0YWxsZWQgRGVhbCBUcmlhZ2UgYXQKW3NpbmRyaWFuZXh1cy5jb21dKGh0dHBzOi8vc2luZHJpYW5leHVzLmNvbSkuCgojIyBXaG8gdGhlc2UgYXJlIGZvcgoKQUkgc3RhcnR1cHMgYW5kIHNtYWxsIFNhYVMgdGVhbXMgc2VsbGluZyB0byBlbnRlcnByaXNlIGN1c3RvbWVycyDigJQgdGhlIHRlYW1zCnRoYXQgZmlyc3QgbWVldCBTT0MgMiBhcyByb3cgMTIgb2YgYSAxNDAtcm93IHNlY3VyaXR5IHF1ZXN0aW9ubmFpcmUsIHNpeCB3ZWVrcwpiZWZvcmUgYSBkZWFsIGRpZXMgaW4gc2lsZW5jZS4gSWYgdGhhdCBpcyB5b3UsIHN0YXJ0IHdpdGggdGhlIHF1ZXN0aW9ubmFpcmUKYW5zd2VyIGJhbmssIHRoZW4gdGhlIGFjY2VzcyBjb250cm9sIGFuZCB2ZW5kb3IgcG9saWNpZXMuIFRob3NlIHRocmVlIGNvdmVyIHRoZQpxdWVzdGlvbnMgYnV5ZXJzIGFzayBmaXJzdC4KCiMjIExpY2Vuc2UKCk1JVCDigJQgdXNlIHRoZW0gY29tbWVyY2lhbGx5LCBtb2RpZnkgdGhlbSwga2VlcCB0aGVtIHByaXZhdGUuIEF0dHJpYnV0aW9uIGlzCmFwcHJlY2lhdGVkIGJ1dCBub3QgcmVxdWlyZWQuIFNlZSBgTElDRU5TRWAuCgpPbmUgZXhjZXB0aW9uOiB0aGUgbWF0ZXJpYWwgaW4gYGNyb3Nzd2Fsay9jYWxpZm9ybmlhLXByZXZpZXdgIGlzIGxpY2Vuc2VkCnVuZGVyIHRoZSBDcmVhdGl2ZSBDb21tb25zIEF0dHJpYnV0aW9uIDQuMCBJbnRlcm5hdGlvbmFsIFB1YmxpYyBMaWNlbnNlCihDQyBCWSA0LjApIOKAlCBzaGFyZSBhbmQgYWRhcHQgaXQsIGV2ZW4gY29tbWVyY2lhbGx5LCBhcyBsb25nIGFzIHlvdSBnaXZlCmFwcHJvcHJpYXRlIGNyZWRpdCB0byBTaW5kcmlhIE5leHVzLiBTZWUgYGNyb3Nzd2Fsay9jYWxpZm9ybmlhLXByZXZpZXcvTElDRU5TRWAuCgojIyBBIG5vdGUgb24gc3RheWluZyBjdXJyZW50CgpTT0MgMiBjcml0ZXJpYSBhbmQgYXVkaXRvciBleHBlY3RhdGlvbnMgY2hhbmdlLiBUaGlzIGxpYnJhcnkgZ3Jvd3Mgb3ZlciB0aW1lIOKAlApuZXcgdGVtcGxhdGVzIGFuZCByZXZpc2lvbnMgbGFuZCBoZXJlIGFzIHRoZXkgYXJlIHdyaXR0ZW4uIENoZWNrIGJhY2ssIGFuZApwaW4gYSB2ZXJzaW9uIHdoZW4geW91IGFkb3B0IGEgcG9saWN5IHNvIHlvdXIgYXBwcm92ZWQgY29weSBkb2VzIG5vdCBkcmlmdC4KCi0tLQoKKkJ1aWx0IGJ5IFNpbmRyaWEgTmV4dXMuIFRoZXNlIHRlbXBsYXRlcyBhcmUgZWR1Y2F0aW9uYWwgc3RhcnRpbmcgcG9pbnRzLCBub3QKbGVnYWwgYWR2aWNlIGFuZCBub3QgYSBzdWJzdGl0dXRlIGZvciBhZHZpY2UgdGFpbG9yZWQgdG8geW91ciBjb21wYW55LioK
+# Sindria Nexus Compliance Library
+
+Free, genuinely usable starting templates for AI startups and small SaaS companies
+preparing for SOC 2 and ISO 42001 — built by **Sindria Nexus** (readiness for AI & SaaS startups).
+
+## What is in here
+
+**Policies** (`/policies`) — eight Markdown policies mapped to the SOC 2 Trust
+Services Criteria. Copy them, replace the bracketed placeholders with your own
+details, and adopt them through your normal approval process:
+
+| File | Covers | SOC 2 mapping |
+|---|---|---|
+| `01-information-security-policy.md` | Security program, roles, governance | CC1, CC2, CC7 |
+| `02-access-control-policy.md` | Accounts, MFA, least privilege, joiner/mover/leaver | CC6.1–CC6.3, CC6.6 |
+| `03-acceptable-use-policy.md` | What staff may and may not do with company systems | CC1, CC6 |
+| `04-incident-response-policy.md` | Detect, contain, recover, learn | CC7.3, CC7.4 |
+| `05-vendor-management-policy.md` | Choosing, reviewing, and offboarding vendors | CC9.2, CC6.1 |
+| `06-change-management-policy.md` | Shipping changes safely, with review and rollback | CC8.1 |
+| `07-data-classification-and-retention-policy.md` | Data classes, handling rules, retention | CC6.1, CC6.5 |
+| `08-risk-assessment-policy.md` | Finding, scoring, and treating risk | CC3 |
+
+**Tools** (`/tools`) — three working templates, not checklists about checklists:
+
+| File | Use it to |
+|---|---|
+| `vendor-review-tracker.md` | Track every vendor, its data access, and its next review date |
+| `access-review-template.md` | Run a quarterly access review and record who approved what |
+| `security-questionnaire-answer-bank.md` | Starter answers for the questions enterprise buyers actually ask |
+
+**ISO 42001 (`/iso-42001`)** — seven templates for governing AI under
+ISO/IEC 42001:2023, in the same evidence-first style as the SOC 2 policies:
+
+| File | Covers | ISO 42001 mapping |
+|---|---|---|
+| `01-ai-governance-policy.md` | AI policy, risk tiers, human oversight, deployment gate | A.2, A.3 |
+| `02-ai-system-inventory.md` | Every AI system owned, tiered, and reviewed | A.3, A.4, A.6 |
+| `03-ai-impact-assessment-template.md` | Impact assessment with signed deploy / do-not-deploy decision | A.5 |
+| `04-ai-data-and-model-change-control.md` | Data provenance, model + prompt changes, vendor drift | A.6, A.7 |
+| `05-iso-42001-readiness-checklist.md` | Phased path to certification + what auditors ask at each phase | Clauses 4–10, Annex A |
+| `06-soc2-to-42001-evidence-map.md` | What SOC 2 evidence already proves, what to extend, what is new | Annex A (A.2–A.10) |
+| `07-clause-mistakes-and-fixes.md` | Where teams fail each clause, with examples, the auditor's finding, and the fix | Clauses 4–10 |
+
+**Evidence mappings (`/evidence-mappings`)** — twenty-three one-page mappings
+from a platform's own audit trail and evaluation artifacts to ISO/IEC 42001
+Annex A controls and SOC 2 criteria, each with a last-verified date. Start
+with a platform you already run on: the page shows what your stack already
+proves and what is still the engagement.
+
+**Crosswalk (`/crosswalk`)** — the Sindria Nexus crosswalk maps ISO/IEC
+42001 controls to other frameworks, law by law, so a team can see which of
+its governance controls help with each external duty and where the gaps are.
+Start with the free sample: [`crosswalk/california-preview`](crosswalk/california-preview)
+maps seven California AI laws (AB 2013, SB 942, the CCPA ADMT rules, FEHA,
+SB 947, SB 53, SB 813/AB 1405) to ISO 42001 in 40 requirements and 123
+mappings — with a startup triage table, the full data as CSV, and the
+verification record. The preview is v0.1 and not yet attorney-reviewed. The full crosswalk is in [`crosswalk/full-v1`](crosswalk/full-v1): 101 requirements and 387 mappings across the EU AI Act, the NIST AI Risk Management Framework, Colorado SB 26-189, and California, plus a PQC module — published free under CC BY 4.0.
+
+**Index** — `controls-matrix.md` maps every control ID to its policy, Trust
+Services Criterion, evidence, and cadence. Start there if you only read one
+file.
+
+## What makes these different
+
+Most template packs tell you what to *say*. This one is built
+**evidence-first** — around the question an auditor actually asks, which is
+never "do you have a policy?" but "show me it working":
+
+- **Every policy names its evidence.** Each policy ends with an "Evidence
+  this policy produces" table: the exact artifact, where it lives, and how
+  long to keep it. If you maintain those artifacts, the audit assembles
+  itself.
+- **Every policy carries a control ID** (IS-01 through RA-01), indexed in
+  `controls-matrix.md`. Cite a control ID in a questionnaire answer and
+  the buyer — or auditor — can trace it to the policy and its evidence in
+  one hop.
+- **Every policy names where startups fail it.** The "Where startups fail
+  this control" notes are the findings auditors actually write: reviewers
+  reviewing their own access, leavers revoked weeks late, SOC 2 reports
+  from two years ago treated as current, blank risk registers. Read those
+  before you adopt, and you skip the most common first-audit findings.
+- **AI-startup specifics, not generic SaaS.** The AI-tools rule (no
+  customer data in public AI tools), the approved-tools register, and the
+  questionnaire answers on model training and AI data handling are written
+  for the teams this library is for — the ones whose product *is* an AI
+  system, not just a company that happens to use one.
+
+## Start here in 30 minutes
+
+1. Read `controls-matrix.md` — one page, the whole program at a glance.
+2. Open `tools/security-questionnaire-answer-bank.md` and answer the AI
+   and model-training questions honestly. Those are the ones enterprise
+   buyers ask AI startups first, and they are the ones most teams fumble.
+3. Fill in `tools/vendor-review-tracker.md` with every tool that touches
+   customer data — including free tiers. The empty tracker is the most
+   common gap auditors find.
+4. Then read `TAILORING-GUIDE.md` and adopt one policy properly, with an
+   owner and an approval, rather than adopting all eight on paper.
+
+## How to use these
+
+1. Copy the files into your own repo or docs.
+2. Replace every `[bracketed placeholder]` — company name, owner, dates, tools.
+3. Get each policy approved by whoever owns it at your company, then publish it
+   where your team will actually read it.
+4. Set the review dates. A policy nobody reviews is evidence of nothing.
+
+## What these templates do NOT do
+
+This is the honest part, and it matters. A template is a starting point, not
+readiness:
+
+- **They are not tailored to your stack.** Your infrastructure, vendors, and data
+  flows are specific. A generic policy that does not describe your real systems
+  will not survive an auditor's questions.
+- **They are not evidence.** Auditors ask for proof — tickets, logs, review
+  records, screenshots. Templates describe what you do; evidence proves you did it.
+- **They are not an audit outcome.** Nothing here guarantees a SOC 2 report.
+  Readiness is the work of implementing, operating, and evidencing controls over
+  time.
+
+If you want help turning these into a tailored, evidenced control set, that is
+what Sindria Nexus does: start with the AI Governance Foundation — a flat-fee
+$3,500 setup (AI policies, AI risk assessment, vendor risk review, and a
+customer-ready AI risk statement) — or a free 30-minute Stalled Deal Triage at
+[sindrianexus.com](https://sindrianexus.com).
+
+Questions about the library: contact@sindrianexus.com.
+
+## Who these are for
+
+AI startups and small SaaS teams selling to enterprise customers — the teams
+that first meet SOC 2 as row 12 of a 140-row security questionnaire, six weeks
+before a deal dies in silence. If that is you, start with the questionnaire
+answer bank, then the access control and vendor policies. Those three cover the
+questions buyers ask first.
+
+## License
+
+MIT — use them commercially, modify them, keep them private. Attribution is
+appreciated but not required. See `LICENSE`.
+
+One exception: the material in `crosswalk/california-preview` is licensed
+under the Creative Commons Attribution 4.0 International Public License
+(CC BY 4.0) — share and adapt it, even commercially, as long as you give
+appropriate credit to Sindria Nexus. See `crosswalk/california-preview/LICENSE`.
+
+## A note on staying current
+
+SOC 2 criteria and auditor expectations change. This library grows over time —
+new templates and revisions land here as they are written. Check back, and
+pin a version when you adopt a policy so your approved copy does not drift.
+
+---
+
+*Built by Sindria Nexus. These templates are educational starting points, not
+legal advice and not a substitute for advice tailored to your company.*

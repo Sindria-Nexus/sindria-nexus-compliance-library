@@ -1,0 +1,445 @@
+{
+  "fragment": "pqc",
+  "fragment_version": "7.1.0",
+  "nodes": [
+    {
+      "cnsa_status": "approved (ML-KEM-1024 for all classification levels)",
+      "default_parameter_set": "ML-KEM-768",
+      "family": "module lattice (Module-LWE)",
+      "former_name": "CRYSTALS-Kyber",
+      "function": "key-establishment",
+      "id": "ALG-PQ-01",
+      "label": "ML-KEM",
+      "parameter_sets": [
+        "ML-KEM-512",
+        "ML-KEM-768",
+        "ML-KEM-1024"
+      ],
+      "provenance": {
+        "ref": "NIST announcement 13 Aug 2024 (FIPS 203 final); NIST IR 8547 final 27 Oct 2026 (ML-KEM-768 recommended default); NSA CNSA 2.0 FAQ v2.2 Oct 2026 (ML-KEM-1024)",
+        "source_file": "pqc/graph/pqc_nodes.json"
+      },
+      "quantum_resistant": true,
+      "source_url": "https://www.nist.gov/news-events/news/2024/08/announcing-approval-three-federal-information-processing-standards-fips",
+      "standard": "FIPS 203",
+      "standard_date": "2024-08-13",
+      "status": "final",
+      "type": "pqc_algorithm"
+    },
+    {
+      "cnsa_status": "approved (ML-DSA-87 for all classification levels, including firmware/software signing)",
+      "family": "module lattice (Module-LWE)",
+      "former_name": "CRYSTALS-Dilithium",
+      "function": "digital-signature",
+      "id": "ALG-PQ-02",
+      "label": "ML-DSA",
+      "parameter_sets": [
+        "ML-DSA-44",
+        "ML-DSA-65",
+        "ML-DSA-87"
+      ],
+      "provenance": {
+        "ref": "NIST announcement 13 Aug 2024 (FIPS 204 final); NSA CNSA 2.0 FAQ v2.2 Oct 2026 (ML-DSA-87)",
+        "source_file": "pqc/graph/pqc_nodes.json"
+      },
+      "quantum_resistant": true,
+      "source_url": "https://www.nist.gov/news-events/news/2024/08/announcing-approval-three-federal-information-processing-standards-fips",
+      "standard": "FIPS 204",
+      "standard_date": "2024-08-13",
+      "status": "final",
+      "type": "pqc_algorithm"
+    },
+    {
+      "cnsa_status": "NOT approved for NSS use (not part of CNSA 2.0)",
+      "family": "stateless hash-based",
+      "former_name": "SPHINCS+",
+      "function": "digital-signature",
+      "id": "ALG-PQ-03",
+      "label": "SLH-DSA",
+      "parameter_sets": [
+        "12 sets (128/192/256-bit, small/fast)"
+      ],
+      "provenance": {
+        "ref": "NIST announcement 13 Aug 2024 (FIPS 205 final); NSA CNSA 2.0 FAQ v2.2 Oct 2026 (SLH-DSA not part of CNSA 2.0, not approved for any use in NSS)",
+        "source_file": "pqc/graph/pqc_nodes.json"
+      },
+      "quantum_resistant": true,
+      "source_url": "https://www.nist.gov/news-events/news/2024/08/announcing-approval-three-federal-information-processing-standards-fips",
+      "standard": "FIPS 205",
+      "standard_date": "2024-08-13",
+      "status": "final",
+      "type": "pqc_algorithm"
+    },
+    {
+      "cnsa_status": "not yet determined",
+      "draft_submitted": "2025-08-28",
+      "family": "NTRU lattice (FFT over NTRU lattices)",
+      "former_name": "FALCON",
+      "function": "digital-signature",
+      "id": "ALG-PQ-06",
+      "label": "FN-DSA",
+      "parameter_sets": [
+        "FN-DSA-512",
+        "FN-DSA-1024"
+      ],
+      "provenance": {
+        "ref": "NIST PQC project: FIPS 206 (FN-DSA) draft submitted for internal approval 28 Aug 2025 (secondary reporting \u2014 the algorithm inventory ALG-PQ-06 flags this date as NOT verified against a primary source); initial public draft not yet released as of Apr 2026; final expected late 2026 or early 2027 (not a commitment)",
+        "source_file": "pqc/graph/pqc_nodes.json"
+      },
+      "quantum_resistant": true,
+      "source_url": "https://csrc.nist.gov/projects/post-quantum-cryptography/selected-algorithms",
+      "standard": "FIPS 206 (draft)",
+      "standard_date": null,
+      "status": "draft",
+      "type": "pqc_algorithm"
+    },
+    {
+      "cnsa_status": "not yet determined",
+      "family": "code-based (Hamming Quasi-Cyclic; syndrome decoding)",
+      "final_expected": "2027 (projected, not a commitment)",
+      "former_name": null,
+      "function": "key-establishment",
+      "id": "ALG-PQ-07",
+      "label": "HQC",
+      "parameter_sets": [
+        "HQC-128",
+        "HQC-192",
+        "HQC-256"
+      ],
+      "provenance": {
+        "ref": "NIST announcement 11 Mar 2025 (HQC selected as fifth algorithm for standardisation, backup to ML-KEM); NIST IR 8547 final 27 Oct 2026 (HQC the only further KEM planned). FIPS number 207 is reported in secondary sources and in the algorithm inventory (ALG-PQ-07); not confirmed on a NIST primary source in this pass.",
+        "source_file": "pqc/graph/pqc_nodes.json"
+      },
+      "quantum_resistant": true,
+      "role": "backup key-encapsulation mechanism to ML-KEM (different mathematics)",
+      "selected_date": "2025-03-11",
+      "source_url": "https://www.nist.gov/news-events/news/2025/03/nist-selects-hqc-fifth-algorithm-post-quantum-encryption",
+      "standard": "FIPS 207 (planned)",
+      "standard_date": null,
+      "status": "selected",
+      "type": "pqc_algorithm"
+    },
+    {
+      "cnsa_status": "approved for firmware/software signing (LMS SHA-256/192 preferred)",
+      "family": "stateful hash-based",
+      "former_name": null,
+      "function": "digital-signature",
+      "id": "ALG-PQ-04",
+      "label": "LMS",
+      "provenance": {
+        "ref": "NSA CNSA 2.0 FAQ v2.2 Oct 2026 (LMS per SP 800-208, firmware/software signing; SHA-256/192 preferred). SP 800-208 publication date NOT verified in this fragment - confirm with Workstream R before citing a date.",
+        "source_file": "pqc/graph/pqc_nodes.json"
+      },
+      "quantum_resistant": true,
+      "source_url": "https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF",
+      "standard": "NIST SP 800-208",
+      "standard_date": null,
+      "status": "final",
+      "type": "pqc_algorithm",
+      "use_restriction": "firmware/software signing only"
+    },
+    {
+      "cnsa_status": "approved for firmware/software signing",
+      "family": "stateful hash-based",
+      "former_name": null,
+      "function": "digital-signature",
+      "id": "ALG-PQ-05",
+      "label": "XMSS",
+      "provenance": {
+        "ref": "NSA CNSA 2.0 FAQ v2.2 Oct 2026 (XMSS per SP 800-208, firmware/software signing). SP 800-208 publication date NOT verified in this fragment - confirm with Workstream R before citing a date.",
+        "source_file": "pqc/graph/pqc_nodes.json"
+      },
+      "quantum_resistant": true,
+      "source_url": "https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF",
+      "standard": "NIST SP 800-208",
+      "standard_date": null,
+      "status": "final",
+      "type": "pqc_algorithm",
+      "use_restriction": "firmware/software signing only"
+    },
+    {
+      "cnsa_status": "to be replaced; larger key sizes do not address the threat",
+      "deprecated_after": "2030",
+      "disallowed_after": "2035",
+      "family": "integer factorisation",
+      "former_name": null,
+      "function": "digital-signature",
+      "id": "ALG-CL-01",
+      "label": "RSA (digital signature)",
+      "provenance": {
+        "ref": "FIPS 186-5 (RSA signatures); NIST IR 8547 final 27 Oct 2026 (RSA deprecated after 2030 at every approved strength, disallowed after 2035); NSA CNSA 2.0 FAQ v2.2 Oct 2026 (larger RSA sizes do not address the threat)",
+        "source_file": "pqc/graph/pqc_nodes.json"
+      },
+      "quantum_resistant": false,
+      "source_url": "https://csrc.nist.gov/News/2023/nist-releases-fips-186-5-and-sp-800-186",
+      "standard": "FIPS 186-5",
+      "standard_date": "2023-02-03",
+      "status": "quantum-vulnerable",
+      "type": "pqc_algorithm"
+    },
+    {
+      "cnsa_status": "to be replaced; larger key sizes do not address the threat",
+      "deprecated_after": "2030",
+      "disallowed_after": "2035",
+      "family": "integer factorisation",
+      "former_name": null,
+      "function": "key-establishment",
+      "id": "ALG-CL-02",
+      "label": "RSA (key encapsulation / transport)",
+      "provenance": {
+        "ref": "SP 800-56B Rev. 2 (RSA key transport); NIST IR 8547 final 27 Oct 2026 (RSA deprecated after 2030 at every approved strength, disallowed after 2035); NSA CNSA 2.0 FAQ v2.2 Oct 2026 (larger RSA sizes do not address the threat)",
+        "source_file": "pqc/graph/pqc_nodes.json"
+      },
+      "quantum_resistant": false,
+      "source_url": "https://csrc.nist.gov/pubs/ir/8547/final",
+      "standard": "SP 800-56B Rev. 2",
+      "standard_date": "2019-03",
+      "status": "quantum-vulnerable",
+      "type": "pqc_algorithm"
+    },
+    {
+      "cnsa_status": "to be replaced",
+      "deprecated_after": "2030",
+      "disallowed_after": "2035",
+      "family": "elliptic curve",
+      "former_name": null,
+      "function": "digital-signature",
+      "id": "ALG-CL-07",
+      "label": "ECDSA",
+      "provenance": {
+        "ref": "NIST IR 8547 final 27 Oct 2026 (ECDSA deprecated after 2030 at every approved strength, disallowed after 2035)",
+        "source_file": "pqc/graph/pqc_nodes.json"
+      },
+      "quantum_resistant": false,
+      "source_url": "https://csrc.nist.gov/pubs/ir/8547/final",
+      "standard": null,
+      "standard_date": null,
+      "status": "quantum-vulnerable",
+      "type": "pqc_algorithm"
+    },
+    {
+      "cnsa_status": "to be replaced",
+      "deprecated_after": "2030",
+      "disallowed_after": "2035",
+      "family": "elliptic curve (Edwards)",
+      "former_name": null,
+      "function": "digital-signature",
+      "id": "ALG-CL-08",
+      "label": "EdDSA",
+      "provenance": {
+        "ref": "NIST IR 8547 final 27 Oct 2026 (EdDSA deprecated after 2030 at 128 bits and above, disallowed after 2035)",
+        "source_file": "pqc/graph/pqc_nodes.json"
+      },
+      "quantum_resistant": false,
+      "source_url": "https://csrc.nist.gov/pubs/ir/8547/final",
+      "standard": null,
+      "standard_date": null,
+      "status": "quantum-vulnerable",
+      "type": "pqc_algorithm"
+    },
+    {
+      "cnsa_status": "to be replaced",
+      "deprecated_after": "2030",
+      "disallowed_after": "2035",
+      "family": "elliptic curve",
+      "former_name": null,
+      "function": "key-establishment",
+      "id": "ALG-CL-04",
+      "label": "ECDH",
+      "provenance": {
+        "ref": "NIST IR 8547 final 27 Oct 2026 (elliptic-curve Diffie-Hellman deprecated after 2030 at every approved strength, disallowed after 2035)",
+        "source_file": "pqc/graph/pqc_nodes.json"
+      },
+      "quantum_resistant": false,
+      "source_url": "https://csrc.nist.gov/pubs/ir/8547/final",
+      "standard": null,
+      "standard_date": null,
+      "status": "quantum-vulnerable",
+      "type": "pqc_algorithm"
+    },
+    {
+      "cnsa_status": "to be replaced",
+      "deprecated_after": "2030",
+      "disallowed_after": "2035",
+      "family": "finite-field discrete logarithm",
+      "former_name": null,
+      "function": "key-establishment",
+      "id": "ALG-CL-03",
+      "label": "Diffie-Hellman (finite-field)",
+      "provenance": {
+        "ref": "NIST IR 8547 final 27 Oct 2026 (finite-field Diffie-Hellman deprecated after 2030 at every approved strength, disallowed after 2035)",
+        "source_file": "pqc/graph/pqc_nodes.json"
+      },
+      "quantum_resistant": false,
+      "source_url": "https://csrc.nist.gov/pubs/ir/8547/final",
+      "standard": null,
+      "standard_date": null,
+      "status": "quantum-vulnerable",
+      "type": "pqc_algorithm"
+    },
+    {
+      "cnsa_status": "to be replaced",
+      "deprecated_after": "2030",
+      "disallowed_after": "2035",
+      "family": "finite-field / elliptic-curve discrete logarithm",
+      "former_name": null,
+      "function": "key-establishment",
+      "id": "ALG-CL-05",
+      "label": "MQV",
+      "provenance": {
+        "ref": "NIST IR 8547 final 27 Oct 2026 (MQV deprecated after 2030 at every approved strength, disallowed after 2035)",
+        "source_file": "pqc/graph/pqc_nodes.json"
+      },
+      "quantum_resistant": false,
+      "source_url": "https://csrc.nist.gov/pubs/ir/8547/final",
+      "standard": null,
+      "standard_date": null,
+      "status": "quantum-vulnerable",
+      "type": "pqc_algorithm"
+    },
+    {
+      "id": "pqc-std-fips-203",
+      "kind": "standard",
+      "label": "FIPS 203 (ML-KEM)",
+      "provenance": {
+        "ref": "NIST announcement 13 Aug 2024: Secretary of Commerce approved FIPS 203, 204 and 205",
+        "source_file": "pqc/graph/pqc_nodes.json"
+      },
+      "publisher": "NIST",
+      "source_url": "https://www.nist.gov/news-events/news/2024/08/announcing-approval-three-federal-information-processing-standards-fips",
+      "status": "final",
+      "status_date": "2024-08-13",
+      "title": "Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+      "type": "pqc_standard"
+    },
+    {
+      "id": "pqc-std-fips-204",
+      "kind": "standard",
+      "label": "FIPS 204 (ML-DSA)",
+      "provenance": {
+        "ref": "NIST announcement 13 Aug 2024: Secretary of Commerce approved FIPS 203, 204 and 205",
+        "source_file": "pqc/graph/pqc_nodes.json"
+      },
+      "publisher": "NIST",
+      "source_url": "https://www.nist.gov/news-events/news/2024/08/announcing-approval-three-federal-information-processing-standards-fips",
+      "status": "final",
+      "status_date": "2024-08-13",
+      "title": "Module-Lattice-Based Digital Signature Standard",
+      "type": "pqc_standard"
+    },
+    {
+      "id": "pqc-std-fips-205",
+      "kind": "standard",
+      "label": "FIPS 205 (SLH-DSA)",
+      "provenance": {
+        "ref": "NIST announcement 13 Aug 2024: Secretary of Commerce approved FIPS 203, 204 and 205",
+        "source_file": "pqc/graph/pqc_nodes.json"
+      },
+      "publisher": "NIST",
+      "source_url": "https://www.nist.gov/news-events/news/2024/08/announcing-approval-three-federal-information-processing-standards-fips",
+      "status": "final",
+      "status_date": "2024-08-13",
+      "title": "Stateless Hash-Based Digital Signature Standard",
+      "type": "pqc_standard"
+    },
+    {
+      "id": "pqc-std-fips-206",
+      "kind": "standard",
+      "label": "FIPS 206 (FN-DSA, draft)",
+      "provenance": {
+        "ref": "NIST PQC project: draft FIPS 206 submitted for internal approval 28 Aug 2025 (secondary reporting \u2014 the algorithm inventory ALG-PQ-06 flags this date as NOT verified against a primary source); initial public draft not yet released as of Apr 2026; final expected late 2026 or early 2027 (not a commitment)",
+        "source_file": "pqc/graph/pqc_nodes.json"
+      },
+      "publisher": "NIST",
+      "source_url": "https://csrc.nist.gov/projects/post-quantum-cryptography/selected-algorithms",
+      "status": "draft",
+      "status_date": "2025-08-28",
+      "title": "FFT over NTRU-Lattice-Based Digital Signature Algorithm (draft)",
+      "type": "pqc_standard"
+    },
+    {
+      "id": "pqc-std-nist-ir-8547",
+      "kind": "transition guidance",
+      "label": "NIST IR 8547 (final)",
+      "provenance": {
+        "ref": "NIST IR 8547 final published 27 Oct 2026 (initial public draft 12 Nov 2024 withdrawn the same day); quantum-vulnerable public-key algorithms deprecated after 2030, disallowed after 2035; federal high-value systems to PQC key establishment by 31 Dec 2030 and signatures by 31 Dec 2031 (EO 14412 / OMB M-26-15)",
+        "source_file": "pqc/graph/pqc_nodes.json"
+      },
+      "publisher": "NIST",
+      "source_url": "https://csrc.nist.gov/pubs/ir/8547/final",
+      "status": "final",
+      "status_date": "2026-10-27",
+      "title": "Transition to Post-Quantum Cryptography Standards",
+      "type": "pqc_standard"
+    },
+    {
+      "id": "pqc-std-hqc-selection",
+      "kind": "selection-announcement",
+      "label": "NIST HQC selection announcement",
+      "provenance": {
+        "ref": "NIST announcement 11 Mar 2025: HQC selected as the fifth algorithm for standardisation, a code-based backup KEM; draft standard expected early 2026, final 2027 (projections, not commitments)",
+        "source_file": "pqc/graph/pqc_nodes.json"
+      },
+      "publisher": "NIST",
+      "source_url": "https://www.nist.gov/news-events/news/2025/03/nist-selects-hqc-fifth-algorithm-post-quantum-encryption",
+      "status": "final",
+      "status_date": "2025-03-11",
+      "title": "NIST Selects HQC as Fifth Algorithm for Post-Quantum Encryption",
+      "type": "pqc_standard"
+    },
+    {
+      "id": "pqc-std-sp-800-208",
+      "kind": "standard",
+      "label": "NIST SP 800-208",
+      "provenance": {
+        "ref": "Cited by the NSA CNSA 2.0 FAQ v2.2 Oct 2026 as the specification for LMS and XMSS. Publication date NOT verified in this fragment - confirm with Workstream R before citing a date.",
+        "source_file": "pqc/graph/pqc_nodes.json"
+      },
+      "publisher": "NIST",
+      "source_url": "https://csrc.nist.gov/Projects/Stateful-Hash-Based-Signatures",
+      "status": "final",
+      "status_date": "2020-10-30",
+      "title": "Recommendation for Stateful Hash-Based Signature Schemes",
+      "type": "pqc_standard"
+    },
+    {
+      "id": "pqc-std-cnsa-2-0",
+      "kind": "suite (NSS requirements)",
+      "label": "CNSA 2.0 (FAQ v2.2)",
+      "provenance": {
+        "ref": "NSA CNSA 2.0 FAQ version 2.2, October 2026 (version 2.1 was December 2024). CNSA 2.0 required in new NSS acquisitions from 1 Jan 2027; equipment that cannot support it phased out by 31 Dec 2030; mandated for use by 31 Dec 2031. Status date is month-precision (2026-10).",
+        "source_file": "pqc/graph/pqc_nodes.json"
+      },
+      "publisher": "NSA",
+      "source_url": "https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF",
+      "status": "final",
+      "status_date": "2026-10",
+      "title": "Commercial National Security Algorithm Suite 2.0 and Quantum Computing FAQ",
+      "type": "pqc_standard"
+    },
+    {
+      "description": "Algorithms that establish a shared secret between parties over a public channel (key encapsulation / key agreement).",
+      "id": "pqc-cat-key-establishment",
+      "label": "Key establishment",
+      "provenance": {
+        "ref": "Function class from the FIPS 203 / NIST PQC descriptions (key encapsulation mechanism).",
+        "source_file": "pqc/graph/pqc_nodes.json"
+      },
+      "source_url": "https://www.nist.gov/news-events/news/2024/08/announcing-approval-three-federal-information-processing-standards-fips",
+      "type": "pqc_category"
+    },
+    {
+      "description": "Algorithms that authenticate the identity of a signatory and detect unauthorised modification of data.",
+      "id": "pqc-cat-digital-signature",
+      "label": "Digital signature",
+      "provenance": {
+        "ref": "Function class from the FIPS 204 / FIPS 205 descriptions (digital signature schemes).",
+        "source_file": "pqc/graph/pqc_nodes.json"
+      },
+      "source_url": "https://www.nist.gov/news-events/news/2024/08/announcing-approval-three-federal-information-processing-standards-fips",
+      "type": "pqc_category"
+    }
+  ],
+  "note": "PQC graph fragment for Pass 7.1 Workstream A. Every fact below was verified live 2026-12-04 (NIST announcements, NIST IR 8547 final, NSA CNSA 2.0 FAQ v2.2) or is marked as unverified/pending. Node types pqc_algorithm / pqc_standard / pqc_category and the edge types in pqc_edges.json are PROPOSALS for a future schema v3 (see pqc/graph/GRAPH_INTEGRATION.md); they are NOT schema v2 types and this fragment does not claim otherwise. No PQC node links to a base-graph node yet: cross-links to ISO items / requirements arrive with the Workstream X crosswalk rows.",
+  "reference_date": "2026-12-04"
+}

@@ -1,0 +1,1306 @@
+{
+  "disclaimers": [
+    "This is a self-assessment, not a certification, audit, or compliance determination. It does not prove legal compliance, cryptographic security, or readiness for any particular obligation.",
+    "Your answers are self-reported and have not been verified against evidence. The maturity level shown is an INDICATED level, not an attained one — see the maturity model for what verification requires.",
+    "The six risk scores are prioritisation aids. They do not predict when a cryptanalytically relevant quantum computer will arrive, and no score depends on such a prediction.",
+    "This self-check gives general guidance only and is not legal advice. If you are subject to a specific regulation, contract, or deadline, get advice on that instrument from a qualified adviser.",
+    "Your answers are not sent anywhere by this questionnaire itself. How the website stores or transmits them is a matter for the website's privacy notice, not this file."
+  ],
+  "questionnaire_id": "sindria-pqc-self-check-v1",
+  "result_bands": [
+    {
+      "guidance": "You are at the beginning. The single most valuable next step is a cryptographic inventory: list what public-key cryptography you use, where it lives, and what data it protects. Without that, every other decision is guesswork.",
+      "id": "starting-out",
+      "maturity_levels": [
+        0,
+        1
+      ],
+      "next_steps": [
+        "Name one person accountable for the PQC transition.",
+        "Write down, at a high level, which systems and data are in scope.",
+        "Start the cryptographic inventory (algorithms, protocols, certificates, keys per system).",
+        "Record the quantum risk in your risk register."
+      ],
+      "title": "Starting out"
+    },
+    {
+      "guidance": "You know what you have. The next step is to turn the inventory into a plan: prioritise systems by risk, talk to your suppliers about their PQC roadmaps, and decide your crypto-agility approach.",
+      "id": "discovery",
+      "maturity_levels": [
+        2
+      ],
+      "next_steps": [
+        "Run the risk model over your inventoried systems and rank them.",
+        "Ask your critical suppliers for their PQC roadmaps in writing.",
+        "Draft a migration roadmap with dates and owners.",
+        "Decide your crypto-agility approach (abstraction, hybrid use, swap testing)."
+      ],
+      "title": "Discovery done — now plan"
+    },
+    {
+      "guidance": "You have a plan and may have started deploying. Keep the focus on the highest-priority systems, test PQC with the partners who depend on you, and make sure you can roll back a failed change.",
+      "id": "planning-piloting",
+      "maturity_levels": [
+        3,
+        4
+      ],
+      "next_steps": [
+        "Deploy approved PQC in your highest-priority systems first.",
+        "Test interoperability with key partners and record the results.",
+        "Test your rollback plan for cryptographic changes.",
+        "Track every exception (continued use of vulnerable crypto) with an expiry date."
+      ],
+      "title": "Planning and piloting"
+    },
+    {
+      "guidance": "You are operating a migration, not starting one. The work now is keeping it honest: re-verify the inventory on schedule, keep the evidence retrievable, control what is left, and feed lessons back into policy.",
+      "id": "operating",
+      "maturity_levels": [
+        5
+      ],
+      "next_steps": [
+        "Re-verify the cryptographic inventory at least annually and log drift.",
+        "Keep migration evidence retrievable and exceptions expiry-dated.",
+        "List every remaining instance of quantum-vulnerable crypto with a plan and a date.",
+        "Review the approach after each migration wave and record what changed."
+      ],
+      "title": "Operating"
+    }
+  ],
+  "score_guidance": {
+    "A": {
+      "Critical": "Your cryptography is widely deployed, exposed, and harvestable. Assume data in transit today is being stored. Prioritise the systems that carry the most sensitive data.",
+      "High": "Significant quantum-vulnerable cryptography is in use and reachable. Inventory it precisely before deciding what to migrate first.",
+      "Low": "Little quantum-vulnerable cryptography was reported. Confirm that with an inventory — a low score on an un-inventoried estate means 'nothing reported', not 'nothing exposed'.",
+      "Moderate": "Some exposure. The inventory will tell you whether it is concentrated in a few systems (cheap to fix) or spread thin (slow to fix)."
+    },
+    "B": {
+      "Critical": "Your data must stay secret for a long time and is exposed to capture now. This is the harvest-now-decrypt-later case: start migration planning for these systems first, even if the migration itself is hard.",
+      "High": "Sensitive data with a long confidentiality horizon. Prioritise these systems and check how long migration would actually take.",
+      "Low": "Short-lived, low-sensitivity data. Quantum risk is a lower priority for these systems — but re-check if the data's lifetime or sensitivity changes.",
+      "Moderate": "Real but bounded urgency. Worth a plan; not worth displacing higher-urgency work."
+    },
+    "C": {
+      "Developing": "The pieces are coming together. Close the remaining gaps — usually testing in your own stack or supplier readiness — before committing dates.",
+      "Early": "Some pieces exist but the migration is not yet feasible end-to-end. Find the missing piece: approved alternatives, agility, supplier readiness, or lead time.",
+      "Not ready": "Migration is not yet feasible. Do not set migration dates until approved alternatives exist for your main uses and you can swap algorithms.",
+      "Ready": "You report the pieces for migration are in place. Feasible does not mean easy — check the complexity score (D) before committing dates."
+    },
+    "D": {
+      "High": "Migration will be hard. Budget time and testing accordingly, and sequence the hardest systems only after the approach is proven on easier ones.",
+      "Low": "Migration looks straightforward. A good place to prove the approach before tackling harder systems.",
+      "Moderate": "A manageable migration with real work in it. Plan for testing and some disruption.",
+      "Very high": "Very hard — long-lived, embedded, or certified systems. Start the longest-lead items first and expect the migration to be a programme, not a project."
+    },
+    "E": {
+      "Critical": "Your transition is largely in other people's hands. Open supplier engagement now — your dates depend on their roadmaps.",
+      "High": "Material third-party dependence. Get supplier PQC roadmaps in writing and cover disclosure in contracts.",
+      "Low": "Little third-party dependence. Your migration dates are mostly yours to set.",
+      "Moderate": "Some dependence. Know which suppliers are on your critical path and what their PQC status is."
+    },
+    "F": {
+      "Critical": "Top of the migration queue. Start planning now, even if the migration is hard — difficulty changes sequencing, not priority.",
+      "High": "High priority. Plan this migration in the current cycle.",
+      "Low": "Low priority on current evidence. Revisit if the data, the exposure, or the supplier picture changes.",
+      "Moderate": "Worth planning, after higher-priority systems."
+    }
+  },
+  "scoring_notes": [
+    "Each question's options contribute risk-model inputs (risk_inputs) and/or maturity-criterion evidence (maturity_evidence).",
+    "Risk inputs: where two questions feed the same risk field, the scoring module takes the MOST CONSERVATIVE value (the highest risk). This is deliberate: a self-check must not under-claim risk.",
+    "Maturity evidence: where two questions feed the same criterion, the scoring module takes the LOWEST value (the least evidence). This is deliberate: a self-check must not over-claim maturity.",
+    "All questionnaire-derived risk inputs carry evidence level 'reported' (self-reported, no artifact seen). That caps confidence and marks scores 'mixed' or 'estimated', never 'evidence-based'.",
+    "Unanswered questions are treated as unknown: excluded from scores, named in the output. A score with under 50% of its weight answered is reported as 'insufficient data'.",
+    "The maturity level from this questionnaire is INDICATED (self-reported, unverified). Attainment requires artifact verification — see the maturity model."
+  ],
+  "themes": [
+    {
+      "description": "What cryptography you use, where it lives, and how easily it can change.",
+      "id": "inventory",
+      "title": "Inventory"
+    },
+    {
+      "description": "What data you protect and how long it must stay confidential.",
+      "id": "data-lifetime",
+      "title": "Data lifetime"
+    },
+    {
+      "description": "How exposed your systems and data are to capture or attack.",
+      "id": "exposure",
+      "title": "Exposure"
+    },
+    {
+      "description": "How feasible migration is, how long it takes, and what it would disrupt.",
+      "id": "readiness",
+      "title": "Readiness"
+    },
+    {
+      "description": "How much of your cryptography comes from suppliers, and how ready they are.",
+      "id": "suppliers",
+      "title": "Suppliers"
+    },
+    {
+      "description": "Who owns the transition, what governs it, and how it is monitored.",
+      "id": "governance",
+      "title": "Governance"
+    }
+  ],
+  "title": "Sindria Nexus PQC Readiness Self-Check",
+  "version": "1.0",
+  "questions": [
+    {
+      "id": "INV-1",
+      "theme": "inventory",
+      "text": "Do you have an inventory of the cryptography you use?",
+      "help": "An inventory lists algorithms, protocols, certificates, and keys per system — for example a spreadsheet or a cryptographic bill of materials (CBOM).",
+      "options": [
+        {
+          "id": "inv-1-a",
+          "label": "No — we don't have one",
+          "risk_inputs": {},
+          "maturity_evidence": {
+            "M2.1": 0
+          }
+        },
+        {
+          "id": "inv-1-b",
+          "label": "Partial — some systems are listed",
+          "risk_inputs": {},
+          "maturity_evidence": {
+            "M2.1": 1
+          }
+        },
+        {
+          "id": "inv-1-c",
+          "label": "Most systems listed, but not verified",
+          "risk_inputs": {},
+          "maturity_evidence": {
+            "M2.1": 1
+          }
+        },
+        {
+          "id": "inv-1-d",
+          "label": "Comprehensive and verified — covers at least 90% of in-scope systems",
+          "risk_inputs": {},
+          "maturity_evidence": {
+            "M2.1": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "INV-2",
+      "theme": "inventory",
+      "text": "How widely is public-key cryptography (RSA, elliptic curve) used in your systems?",
+      "help": "Public-key cryptography is what a future quantum computer threatens: key exchange (TLS, VPN) and digital signatures (certificates, code signing).",
+      "options": [
+        {
+          "id": "inv-2-a",
+          "label": "We don't use it, or we already use post-quantum cryptography",
+          "risk_inputs": {
+            "crypto_dependency": 0
+          },
+          "maturity_evidence": {
+            "M1.3": 2
+          }
+        },
+        {
+          "id": "inv-2-b",
+          "label": "Limited — a few TLS endpoints",
+          "risk_inputs": {
+            "crypto_dependency": 1
+          },
+          "maturity_evidence": {
+            "M1.3": 1
+          }
+        },
+        {
+          "id": "inv-2-c",
+          "label": "Moderate — TLS plus signatures in core workflows",
+          "risk_inputs": {
+            "crypto_dependency": 2
+          },
+          "maturity_evidence": {
+            "M1.3": 1
+          }
+        },
+        {
+          "id": "inv-2-d",
+          "label": "Extensive — PKI, code signing, VPN, authentication across the estate",
+          "risk_inputs": {
+            "crypto_dependency": 3
+          },
+          "maturity_evidence": {
+            "M1.3": 2
+          }
+        },
+        {
+          "id": "inv-2-e",
+          "label": "Pervasive — including long-lived roots such as a root CA or firmware signing",
+          "risk_inputs": {
+            "crypto_dependency": 4
+          },
+          "maturity_evidence": {
+            "M1.3": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "INV-3",
+      "theme": "inventory",
+      "text": "How easily could you swap one cryptographic algorithm for another?",
+      "help": "Crypto agility is about design: is cryptography abstracted behind libraries and interfaces, or hard-coded into each system?",
+      "options": [
+        {
+          "id": "inv-3-a",
+          "label": "Hard-coded throughout — every change is surgery",
+          "risk_inputs": {
+            "crypto_agility": 0
+          },
+          "maturity_evidence": {
+            "M3.3": 0
+          }
+        },
+        {
+          "id": "inv-3-b",
+          "label": "Mostly hard-coded, with some abstraction",
+          "risk_inputs": {
+            "crypto_agility": 1
+          },
+          "maturity_evidence": {
+            "M3.3": 0
+          }
+        },
+        {
+          "id": "inv-3-c",
+          "label": "Mixed — key systems are abstracted",
+          "risk_inputs": {
+            "crypto_agility": 2
+          },
+          "maturity_evidence": {
+            "M3.3": 1
+          }
+        },
+        {
+          "id": "inv-3-d",
+          "label": "Largely abstracted; we have swapped an algorithm once",
+          "risk_inputs": {
+            "crypto_agility": 3
+          },
+          "maturity_evidence": {
+            "M3.3": 1
+          }
+        },
+        {
+          "id": "inv-3-e",
+          "label": "Fully agile — abstracted, swap tested, hybrid-capable",
+          "risk_inputs": {
+            "crypto_agility": 4
+          },
+          "maturity_evidence": {
+            "M3.3": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "DAT-1",
+      "theme": "data-lifetime",
+      "text": "What is the most sensitive data you protect?",
+      "help": "Think of the most sensitive data your cryptography protects — not the average.",
+      "options": [
+        {
+          "id": "dat-1-a",
+          "label": "Public data only",
+          "risk_inputs": {
+            "data_sensitivity": 0
+          },
+          "maturity_evidence": {
+            "M2.2": 1
+          }
+        },
+        {
+          "id": "dat-1-b",
+          "label": "Internal business data",
+          "risk_inputs": {
+            "data_sensitivity": 1
+          },
+          "maturity_evidence": {
+            "M2.2": 1
+          }
+        },
+        {
+          "id": "dat-1-c",
+          "label": "Confidential commercial or personal data",
+          "risk_inputs": {
+            "data_sensitivity": 2
+          },
+          "maturity_evidence": {
+            "M2.2": 1
+          }
+        },
+        {
+          "id": "dat-1-d",
+          "label": "Regulated personal data (health, financial) or trade secrets",
+          "risk_inputs": {
+            "data_sensitivity": 3
+          },
+          "maturity_evidence": {
+            "M2.2": 2
+          }
+        },
+        {
+          "id": "dat-1-e",
+          "label": "Safety-critical, national-security-adjacent, or long-lived secrets",
+          "risk_inputs": {
+            "data_sensitivity": 4
+          },
+          "maturity_evidence": {
+            "M2.2": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "DAT-2",
+      "theme": "data-lifetime",
+      "text": "How long must your most sensitive data stay confidential?",
+      "help": "How many years from today would disclosure still cause harm? Use your retention schedule if you have one.",
+      "options": [
+        {
+          "id": "dat-2-a",
+          "label": "Less than a year",
+          "risk_inputs": {
+            "data_lifetime_years": 0.5
+          },
+          "maturity_evidence": {
+            "M2.2": 1
+          }
+        },
+        {
+          "id": "dat-2-b",
+          "label": "1–3 years",
+          "risk_inputs": {
+            "data_lifetime_years": 2
+          },
+          "maturity_evidence": {
+            "M2.2": 1
+          }
+        },
+        {
+          "id": "dat-2-c",
+          "label": "3–5 years",
+          "risk_inputs": {
+            "data_lifetime_years": 4
+          },
+          "maturity_evidence": {
+            "M2.2": 1
+          }
+        },
+        {
+          "id": "dat-2-d",
+          "label": "5–10 years",
+          "risk_inputs": {
+            "data_lifetime_years": 7
+          },
+          "maturity_evidence": {
+            "M2.2": 2
+          }
+        },
+        {
+          "id": "dat-2-e",
+          "label": "More than 10 years",
+          "risk_inputs": {
+            "data_lifetime_years": 15
+          },
+          "maturity_evidence": {
+            "M2.2": 2
+          }
+        },
+        {
+          "id": "dat-2-f",
+          "label": "More than 25 years, or indefinitely",
+          "risk_inputs": {
+            "data_lifetime_years": 25
+          },
+          "maturity_evidence": {
+            "M2.2": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "DAT-3",
+      "theme": "data-lifetime",
+      "text": "Do you hold encrypted archives, backups, or long-lived signed artifacts (certificates, firmware) that must stay valid or secret for years?",
+      "help": "Archives and long-lived signatures are the quietest harvest-now-decrypt-later exposure: they sit still, for years, protected only by today's cryptography.",
+      "options": [
+        {
+          "id": "dat-3-a",
+          "label": "No long-lived archives or signed artifacts",
+          "risk_inputs": {
+            "harvest_exposure": 0
+          },
+          "maturity_evidence": {
+            "M5.3": 2
+          }
+        },
+        {
+          "id": "dat-3-b",
+          "label": "Some, kept on internal systems only",
+          "risk_inputs": {
+            "harvest_exposure": 2
+          },
+          "maturity_evidence": {
+            "M5.3": 1
+          }
+        },
+        {
+          "id": "dat-3-c",
+          "label": "Yes, stored externally or in cloud backups",
+          "risk_inputs": {
+            "harvest_exposure": 3
+          },
+          "maturity_evidence": {
+            "M5.3": 1
+          }
+        },
+        {
+          "id": "dat-3-d",
+          "label": "Yes, widely distributed and long-lived (10+ years)",
+          "risk_inputs": {
+            "harvest_exposure": 4
+          },
+          "maturity_evidence": {
+            "M5.3": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "EXP-1",
+      "theme": "exposure",
+      "text": "How is your sensitive data transmitted and stored?",
+      "help": "Data that travels over public networks or sits in external storage can be captured today and decrypted later.",
+      "options": [
+        {
+          "id": "exp-1-a",
+          "label": "It never leaves our controlled systems; no external transit",
+          "risk_inputs": {
+            "harvest_exposure": 0
+          },
+          "maturity_evidence": {
+            "M5.3": 2
+          }
+        },
+        {
+          "id": "exp-1-b",
+          "label": "Internal network only",
+          "risk_inputs": {
+            "harvest_exposure": 1
+          },
+          "maturity_evidence": {
+            "M5.3": 1
+          }
+        },
+        {
+          "id": "exp-1-c",
+          "label": "Over the public internet occasionally, low value",
+          "risk_inputs": {
+            "harvest_exposure": 2
+          },
+          "maturity_evidence": {
+            "M5.3": 1
+          }
+        },
+        {
+          "id": "exp-1-d",
+          "label": "Over the public internet or cloud, routinely",
+          "risk_inputs": {
+            "harvest_exposure": 3
+          },
+          "maturity_evidence": {
+            "M5.3": 0
+          }
+        },
+        {
+          "id": "exp-1-e",
+          "label": "Internet-facing and high-value, or known adversary interest",
+          "risk_inputs": {
+            "harvest_exposure": 4
+          },
+          "maturity_evidence": {
+            "M5.3": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "EXP-2",
+      "theme": "exposure",
+      "text": "How exposed are the systems that use public-key cryptography?",
+      "help": "Internet-facing systems are the most reachable; isolated systems are the least.",
+      "options": [
+        {
+          "id": "exp-2-a",
+          "label": "Isolated / air-gapped",
+          "risk_inputs": {
+            "system_exposure": 0
+          },
+          "maturity_evidence": {
+            "M1.3": 2
+          }
+        },
+        {
+          "id": "exp-2-b",
+          "label": "Internal only",
+          "risk_inputs": {
+            "system_exposure": 1
+          },
+          "maturity_evidence": {
+            "M1.3": 1
+          }
+        },
+        {
+          "id": "exp-2-c",
+          "label": "Connected to partners",
+          "risk_inputs": {
+            "system_exposure": 2
+          },
+          "maturity_evidence": {
+            "M1.3": 1
+          }
+        },
+        {
+          "id": "exp-2-d",
+          "label": "Internet-facing services",
+          "risk_inputs": {
+            "system_exposure": 3
+          },
+          "maturity_evidence": {
+            "M1.3": 2
+          }
+        },
+        {
+          "id": "exp-2-e",
+          "label": "Internet-facing, high-value, long-lived endpoints",
+          "risk_inputs": {
+            "system_exposure": 4
+          },
+          "maturity_evidence": {
+            "M1.3": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "EXP-3",
+      "theme": "exposure",
+      "text": "What disruption would replacing your public-key cryptography cause?",
+      "help": "Think about downtime, re-issuing certificates, updating clients, and any customer-facing breakage.",
+      "options": [
+        {
+          "id": "exp-3-a",
+          "label": "None",
+          "risk_inputs": {
+            "operational_disruption": 0
+          },
+          "maturity_evidence": {}
+        },
+        {
+          "id": "exp-3-b",
+          "label": "Minimal",
+          "risk_inputs": {
+            "operational_disruption": 1
+          },
+          "maturity_evidence": {}
+        },
+        {
+          "id": "exp-3-c",
+          "label": "Moderate — planned downtime",
+          "risk_inputs": {
+            "operational_disruption": 2
+          },
+          "maturity_evidence": {}
+        },
+        {
+          "id": "exp-3-d",
+          "label": "Significant — service interruption, re-issuance",
+          "risk_inputs": {
+            "operational_disruption": 3
+          },
+          "maturity_evidence": {}
+        },
+        {
+          "id": "exp-3-e",
+          "label": "Severe — safety or recall-level, customer-facing breakage",
+          "risk_inputs": {
+            "operational_disruption": 4
+          },
+          "maturity_evidence": {}
+        }
+      ]
+    },
+    {
+      "id": "RDY-1",
+      "theme": "readiness",
+      "text": "How complex would replacing your public-key cryptography be?",
+      "help": "Consider legacy systems, embedded devices, protocol constraints, and custom cryptography.",
+      "options": [
+        {
+          "id": "rdy-1-a",
+          "label": "Trivial — a configuration change",
+          "risk_inputs": {
+            "migration_complexity": 0
+          },
+          "maturity_evidence": {
+            "M3.1": 1
+          }
+        },
+        {
+          "id": "rdy-1-b",
+          "label": "Low",
+          "risk_inputs": {
+            "migration_complexity": 1
+          },
+          "maturity_evidence": {
+            "M3.1": 1
+          }
+        },
+        {
+          "id": "rdy-1-c",
+          "label": "Moderate — several systems",
+          "risk_inputs": {
+            "migration_complexity": 2
+          },
+          "maturity_evidence": {
+            "M3.1": 1
+          }
+        },
+        {
+          "id": "rdy-1-d",
+          "label": "High — legacy, embedded, or protocol constraints",
+          "risk_inputs": {
+            "migration_complexity": 3
+          },
+          "maturity_evidence": {
+            "M3.1": 2
+          }
+        },
+        {
+          "id": "rdy-1-e",
+          "label": "Very high — long-lived hardware, certified systems, custom protocols",
+          "risk_inputs": {
+            "migration_complexity": 4
+          },
+          "maturity_evidence": {
+            "M3.1": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "RDY-2",
+      "theme": "readiness",
+      "text": "How long would a full migration of your systems take?",
+      "help": "Your honest engineering estimate, from inventory to the last system migrated.",
+      "options": [
+        {
+          "id": "rdy-2-a",
+          "label": "Under 6 months",
+          "risk_inputs": {
+            "replacement_lead_time_years": 0.25
+          },
+          "maturity_evidence": {
+            "M3.1": 1
+          }
+        },
+        {
+          "id": "rdy-2-b",
+          "label": "6–12 months",
+          "risk_inputs": {
+            "replacement_lead_time_years": 0.75
+          },
+          "maturity_evidence": {
+            "M3.1": 1
+          }
+        },
+        {
+          "id": "rdy-2-c",
+          "label": "1–2 years",
+          "risk_inputs": {
+            "replacement_lead_time_years": 1.5
+          },
+          "maturity_evidence": {
+            "M3.1": 1
+          }
+        },
+        {
+          "id": "rdy-2-d",
+          "label": "2–5 years",
+          "risk_inputs": {
+            "replacement_lead_time_years": 3.5
+          },
+          "maturity_evidence": {
+            "M3.1": 2
+          }
+        },
+        {
+          "id": "rdy-2-e",
+          "label": "More than 5 years",
+          "risk_inputs": {
+            "replacement_lead_time_years": 7
+          },
+          "maturity_evidence": {
+            "M3.1": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "RDY-3",
+      "theme": "readiness",
+      "text": "Are approved post-quantum alternatives available for your main uses?",
+      "help": "Approved here means standardised: FIPS 203 (ML-KEM) for key establishment, FIPS 204 (ML-DSA) and FIPS 205 (SLH-DSA) for signatures, finalised 13 August 2024.",
+      "options": [
+        {
+          "id": "rdy-3-a",
+          "label": "No approved alternative for our main uses",
+          "risk_inputs": {
+            "pqc_alternatives_available": 0
+          },
+          "maturity_evidence": {
+            "M4.1": 0
+          }
+        },
+        {
+          "id": "rdy-3-b",
+          "label": "Draft or early standard only",
+          "risk_inputs": {
+            "pqc_alternatives_available": 1
+          },
+          "maturity_evidence": {
+            "M4.1": 0
+          }
+        },
+        {
+          "id": "rdy-3-c",
+          "label": "An approved standard exists, but no implementation in our stack",
+          "risk_inputs": {
+            "pqc_alternatives_available": 2
+          },
+          "maturity_evidence": {
+            "M4.1": 0
+          }
+        },
+        {
+          "id": "rdy-3-d",
+          "label": "Implementations available, untested here",
+          "risk_inputs": {
+            "pqc_alternatives_available": 3
+          },
+          "maturity_evidence": {
+            "M4.1": 1
+          }
+        },
+        {
+          "id": "rdy-3-e",
+          "label": "Approved and tested in our stack",
+          "risk_inputs": {
+            "pqc_alternatives_available": 4
+          },
+          "maturity_evidence": {
+            "M4.1": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "RDY-4",
+      "theme": "readiness",
+      "text": "Have you tested post-quantum cryptography with the partners and systems that depend on you?",
+      "help": "Interoperability testing means trying PQC against real counterparts, not just in a lab.",
+      "options": [
+        {
+          "id": "rdy-4-a",
+          "label": "Not tested",
+          "risk_inputs": {},
+          "maturity_evidence": {
+            "M4.2": 0
+          }
+        },
+        {
+          "id": "rdy-4-b",
+          "label": "Tested in a lab only",
+          "risk_inputs": {},
+          "maturity_evidence": {
+            "M4.2": 1
+          }
+        },
+        {
+          "id": "rdy-4-c",
+          "label": "Tested with key partners, but issues are still open",
+          "risk_inputs": {},
+          "maturity_evidence": {
+            "M4.2": 1
+          }
+        },
+        {
+          "id": "rdy-4-d",
+          "label": "Tested with key partners and working",
+          "risk_inputs": {},
+          "maturity_evidence": {
+            "M4.2": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "RDY-5",
+      "theme": "readiness",
+      "text": "If a post-quantum deployment failed, could you roll back?",
+      "help": "A rollback plan covers returning to the previous cryptography safely if a PQC change breaks something.",
+      "options": [
+        {
+          "id": "rdy-5-a",
+          "label": "No rollback plan",
+          "risk_inputs": {},
+          "maturity_evidence": {
+            "M4.3": 0
+          }
+        },
+        {
+          "id": "rdy-5-b",
+          "label": "Plan documented, but untested",
+          "risk_inputs": {},
+          "maturity_evidence": {
+            "M4.3": 1
+          }
+        },
+        {
+          "id": "rdy-5-c",
+          "label": "Plan tested — or rollback is not needed (for example, a greenfield deployment)",
+          "risk_inputs": {},
+          "maturity_evidence": {
+            "M4.3": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "SUP-1",
+      "theme": "suppliers",
+      "text": "How much of your cryptography comes from third parties (vendors, cloud providers, libraries)?",
+      "help": "Include anything you did not build yourself: TLS from a cloud provider, libraries, managed PKI, SaaS that handles your data.",
+      "options": [
+        {
+          "id": "sup-1-a",
+          "label": "None — it is all ours",
+          "risk_inputs": {
+            "third_party_dependency": 0
+          },
+          "maturity_evidence": {
+            "M2.3": 1
+          }
+        },
+        {
+          "id": "sup-1-b",
+          "label": "Minor — one library or provider",
+          "risk_inputs": {
+            "third_party_dependency": 1
+          },
+          "maturity_evidence": {
+            "M2.3": 1
+          }
+        },
+        {
+          "id": "sup-1-c",
+          "label": "Some — several vendors",
+          "risk_inputs": {
+            "third_party_dependency": 2
+          },
+          "maturity_evidence": {
+            "M2.3": 1
+          }
+        },
+        {
+          "id": "sup-1-d",
+          "label": "Heavy — core cryptography via vendors or cloud",
+          "risk_inputs": {
+            "third_party_dependency": 3
+          },
+          "maturity_evidence": {
+            "M2.3": 2
+          }
+        },
+        {
+          "id": "sup-1-e",
+          "label": "Critical-path dependence on vendors with no PQC roadmap visibility",
+          "risk_inputs": {
+            "third_party_dependency": 4
+          },
+          "maturity_evidence": {
+            "M2.3": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "SUP-2",
+      "theme": "suppliers",
+      "text": "What is your suppliers' post-quantum readiness?",
+      "help": "If you have several suppliers, answer for the most important ones.",
+      "options": [
+        {
+          "id": "sup-2-a",
+          "label": "They have no PQC plans",
+          "risk_inputs": {
+            "supplier_pqc_readiness": 0
+          },
+          "maturity_evidence": {
+            "M3.2": 0
+          }
+        },
+        {
+          "id": "sup-2-b",
+          "label": "Plans announced, no dates",
+          "risk_inputs": {
+            "supplier_pqc_readiness": 1
+          },
+          "maturity_evidence": {
+            "M3.2": 1
+          }
+        },
+        {
+          "id": "sup-2-c",
+          "label": "Roadmaps with dates, for some suppliers",
+          "risk_inputs": {
+            "supplier_pqc_readiness": 2
+          },
+          "maturity_evidence": {
+            "M3.2": 1
+          }
+        },
+        {
+          "id": "sup-2-d",
+          "label": "PQC shipping from key suppliers",
+          "risk_inputs": {
+            "supplier_pqc_readiness": 3
+          },
+          "maturity_evidence": {
+            "M3.2": 2
+          }
+        },
+        {
+          "id": "sup-2-e",
+          "label": "PQC shipping and tested with our systems",
+          "risk_inputs": {
+            "supplier_pqc_readiness": 4
+          },
+          "maturity_evidence": {
+            "M3.2": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "SUP-3",
+      "theme": "suppliers",
+      "text": "Do your contracts require suppliers to disclose their cryptography and PQC plans?",
+      "help": "Contractual disclosure is what turns a supplier's roadmap from a promise into something you can rely on.",
+      "options": [
+        {
+          "id": "sup-3-a",
+          "label": "Contracts are silent on this",
+          "risk_inputs": {},
+          "maturity_evidence": {
+            "M3.2": 0
+          }
+        },
+        {
+          "id": "sup-3-b",
+          "label": "We have asked informally",
+          "risk_inputs": {},
+          "maturity_evidence": {
+            "M3.2": 1
+          }
+        },
+        {
+          "id": "sup-3-c",
+          "label": "Disclosure clauses are in our key contracts",
+          "risk_inputs": {},
+          "maturity_evidence": {
+            "M3.2": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "GOV-1",
+      "theme": "governance",
+      "text": "How critical are the systems that rely on public-key cryptography?",
+      "help": "If these systems stopped working, what would happen to the organisation?",
+      "options": [
+        {
+          "id": "gov-1-a",
+          "label": "Non-critical",
+          "risk_inputs": {
+            "business_criticality": 0
+          },
+          "maturity_evidence": {}
+        },
+        {
+          "id": "gov-1-b",
+          "label": "Useful",
+          "risk_inputs": {
+            "business_criticality": 1
+          },
+          "maturity_evidence": {}
+        },
+        {
+          "id": "gov-1-c",
+          "label": "Important to operations",
+          "risk_inputs": {
+            "business_criticality": 2
+          },
+          "maturity_evidence": {}
+        },
+        {
+          "id": "gov-1-d",
+          "label": "Critical to operations",
+          "risk_inputs": {
+            "business_criticality": 3
+          },
+          "maturity_evidence": {}
+        },
+        {
+          "id": "gov-1-e",
+          "label": "Existential / safety-critical",
+          "risk_inputs": {
+            "business_criticality": 4
+          },
+          "maturity_evidence": {}
+        }
+      ]
+    },
+    {
+      "id": "GOV-2",
+      "theme": "governance",
+      "text": "Are you subject to regulatory or contractual expectations about post-quantum cryptography?",
+      "help": "Name the instrument if you can (a law, a regulation, a customer contract clause). Do not guess: if you are unsure, say so.",
+      "options": [
+        {
+          "id": "gov-2-a",
+          "label": "No applicable regulation or expectation",
+          "risk_inputs": {
+            "regulatory_significance": 0
+          },
+          "maturity_evidence": {
+            "M1.1": 0
+          }
+        },
+        {
+          "id": "gov-2-b",
+          "label": "General good-practice expectation",
+          "risk_inputs": {
+            "regulatory_significance": 1
+          },
+          "maturity_evidence": {
+            "M1.1": 1
+          }
+        },
+        {
+          "id": "gov-2-c",
+          "label": "Sector guidance or contractual PQC clauses",
+          "risk_inputs": {
+            "regulatory_significance": 2
+          },
+          "maturity_evidence": {
+            "M1.1": 1
+          }
+        },
+        {
+          "id": "gov-2-d",
+          "label": "Explicit regulatory expectation or deadline in scope",
+          "risk_inputs": {
+            "regulatory_significance": 3
+          },
+          "maturity_evidence": {
+            "M1.1": 2
+          }
+        },
+        {
+          "id": "gov-2-e",
+          "label": "Binding deadline with enforcement",
+          "risk_inputs": {
+            "regulatory_significance": 4
+          },
+          "maturity_evidence": {
+            "M1.1": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "GOV-3",
+      "theme": "governance",
+      "text": "Has your organisation formally recognised quantum risk?",
+      "help": "Formal recognition means a written record — a risk register entry, a decision record, a committee minute — not a conversation.",
+      "options": [
+        {
+          "id": "gov-3-a",
+          "label": "Not considered",
+          "risk_inputs": {},
+          "maturity_evidence": {
+            "M1.1": 0
+          }
+        },
+        {
+          "id": "gov-3-b",
+          "label": "Discussed informally",
+          "risk_inputs": {},
+          "maturity_evidence": {
+            "M1.1": 1
+          }
+        },
+        {
+          "id": "gov-3-c",
+          "label": "Formally recognised — a dated record names the threat and the cryptography in scope",
+          "risk_inputs": {},
+          "maturity_evidence": {
+            "M1.1": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "GOV-4",
+      "theme": "governance",
+      "text": "Is there a named person accountable for the PQC transition?",
+      "help": "Accountability means one person (or role) who owns the outcome — not a committee that shares it.",
+      "options": [
+        {
+          "id": "gov-4-a",
+          "label": "No owner",
+          "risk_inputs": {},
+          "maturity_evidence": {
+            "M1.2": 0
+          }
+        },
+        {
+          "id": "gov-4-b",
+          "label": "An informal owner",
+          "risk_inputs": {},
+          "maturity_evidence": {
+            "M1.2": 1
+          }
+        },
+        {
+          "id": "gov-4-c",
+          "label": "A named, documented owner who has accepted accountability",
+          "risk_inputs": {},
+          "maturity_evidence": {
+            "M1.2": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "GOV-5",
+      "theme": "governance",
+      "text": "How often is your cryptographic inventory re-verified?",
+      "help": "Cryptography drifts: new systems arrive, old ones are forgotten. Re-verification is what keeps the inventory honest.",
+      "options": [
+        {
+          "id": "gov-5-a",
+          "label": "Never — or we have no inventory",
+          "risk_inputs": {},
+          "maturity_evidence": {
+            "M5.1": 0
+          }
+        },
+        {
+          "id": "gov-5-b",
+          "label": "Ad hoc",
+          "risk_inputs": {},
+          "maturity_evidence": {
+            "M5.1": 1
+          }
+        },
+        {
+          "id": "gov-5-c",
+          "label": "On a schedule — at least annually, with dated records",
+          "risk_inputs": {},
+          "maturity_evidence": {
+            "M5.1": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "GOV-6",
+      "theme": "governance",
+      "text": "Is migration evidence retained, and are exceptions tracked?",
+      "help": "Evidence means migration records and test reports you can retrieve. Exceptions mean approved continued use of quantum-vulnerable cryptography — each needs an expiry date and an owner.",
+      "options": [
+        {
+          "id": "gov-6-a",
+          "label": "No evidence retained, or exceptions untracked",
+          "risk_inputs": {},
+          "maturity_evidence": {
+            "M5.2": 0
+          }
+        },
+        {
+          "id": "gov-6-b",
+          "label": "Some evidence kept",
+          "risk_inputs": {},
+          "maturity_evidence": {
+            "M5.2": 1
+          }
+        },
+        {
+          "id": "gov-6-c",
+          "label": "Evidence retained and reviewable; every exception has an expiry date and an owner",
+          "risk_inputs": {},
+          "maturity_evidence": {
+            "M5.2": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "GOV-7",
+      "theme": "governance",
+      "text": "Are lessons from migration work fed back into policy?",
+      "help": "Continuous improvement means the approach actually changes when something is learned — not just that reviews happen.",
+      "options": [
+        {
+          "id": "gov-7-a",
+          "label": "No review or lessons-learned process",
+          "risk_inputs": {},
+          "maturity_evidence": {
+            "M5.4": 0
+          }
+        },
+        {
+          "id": "gov-7-b",
+          "label": "Reviews happen but produce no recorded changes",
+          "risk_inputs": {},
+          "maturity_evidence": {
+            "M5.4": 1
+          }
+        },
+        {
+          "id": "gov-7-c",
+          "label": "Policy or approach has changed because of a lesson learned",
+          "risk_inputs": {},
+          "maturity_evidence": {
+            "M5.4": 2
+          }
+        }
+      ]
+    }
+  ]
+}
